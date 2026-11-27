@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es" data-acento="naranja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex, nofollow">
+  <base href="/juego/panel/">
+  <title>Panel del juego</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="movimiento.js" defer></script>
+  <style>
+    .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .datos .tarjeta { margin-top: 0; }
+    .datos .numero-chico { font: 700 30px/1.1 var(--fuente-num); letter-spacing: -0.02em; margin-top: 6px; position: relative; }
+    .columnas { height: 120px; }
+    .dias-pie { display: flex; justify-content: space-between; color: var(--texto-suave); font-size: 12px; margin-top: 8px; position: relative; }
+    .ev small { white-space: normal; }
+    #login .boton-principal { margin-top: 16px; }
+    .sin-tabs main { padding-bottom: 40px; }
+  </style>
+</head>
+<body class="sin-tabs">
+  <div class="barra-titulo" aria-hidden="true"><span></span></div>
+
+  <main>
+    <section class="vista activa" id="vista-login">
+      <h1>Panel del juego</h1>
+      <form class="tarjeta" id="login">
+        <label class="campo"><span>Clave</span><input type="password" id="clave" autocomplete="current-password" placeholder="Escribí la clave"></label>
+        <button class="boton-principal" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section class="vista" id="vista-panel">
+      <h1>Taller SNJ 3D</h1>
+      <div class="tarjeta-hero">
+        <div class="hero">
+          <span class="hero-etiqueta">Jugadores en 60 días</span>
+          <div class="numero-grande" id="n-jugadores">0</div>
+          <div class="hero-pie" id="pie-hero"></div>
+        </div>
+      </div>
+      <div class="datos">
+        <div class="tarjeta"><div class="tarjeta-titulo"><span>Partidas</span></div><div class="numero-chico" id="n-partidas">0</div></div>
+        <div class="tarjeta"><div class="tarjeta-titulo"><span>5 estrellas</span></div><div class="numero-chico" id="n-cinco">0</div></div>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta-titulo"><span>Visitas por día</span></div>
+        <div class="columnas" id="columnas"></div>
+        <div class="dias-pie"><span id="dia-ini"></span><span id="dia-fin"></span></div>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta-titulo"><span>Jugadores</span></div>
+        <ul class="lista" id="lista"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="hoja-fondo" id="hoja-jugador" hidden>
+    <div class="hoja">
+      <div class="hoja-agarre"></div>
+      <div class="hoja-titulo" id="hoja-nombre"></div>
+      <p class="ayuda" id="hoja-resumen"></p>
+      <ul class="lista" id="hoja-eventos"></ul>
+      <button class="boton-secundario" type="button" data-cerrar-hoja>Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+  addEventListener('DOMContentLoaded', () => {
+    const $ = (id) => document.getElementById(id);
+    let clave = '';
+    try { clave = sessionStorage.getItem('juego-panel') || ''; } catch (e) {}
+
+    const nombreTipo = { visit: 'Entró', start: 'Empezó partida', ping: 'Jugando', buy: 'Compró mejora', star5: 'Llegó a 5 estrellas', cta: 'Tocó cotizar', exit: 'Se fue' };
+    const hora = (iso) => new Date(iso).toLocaleString('es-AR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const dur = (s) => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? h + ' h ' + m + ' min' : m + ' min'; };
+    const fila = (titulo, sub, valor) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<div class="fila"><div class="info"><strong></strong><small></small></div><span class="valor"></span></div>';
+      li.querySelector('strong').textContent = titulo;
+      li.querySelector('small').textContent = sub;
+      li.querySelector('.valor').textContent = valor;
+      return li;
+    };
+
+    async function pedir(extra) {
+      const r = await fetch('/api/juego/panel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clave, ...extra }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'No se pudo cargar.');
+      return d;
+    }
+
+    function mostrar(d) {
+      Estetica.mostrarVista('panel');
+      const r = d.resumen;
+      Estetica.numeroRodante($('n-jugadores'), r.jugadores, { moneda: '' });
+      $('n-partidas').textContent = r.partidas.toLocaleString('es-AR');
+      $('n-cinco').textContent = r.cinco.toLocaleString('es-AR');
+      $('pie-hero').textContent = r.visitas.toLocaleString('es-AR') + ' visitas · ' + r.cotizar + ' tocaron cotizar';
+
+      const col = $('columnas'); col.textContent = '';
+      const max = Math.max(1, ...d.dias.map((x) => x.visitas));
+      d.dias.forEach((x, i) => { const c = document.createElement('div'); c.style.height = Math.max(4, x.visitas / max * 100) + '%'; c.title = x.dia + ': ' + x.visitas + ' visitas'; if (i === d.dias.length - 1) c.className = 'actual'; col.appendChild(c); });
+      const f = (s) => s ? new Date(s + 'T12:00').toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }) : '';
+      $('dia-ini').textContent = f(d.dias[0]?.dia); $('dia-fin').textContent = f(d.dias[d.dias.length - 1]?.dia);
+
+      const ul = $('lista'); ul.textContent = '';
+      if (!d.jugadores.length) { const p = document.createElement('div'); p.className = 'vacio'; p.textContent = 'Todavía no jugó nadie.'; ul.appendChild(p); }
+      d.jugadores.forEach((j) => {
+        const sub = [j.dispositivo, j.ciudad, 'última vez ' + hora(j.ultima)].filter(Boolean).join(' · ');
+        const li = fila((j.nombre || 'Sin nombre') + (j.cinco ? ' ★' : ''), sub, j.estrellas + '★ · ' + dur(j.pt));
+        li.addEventListener('click', () => detalle(j));
+        ul.appendChild(li);
+      });
+    }
+
+    async function detalle(j) {
+      $('hoja-nombre').textContent = j.nombre || 'Sin nombre';
+      $('hoja-resumen').textContent = 'Primera vez ' + hora(j.primera) + ' · ' + dur(j.pt) + ' jugados · ' + j.mejoras + ' mejoras · local ' + j.local;
+      const ul = $('hoja-eventos'); ul.textContent = '';
+      Estetica.abrirHoja($('hoja-jugador'));
+      try {
+        const d = await pedir({ pid: j.pid });
+        d.eventos.filter((e) => e.tipo !== 'ping').slice(0, 60).forEach((e) => {
+          const extra = e.tipo === 'star5' ? dur(e.t) : e.tipo === 'buy' ? (e.mejora || '') : '';
+          ul.appendChild(fila(nombreTipo[e.tipo] || e.tipo, hora(e.creado) + ' · modo ' + e.modo, extra));
+        });
+      } catch (err) { Estetica.toast(err.message, { error: true }); }
+    }
+
+    async function entrar() {
+      try { mostrar(await pedir({})); try { sessionStorage.setItem('juego-panel', clave); } catch (e) {} }
+      catch (err) { Estetica.toast(err.message, { error: true }); }
+    }
+
+    $('login').addEventListener('submit', (e) => { e.preventDefault(); clave = $('clave').value; entrar(); });
+    if (clave) entrar();
+  });
+  </script>
+</body>
+</html>

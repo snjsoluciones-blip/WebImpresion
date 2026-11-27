@@ -1,0 +1,460 @@
+/* =========================================================
+   Estética de Titi (sacada de "Mis Finanzas")
+   iPhone "Liquid Glass", SIEMPRE oscuro, con resortes de iOS y mucho movimiento suave.
+   Copiar este archivo entero y construir la página encima, sin cambiar los valores.
+   ========================================================= */
+
+@property --angulo { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+:root {
+  color-scheme: dark;
+  /* Curvas: "suave" para entrar, "rebote" para tocar, "resorte" para mover cosas grandes */
+  --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --resorte: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --resorte-vivo: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --fuente: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  --fuente-num: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  --radio: 26px;
+  --radio-chico: 16px;
+
+  /* Colores (oscuro siempre: al usuario no le gustan los claros) */
+  --fondo: #000;
+  --texto: #fff;
+  --texto-suave: rgb(235 235 245 / 0.58);
+  --texto-tenue: rgb(235 235 245 / 0.28);
+  --separador: rgb(84 84 88 / 0.5);
+  --relleno: rgb(120 120 128 / 0.2);
+  --relleno-2: rgb(120 120 128 / 0.3);
+  --vidrio: rgb(255 255 255 / 0.05);
+  --vidrio-fuerte: rgb(18 18 20 / 0.82);
+  --vidrio-borde: rgb(255 255 255 / 0.11);
+  --vidrio-sombra: 0 0.5px 1px rgb(0 0 0 / 0.35), 0 4px 12px rgb(0 0 0 / 0.3), 0 22px 48px rgb(0 0 0 / 0.45);
+  --reflejo: rgb(255 255 255 / 0.16);
+  --verde: #30d158;
+  --azul: #0a84ff;
+  --rojo: #ff453a;
+  --naranja: #ff9f0a;
+  --violeta: #bf5af2;
+
+  --acento: #0a84ff;
+  --acento-texto: #fff;
+  --aurora-1: rgb(10 132 255 / 0.13);
+  --aurora-2: rgb(94 92 230 / 0.10);
+  --aurora-3: rgb(48 209 88 / 0.06);
+  --aurora-4: rgb(255 159 10 / 0);
+
+  /* Los mueve movimiento.js */
+  --luz-x: 50%;
+  --luz-y: 0%;
+  --tilt-x: 0;
+  --tilt-y: 0;
+  --scroll: 0;
+  --encoge: 0;
+}
+/* Resortes de verdad (como iOS) donde el navegador los entiende */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --resorte: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+    --resorte-vivo: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1 27.8%, 1.078 30%, 0.994 37.1%, 0.981 40.3%, 0.979 44.1%, 0.998 55.6%, 1.002 66.4%, 1);
+  }
+}
+
+/* Acentos para elegir (data-acento en <html>) */
+:root[data-acento="azul"] { --acento: #0a84ff; --acento-texto: #fff; --aurora-1: rgb(10 132 255 / 0.13); }
+:root[data-acento="oro"] { --acento: #e3bd52; --acento-texto: #1a1408; --aurora-1: rgb(214 170 60 / 0.12); }
+:root[data-acento="verde"] { --acento: #30d158; --acento-texto: #04170c; --aurora-1: rgb(48 209 88 / 0.11); }
+:root[data-acento="violeta"] { --acento: #bf5af2; --acento-texto: #fff; --aurora-1: rgb(191 90 242 / 0.12); }
+:root[data-acento="rojo"] { --acento: #ff453a; --acento-texto: #fff; --aurora-1: rgb(255 69 58 / 0.12); }
+:root[data-acento="naranja"] { --acento: #ff9f0a; --acento-texto: #1f1300; --aurora-1: rgb(255 159 10 / 0.12); }
+:root[data-acento="rosa"] { --acento: #ff375f; --acento-texto: #fff; --aurora-1: rgb(255 55 95 / 0.12); }
+:root[data-acento="turquesa"] { --acento: #40c8e0; --acento-texto: #00181d; --aurora-1: rgb(64 200 224 / 0.12); }
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 17px/1.35 var(--fuente);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.num { font-family: var(--fuente-num); font-variant-numeric: tabular-nums; }
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 112px);
+}
+
+/* Título grande de iOS, que se achica al bajar */
+h1 { font-size: 34px; font-weight: 700; margin: 8px 4px 14px; letter-spacing: -0.022em; transform-origin: left center; }
+h2 { font-size: 12.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.03em; color: var(--texto-suave); margin: 24px 16px 7px; }
+.vista.activa > h1, .vista.activa .encabezado > div:first-child {
+  transform: scale(calc(1 - var(--encoge) * 0.18)); opacity: calc(1 - var(--encoge) * 0.9);
+}
+
+/* ---------- Fondo: aurora que flota, con paralaje, y grano fino ---------- */
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  transform: translate3d(calc(var(--tilt-x) * 1px), calc(var(--scroll) * -0.12px + var(--tilt-y) * 1px), 0); will-change: transform; }
+.aurora span { position: absolute; width: 75vmax; height: 75vmax; border-radius: 50%; filter: blur(90px); opacity: 0.8; }
+.aurora span:nth-child(1) { background: var(--aurora-1); top: -32vmax; left: -22vmax; animation: flotar1 24s ease-in-out infinite alternate; }
+.aurora span:nth-child(2) { background: var(--aurora-2); top: 22vh; right: -38vmax; animation: flotar2 30s ease-in-out infinite alternate; }
+.aurora span:nth-child(3) { background: var(--aurora-3); bottom: -42vmax; left: -12vmax; animation: flotar3 34s ease-in-out infinite alternate; }
+.aurora span:nth-child(4) { background: var(--aurora-4); bottom: -20vmax; right: -30vmax; animation: flotar2 40s ease-in-out infinite alternate-reverse; }
+@keyframes flotar1 { to { transform: translate(18vmax, 12vmax) scale(1.15); } }
+@keyframes flotar2 { to { transform: translate(-16vmax, 10vmax) scale(0.9); } }
+@keyframes flotar3 { to { transform: translate(14vmax, -14vmax) scale(1.1); } }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Liquid Glass ---------- */
+.vidrio, .tarjeta, .dato, .menu-lista, .boton-redondo, .tabs, .chip, .segmento, .buscador, .acciones button {
+  position: relative;
+  background: var(--vidrio);
+  border: 0.5px solid var(--vidrio-borde);
+  backdrop-filter: blur(30px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter: blur(30px) saturate(190%) brightness(1.06);
+  box-shadow: var(--vidrio-sombra), inset 0 1px 0 var(--reflejo), inset 0 -0.5px 0 rgb(255 255 255 / 0.12);
+}
+/* Reflejo arriba que sigue la luz */
+.tarjeta::before, .menu-lista::before, .tabs::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; mix-blend-mode: soft-light;
+  background:
+    radial-gradient(120% 80% at var(--luz-x) var(--luz-y), rgb(255 255 255 / 0.1), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 38%, transparent 70%, rgb(255 255 255 / 0.04));
+}
+/* Borde que se ilumina del lado de la luz */
+.tarjeta::after, .dato::after, .menu-lista::after, .boton-redondo::after, .tabs::after, .acciones button::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: radial-gradient(140% 100% at var(--luz-x) var(--luz-y), rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.07) 42%, transparent 72%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+.tarjeta { border-radius: var(--radio); padding: 18px; margin-top: 16px; }
+.tarjeta-titulo { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 12px; position: relative; }
+.tarjeta-titulo span { color: var(--texto-suave); font-size: 15px; font-weight: 600; }
+.dato { border-radius: 22px; padding: 12px 14px; min-width: 0; }
+.dato small { display: block; color: var(--texto-suave); font-size: 13px; position: relative; }
+.dato strong { display: block; font-size: 21px; font-weight: 700; margin-top: 2px; position: relative; }
+.grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.enlace { border: 0; background: none; color: var(--acento); font-size: 16px; padding: 2px 0; }
+.ayuda { color: var(--texto-suave); font-size: 13.5px; margin: 8px 0 0; position: relative; }
+.vacio { color: var(--texto-suave); text-align: center; padding: 18px 0; font-size: 15px; }
+
+/* ---------- Encabezado con saludo en degradé que se mueve ---------- */
+.encabezado { display: flex; justify-content: space-between; align-items: center; margin: 4px 4px 16px; }
+.saludo {
+  font-size: 30px; font-weight: 700; letter-spacing: -0.02em;
+  background: linear-gradient(90deg, var(--texto) 0%, color-mix(in srgb, var(--acento) 70%, var(--texto)) 50%, var(--texto) 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: degradeSaludo 9s ease-in-out infinite alternate;
+}
+@keyframes degradeSaludo { to { background-position: 100% 0; } }
+.subtitulo { color: var(--texto-suave); font-size: 15px; }
+.boton-redondo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--texto); }
+
+/* ---------- Tarjeta grande (negra, borde de luz que gira, brillo que la cruza, halo detrás) ---------- */
+.tarjeta-hero { position: relative; }
+.tarjeta-hero::before {
+  content: ''; position: absolute; inset: 12% 8% -6%; z-index: -1; border-radius: 40px; pointer-events: none;
+  background: radial-gradient(60% 60% at 50% 50%, color-mix(in srgb, var(--acento) 38%, transparent), transparent 70%);
+  filter: blur(26px); opacity: 0.55; animation: halo 6s ease-in-out infinite;
+}
+@keyframes halo { 50% { opacity: 0.9; transform: scale(1.05); } }
+.hero {
+  position: relative; overflow: hidden; border-radius: 30px; padding: 20px 20px 16px; min-height: 180px;
+  display: flex; flex-direction: column; color: var(--texto);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--acento) 28%, transparent), transparent 60%),
+    linear-gradient(150deg, #1c1c21 0%, #0b0b0e 70%);
+  border: 0.5px solid color-mix(in srgb, var(--acento) 30%, rgb(255 255 255 / 0.12));
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.4), 0 10px 24px rgb(0 0 0 / 0.45), 0 30px 60px rgb(0 0 0 / 0.55), 0 0 44px color-mix(in srgb, var(--acento) 14%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.14);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.9s var(--resorte);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: conic-gradient(from var(--angulo), transparent 0 55%, color-mix(in srgb, var(--acento) 85%, #fff) 72%, transparent 88%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: girarBorde 7s linear infinite;
+}
+@keyframes girarBorde { to { --angulo: 360deg; } }
+.hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.13) 48%, rgb(255 255 255 / 0.04) 53%, transparent 62%);
+  transform: translateX(-120%); animation: barrido 8s ease-in-out 1.5s infinite;
+}
+@keyframes barrido { 0% { transform: translateX(-120%); } 18%, 100% { transform: translateX(120%); } }
+.hero-etiqueta { position: relative; font-size: 15px; font-weight: 600; color: var(--texto-suave); }
+.hero-pie { position: relative; margin-top: auto; padding-top: 14px; font-size: 14px; color: var(--texto-suave); }
+
+/* Número gigante: "$" chico, dígitos que ruedan (cuentakilómetros) y centavos chicos */
+.numero-grande { position: relative; display: flex; align-items: flex-start; font: 700 clamp(42px, 13vw, 58px)/1.05 var(--fuente-num); letter-spacing: -0.035em; margin-top: 12px; }
+.numero-grande .moneda { font-size: 0.42em; font-weight: 600; color: var(--texto-suave); margin: 0.22em 0.12em 0 0; line-height: 1; letter-spacing: 0; }
+.numero-grande .centavos { font-size: 0.4em; font-weight: 600; color: var(--texto-suave); margin-top: 0.2em; line-height: 1; letter-spacing: 0; }
+.numero-grande .entero { display: flex; }
+.odo, .numero-grande .sep { display: inline-block; height: 1.05em; line-height: 1.05em; overflow: hidden; }
+.odo > span { display: flex; flex-direction: column; transform: translateY(calc(var(--d, 0) * -1.05em)); transition: transform 1.2s var(--resorte); }
+.odo i { font-style: normal; height: 1.05em; }
+
+/* ---------- Acciones rápidas (botones de vidrio con ícono redondo) ---------- */
+.acciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.acciones button {
+  border-radius: 22px; padding: 12px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 12.5px; font-weight: 600; color: var(--texto);
+}
+.icono { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: var(--texto-tenue); }
+.icono svg { width: 21px; height: 21px; stroke-width: 2.1; }
+.icono[class*="tono-"] { background-image: linear-gradient(160deg, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.05) 48%, rgb(0 0 0 / 0.22)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 2px 6px rgb(0 0 0 / 0.3); }
+.icono-cuadrado { border-radius: 10px; width: 36px; height: 36px; font-size: 19px; }
+.tono-acento { background-color: var(--acento); color: var(--acento-texto); }
+.tono-verde { background-color: var(--verde); }
+.tono-azul { background-color: var(--azul); }
+.tono-rojo { background-color: var(--rojo); }
+.tono-naranja { background-color: var(--naranja); }
+.tono-violeta { background-color: var(--violeta); }
+.tono-gris { background-color: #8e8e93; }
+
+/* ---------- Listas "inset grouped" de iOS ---------- */
+.lista { list-style: none; margin: 0; padding: 0; position: relative; }
+.lista > li { position: relative; }
+.lista > li + li::before { content: ''; position: absolute; top: 0; left: 50px; right: 0; border-top: 0.5px solid var(--separador); z-index: 1; }
+.fila { display: flex; align-items: center; gap: 12px; padding: 10px 0; min-height: 56px; border-radius: 14px; transition: background-color 0.2s ease, transform 0.25s var(--rebote); }
+.lista > li:active .fila { background: var(--relleno); transform: scale(0.985); }
+.info { flex: 1; min-width: 0; }
+.info strong { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.info small { display: block; color: var(--texto-suave); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.valor { font-weight: 600; white-space: nowrap; text-align: right; font-family: var(--fuente-num); }
+
+/* Menú tipo Configuración */
+.menu-lista { border-radius: var(--radio); margin-top: 18px; overflow: hidden; }
+.menu-lista button { position: relative; width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: transparent; padding: 11px 14px; font-size: 17px; color: var(--texto); text-align: left; }
+.menu-lista button + button::before { content: ''; position: absolute; top: 0; left: 58px; right: 0; border-top: 0.5px solid var(--separador); }
+.menu-lista button:active { background: var(--relleno); }
+.menu-lista .icono { width: 32px; height: 32px; border-radius: 9px; }
+.chev { width: 17px; height: 17px; color: var(--texto-tenue); margin-left: auto; stroke-width: 2.4; }
+
+/* ---------- Controles ---------- */
+.segmento { display: flex; border-radius: 999px; padding: 3px; gap: 2px; }
+.segmento button { flex: 1; border: 0; background: transparent; padding: 8px 4px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--texto); }
+.segmento button.activo { background: var(--vidrio-fuerte); box-shadow: 0 3px 12px rgb(0 0 0 / 0.14), inset 0 0.5px 0 var(--reflejo); }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 12px -16px 0; padding: 2px 16px 6px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; border-radius: 999px; padding: 8px 15px; font-size: 15px; font-weight: 500; color: var(--texto); white-space: nowrap; }
+.chip.activo { color: var(--acento-texto); background: var(--acento); border-color: transparent; box-shadow: 0 4px 14px color-mix(in srgb, var(--acento) 40%, transparent); animation: latido 0.3s var(--rebote); }
+
+.campo { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; position: relative; }
+.campo > span { font-size: 13px; color: var(--texto-suave); padding-left: 4px; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border: 0.5px solid var(--vidrio-borde); background: var(--relleno); border-radius: 13px;
+  padding: 10px 14px; min-height: 46px; width: 100%; outline: none; font-size: 17px; color: var(--texto);
+  -webkit-appearance: none; appearance: none; caret-color: var(--acento);
+}
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 35%, transparent); }
+
+.boton-principal {
+  display: block; width: 100%; max-width: 100%; margin: 20px auto 0; border: 0; border-radius: 999px; position: relative; overflow: hidden;
+  background: var(--acento); color: var(--acento-texto); font-size: 17px; font-weight: 600; padding: 16px;
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--acento) 25%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  transition: max-width 0.55s var(--resorte), background-color 0.3s ease, color 0.2s ease, transform 0.25s var(--rebote);
+}
+.boton-principal:disabled { opacity: 0.55; }
+/* Al confirmar, el botón se encoge y se vuelve un ✓ verde */
+.boton-principal.ok { max-width: 56px; color: transparent; background: var(--verde); }
+.boton-principal.ok::after {
+  content: ''; position: absolute; inset: 0; animation: aparecerCheck 0.45s var(--resorte-vivo) both 0.12s;
+  background: center / 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E");
+}
+@keyframes aparecerCheck { from { transform: scale(0) rotate(-30deg); opacity: 0; } }
+.boton-secundario {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px;
+  border: 0.5px solid var(--vidrio-borde); border-radius: 999px; background: var(--relleno);
+  color: var(--acento); text-decoration: none; font-weight: 600; padding: 13px;
+}
+.boton-chico { flex: none; border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 14px; background: var(--acento); color: var(--acento-texto); }
+
+/* Interruptor de iOS */
+.interruptor { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; position: relative; }
+.interruptor + .interruptor { border-top: 0.5px solid var(--separador); }
+.interruptor input { position: absolute; opacity: 0; pointer-events: none; }
+.interruptor i { position: relative; width: 51px; height: 31px; border-radius: 999px; background: var(--relleno-2); transition: background 0.25s; flex: none; }
+.interruptor i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; transition: transform 0.3s var(--rebote); box-shadow: 0 3px 8px rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.16); }
+.interruptor input:checked + i { background: var(--verde); }
+.interruptor input:checked + i::after { transform: translateX(20px); }
+
+.insignia { font-size: 13px; font-weight: 600; color: var(--texto-suave); background: var(--relleno); padding: 3px 10px; border-radius: 999px; }
+.insignia.ok { color: var(--verde); background: color-mix(in srgb, var(--verde) 15%, transparent); }
+
+/* Barras con brillo */
+.barra { height: 9px; background: var(--relleno); border-radius: 5px; overflow: hidden; }
+.barra > div { height: 100%; width: var(--ancho, 0); border-radius: 5px; animation: crecer 0.8s var(--suave) both;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c, var(--acento)) 65%, transparent), var(--c, var(--acento)));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c, var(--acento)) 45%, transparent); }
+.columnas { display: flex; align-items: flex-end; gap: 5px; height: 120px; }
+.columnas > div { flex: 1; min-height: 3px; border-radius: 5px 5px 2px 2px; transform-origin: bottom; animation: subir 0.6s var(--suave) both;
+  background-color: color-mix(in srgb, var(--acento) 45%, transparent); background-image: linear-gradient(180deg, rgb(255 255 255 / 0.32), transparent 65%); }
+.columnas > div.actual { background-color: var(--acento); }
+
+/* Mientras carga: brillo que pasa en vez de "—" */
+.esqueleto { color: transparent !important; position: relative; }
+.esqueleto::after {
+  content: ''; position: absolute; left: 0; top: 18%; width: min(70%, 240px); height: 64%; border-radius: 14px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.06));
+  background-size: 200% 100%; animation: brilloCarga 1.2s linear infinite;
+}
+@keyframes brilloCarga { to { background-position: -200% 0; } }
+
+/* ---------- Barra de pestañas flotante con burbuja líquida ---------- */
+.tabs {
+  position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 8px); transform: translateX(-50%);
+  width: min(calc(100% - 24px), 520px); display: flex; align-items: center; padding: 5px; border-radius: 999px;
+}
+.tabs button {
+  position: relative; flex: 1; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 52px; font-size: 10px; font-weight: 600; color: var(--texto); padding: 6px 0; border-radius: 999px;
+  transition: transform 0.25s var(--rebote), color 0.2s ease;
+}
+.tabs button svg { width: 24px; height: 24px; }
+.tabs button.activo { color: var(--acento); }
+.tabs button:active { transform: scale(1.14); }
+.tabs button.activo svg { animation: saltito 0.45s var(--resorte-vivo); }
+.tab-texto { display: block; max-height: 14px; overflow: hidden; transition: max-height 0.35s var(--suave), opacity 0.25s ease; }
+.tabs button:not(.activo) .tab-texto { max-height: 0; opacity: 0; }
+.tabs-burbuja {
+  position: absolute; top: 5px; bottom: 5px; left: 0; width: var(--bw, 0); border-radius: 999px; pointer-events: none; opacity: 0;
+  transform: translateX(var(--bx, 0)); background: rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 -0.5px 0 rgb(255 255 255 / 0.08), 0 4px 16px rgb(0 0 0 / 0.35);
+  transition: transform 0.6s var(--resorte), width 0.6s var(--resorte), opacity 0.2s, scale 0.25s ease;
+}
+.tabs-burbuja.estirando { scale: 1.18 0.86; }
+
+/* Título chico arriba que aparece al bajar */
+.barra-titulo {
+  position: fixed; z-index: 4; top: 0; left: 0; right: 0;
+  height: calc(env(safe-area-inset-top) + 44px); padding-top: env(safe-area-inset-top);
+  display: grid; place-items: center; font-weight: 600; font-size: 17px;
+  background: rgb(0 0 0 / 0.55); border-bottom: 0.5px solid var(--separador);
+  backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s var(--suave);
+}
+.barra-titulo.visible { opacity: 1; transform: none; }
+
+/* ---------- Aviso con forma de Dynamic Island ---------- */
+#toast {
+  position: fixed; z-index: 30; left: 50%; top: 11px;
+  display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 24px);
+  min-height: 37px; padding: 9px 18px; border-radius: 24px; background: #000; color: #fff; font-weight: 600; font-size: 15px;
+  box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.1), 0 14px 34px rgb(0 0 0 / 0.6);
+  transform-origin: top center; transform: translate(-50%, 0) scale(0.3, 0.5); opacity: 0;
+  transition: transform 0.6s var(--resorte-vivo), opacity 0.2s ease;
+}
+#toast.visible { transform: translate(-50%, 0) scale(1); opacity: 1; }
+#toast > * { opacity: 0; transition: opacity 0.15s; }
+#toast.visible > * { opacity: 1; transition-delay: 0.14s; }
+#toast.error { color: #ff6961; }
+#toast button { border: 0; background: var(--acento); color: var(--acento-texto); font-weight: 600; border-radius: 999px; padding: 5px 13px; font-size: 14px; }
+
+/* ---------- Hoja de abajo (la pantalla de atrás se achica) ---------- */
+main, .tabs { transition: transform 0.5s var(--suave), filter 0.5s ease, border-radius 0.5s ease, opacity 0.3s; }
+main { transform-origin: 50% calc(var(--scroll) * 1px + 40vh); }
+body.con-hoja main { transform: scale(0.93); filter: brightness(0.6) blur(1.5px); border-radius: 28px; }
+body.con-hoja .tabs { transform: translateX(-50%) translateY(150%); opacity: 0; }
+.hoja-fondo { position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / 0.25); display: flex; align-items: flex-end; justify-content: center; }
+.hoja {
+  width: 100%; max-width: 560px; max-height: 93vh; overflow-y: auto;
+  background: var(--vidrio-fuerte); border: 0.5px solid var(--vidrio-borde); border-bottom: 0;
+  backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border-radius: 34px 34px 0 0; padding: 8px 18px calc(env(safe-area-inset-bottom) + 18px);
+  box-shadow: 0 -10px 40px rgb(0 0 0 / 0.2), inset 0 1px 0 var(--reflejo);
+}
+.hoja-agarre { width: 38px; height: 5px; border-radius: 3px; background: var(--texto-tenue); margin: 0 auto 14px; }
+.hoja-titulo { font-size: 22px; font-weight: 700; }
+.hoja-fondo:not([hidden]) { animation: fondoEntra 0.2s ease both; }
+.hoja-fondo:not([hidden]) .hoja { animation: hojaArriba 0.55s var(--resorte) backwards; }
+.hoja-fondo.cerrando { animation: fondoSale 0.22s ease both; }
+.hoja-fondo.cerrando .hoja { animation: hojaAbajo 0.22s ease-in both; }
+
+/* Onda verde que sale del botón al guardar */
+.onda-ok {
+  position: fixed; z-index: 59; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; pointer-events: none;
+  border: 3px solid var(--verde); animation: ondaOk 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes ondaOk { from { transform: scale(0.4); opacity: 0.9; } to { transform: scale(6); opacity: 0; } }
+#confeti { position: fixed; inset: 0; z-index: 60; pointer-events: none; width: 100%; height: 100%; }
+.haptico { position: fixed; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+
+/* ---------- Movimiento ---------- */
+@keyframes entrar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes aparecerQuieto { from { opacity: 0; } }
+@keyframes entrarDesdeDer { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes entrarDesdeIzq { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes crecer { from { width: 0; } }
+@keyframes subir { from { transform: scaleY(0); } }
+@keyframes dibujar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes latido { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes saltito { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes hojaArriba { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes hojaAbajo { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes fondoEntra { from { opacity: 0; } }
+@keyframes fondoSale { to { opacity: 0; } }
+@keyframes temblar { 20%, 60% { transform: translateX(-12px); } 40%, 80% { transform: translateX(12px); } }
+
+/* Pantallas: entran desde el lado hacia el que vas; lo de adentro aparece en cascada, SIN subir (a Titi le molesta que "se levanten las cosas") */
+.vista { display: none; }
+.vista.activa { display: block; animation: entrar 0.36s var(--suave); }
+.vista.activa.desde-der { animation: entrarDesdeDer 0.42s var(--suave); }
+.vista.activa.desde-izq { animation: entrarDesdeIzq 0.42s var(--suave); }
+.vista.activa .tarjeta, .vista.activa .dato, .vista.activa .tarjeta-hero, .vista.activa .acciones, .vista.activa .menu-lista {
+  animation: aparecerQuieto 0.6s var(--suave) both; animation-delay: calc(var(--orden, 0) * 55ms);
+}
+.lista > li { animation: aparecerQuieto 0.38s var(--suave) both; }
+.lista > li:nth-child(2) { animation-delay: 0.03s; }
+.lista > li:nth-child(3) { animation-delay: 0.06s; }
+.lista > li:nth-child(4) { animation-delay: 0.09s; }
+.lista > li:nth-child(5) { animation-delay: 0.12s; }
+.lista > li:nth-child(n+6) { animation-delay: 0.14s; }
+.linea-grafico { fill: none; stroke: var(--acento); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1;
+  animation: dibujar 1.2s var(--suave) both; filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--acento) 55%, transparent)); }
+
+/* Lo que está más abajo aparece al llegar (sube, se enfoca y se aclara) */
+.por-revelar { opacity: 0; animation: none !important; }
+.por-revelar.visto { opacity: 1; transition: opacity 0.35s ease; }
+
+/* Al tocar, el vidrio se "aprieta" como en iOS */
+.chip, .segmento button, .boton-principal, .boton-secundario, .boton-redondo, .acciones button, .menu-lista button, .boton-chico {
+  transition: transform 0.25s var(--rebote), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, max-width 0.55s var(--resorte);
+}
+.chip:active, .boton-redondo:active, .acciones button:active { transform: scale(0.9); }
+.segmento button:active, .boton-chico:active { transform: scale(0.95); }
+.boton-principal:active, .boton-secundario:active { transform: scale(0.96); }
+.temblar { animation: temblar 0.45s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .por-revelar { opacity: 1; transform: none; filter: none; }
+  body.con-hoja main { transform: none; }
+}
+
+/* Ninguna entrada sube: solo fundido */
+@keyframes entrar { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* Al cambiar de pantalla lo de adentro ya está en su lugar (a Titi le molesta que "se levanten las cosas"): solo entra la pantalla de costado */
+.vista.activa :is(.tarjeta, .dato, .tarjeta-hero, .acciones, .menu-lista), .lista > li { animation: none; }
