@@ -36,6 +36,7 @@ body{background:var(--wall);color:var(--ink);font-family:var(--body);overflow:hi
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pill{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-family:var(--display);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 #money{font-size:1.35rem;color:var(--cash);font-variant-numeric:tabular-nums;min-width:5.5ch}
+#timer{font-size:1.1rem;font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:center}
 #carry,#stars{font-variant-numeric:tabular-nums}
 .grow{flex:1 1 0}
 button.pill{pointer-events:auto;color:var(--ink);font-size:.85rem;cursor:pointer}
@@ -107,6 +108,7 @@ button.pill.warn{background:var(--pla);color:#1b1206;border-color:var(--pla)}
   <div id="hud">
     <div class="row">
       <div class="pill" id="money">$ 0</div>
+      <div class="pill" id="timer" aria-label="Tiempo de juego">0:00</div>
       <div class="grow"></div>
       <button class="pill" id="btnSound" type="button">Sonido: sí</button>
       <button class="pill" id="btnShare" type="button" hidden>Copiar resultado</button>
@@ -1243,7 +1245,7 @@ function hud(){
   $('btnShare').hidden=!(S.star5>1);
   setHTML(elMoney,'m','$ '+Math.floor(S.money).toLocaleString('es-AR'));
   setHTML(elCarry,'c','<span class="ct">Bandeja</span>'+player.carry.length+' de '+player.cap+'<span class="bar"><i style="width:'+Math.round(player.carry.length/player.cap*100)+'%"></i></span>');
-  setHTML($('phoneClock'),'pc',fmtT(S.pt||0));
+  setHTML($('phoneClock'),'pc',fmtT(S.pt||0)); setHTML($('timer'),'tm','⏱ '+fmtT(S.pt||0)+(S.star5>1?' · 5★ '+fmtT(S.star5):''));
   const got=PADS.filter(p=>S.un[p.id]&&!p.fixed).length, lvl=Math.min(5,1+Math.floor(got/NF*5));
   setHTML(elStars,'s','<span class="ct">'+(S.local>1?'Local '+S.local:'Taller')+'</span>Nivel '+lvl+' <b>'+'★'.repeat(lvl)+'</b>'+'☆'.repeat(5-lvl)+' · Logros '+Object.keys(S.ach||{}).length+'/'+ACH.length);
   elStars.title=ACH.map((a,i)=>((S.ach||{})[i]?'✔ ':'· ')+a[0]).join('\n');
@@ -1272,9 +1274,9 @@ function hud(){
   { const ev=[]; if(fair) ev.push('Feria afuera: '+fair.sold+'/'+fair.max+' vendidos · '+Math.ceil(fair.t)+' s'); if(S.adT>0) ev.push('Publicidad activa · '+Math.ceil(S.adT)+' s'); if(ev.length&&!h){ setHTML(elHint,'h','<span class="ct">Evento</span>'+ev.join('<br>')); elHint.hidden=false; } }
 }
 let last=0;
-function frame(t){ const dt=Math.min(0.05,(t-last)/1000||0); last=t;
+function frame(t){ const raw=Math.max(0,Math.min(0.5,(t-last)/1000||0)), dt=Math.min(0.05,raw); last=t;
   if(!vw||cv.clientWidth!==vw||cv.clientHeight!==vh) resize();
-  if(racing){ raceFrame(dt); } else if(started&&!paused) update(dt); else if(!started) T+=dt*0.2;
+  if(racing){ raceFrame(dt); } else if(started&&!paused){ let rem=raw; while(rem>0.0005&&!racing){ const d=Math.min(0.05,rem); update(d); rem-=d; } } else if(!started) T+=dt*0.2;
   sync(dt); hud(); requestAnimationFrame(frame); }
 function setPick(v){ if(v!==undefined){ S.sahur=v?1:0; if(player.r){ scene.remove(player.r.g); player.r=null; } } $('pickA').classList.toggle('warn',!S.sahur); $('pickB').classList.toggle('warn',!!S.sahur); }
 $('pickA').addEventListener('click',()=>setPick(false)); $('pickB').addEventListener('click',()=>setPick(true));
