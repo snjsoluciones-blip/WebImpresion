@@ -513,17 +513,25 @@ function separate(L,rad,dt){ for(let i=0;i<L.length;i++) for(let j=i+1;j<L.lengt
 const DEMAND={};
 function spawnCustomer(){
   const shelves=shelfIds();
-  const crowd=id=>customers.filter(c=>c.state==='shop'&&c.wish.slice(c.wi).some(w=>w.sh===OBJ[id])).length;
-  const dm=id=>(DEMAND[id]||0)-Math.min.apply(null,shelves.map(k=>DEMAND[k]||0));
-  const pick=shelves.slice().sort((a,b)=>(crowd(a)*2+dm(a)*0.9-(OBJ[a].count>0?0.6:0)+Math.random()*0.8)-(crowd(b)*2+dm(b)*0.9-(OBJ[b].count>0?0.6:0)+Math.random()*0.8)).slice(0,Math.random()<0.45&&shelves.length>1?2:1).sort((a,b)=>crowd(a)-crowd(b));
-  pick.forEach(id=>{DEMAND[id]=(DEMAND[id]||0)+1;});
-  const wish=pick.map(id=>({sh:OBJ[id],n:OBJ[id].item==='maqueta'?1:1+Math.floor(Math.random()*3),slot:-1}));
   const r=Math.random(); let look=r<0.08?specialLook('piloto'):r<0.16?specialLook('arq'):randomLook();
   const vip=!look.custom&&Math.random()<0.08; if(vip) look={model:'female-c',size:1.06,gait:1.1,vip:true};
+  // Gusto del cliente: el piloto busca trofeos, el arquitecto maquetas y a la mitad del resto le encanta algo
+  const hay=it=>shelves.some(id=>OBJ[id].item===it);
+  let fav=r<0.08?(hay('dorado')&&Math.random()<0.5?'dorado':'trofeo'):r<0.16?'maqueta':(Math.random()<0.5&&shelves.length?OBJ[rnd(shelves)].item:null);
+  if(fav&&!hay(fav)) fav=null;
+  const crowd=id=>customers.filter(c=>c.state==='shop'&&c.wish.slice(c.wi).some(w=>w.sh===OBJ[id])).length;
+  const dm=id=>(DEMAND[id]||0)-Math.min.apply(null,shelves.map(k=>DEMAND[k]||0));
+  // Stock: el estante lleno atrae, el vacío casi no
+  const stock=id=>{ const o=OBJ[id]; return o.count>0?1.2+1.6*Math.min(1,o.count/Math.max(1,o.cap)):-1.4; };
+  const sc={}; shelves.forEach(id=>{ sc[id]=crowd(id)*2+dm(id)*0.9-stock(id)-(fav&&OBJ[id].item===fav?3:0)+Math.random()*0.8; });
+  const pick=shelves.slice().sort((a,b)=>sc[a]-sc[b]).slice(0,Math.random()<0.45&&shelves.length>1?2:1).sort((a,b)=>crowd(a)-crowd(b));
+  pick.forEach(id=>{DEMAND[id]=(DEMAND[id]||0)+1;});
+  const wish=pick.map(id=>({sh:OBJ[id],n:OBJ[id].item==='maqueta'?1:1+Math.floor(Math.random()*3),slot:-1}));
   const byCar=Math.random()<0.2&&drops.length<2;
-  const cu={pre:byCar,x:655+(Math.random()-0.5)*40,y:H+20,wish,wi:0,n:0,val:0,got:[],state:'shop',wait:0,take:0,pay:0,ph:0,moving:false,ang:Math.PI,look,vip}; customers.push(cu);
+  const cu={pre:byCar,x:655+(Math.random()-0.5)*40,y:H+20,wish,wi:0,n:0,val:0,got:[],state:'shop',wait:0,take:0,pay:0,ph:0,moving:false,ang:Math.PI,look,vip,fav}; customers.push(cu);
   if(byCar){ cu.state='car'; cu.x=760; cu.y=H+150; drops.push({x:-12,model:rnd(['k_sedan','k_taxi','k_suv','k_hatchback-sports']),c:cu,st:0,w:0}); }
-  if(Math.random()<0.3) setTimeout(()=>{ if(cu.state==='shop') say(cu,vip?'Estoy apurado':'¿Tenés '+ITEMS[wish[0].sh.item].name+'?'); },1500);
+  const frase=fav?(r<0.08?'Vengo por un trofeo':r<0.16?'Busco una maqueta':'Me encantan los '+ITEMS[fav].name):'¿Tenés '+ITEMS[wish[0].sh.item].name+'?';
+  if(Math.random()<(fav?0.6:0.3)) setTimeout(()=>{ if(cu.state==='shop') say(cu,vip?'Estoy apurado':frase); },1500);
 }
 function updateCustomers(dt){
   const nSh=shelfIds().length, spd=140;
@@ -541,7 +549,7 @@ function updateCustomers(dt){
       else if(moveTo(c,sx,sy,spd,dt)){ c.ang=Math.PI; c.take-=dt;
         if(w.sh.count>0){ if(c.take<=0){ w.sh.count--;w.n--;c.n++;c.val+=priceOf(w.sh.item);c.got.push(w.sh.item);c.take=0.3;c.wait=0; if(w.n<=0){c.wi++;c.wait=0;} } }
         else { c.wait+=dt; if(c.wait>3) say(c,'¿No hay más?'); if(c.wait>10){ const alt=shelfIds().map(id=>OBJ[id]).filter(o=>o.count>0&&!c.wish.some(q=>q.sh===o)); c.wait=0;
-            if(alt.length&&!w.sw){ c.wish[c.wi]={sh:rnd(alt),n:Math.max(1,w.n),slot:-1,sw:1}; } else if(w.sw||c.n>0||(c.gaveUp=(c.gaveUp||0)+1)>1){ c.wi++; } } } }
+            if(alt.length&&!w.sw){ alt.sort((a,b)=>((b.item===c.fav?99:0)+b.count)-((a.item===c.fav?99:0)+a.count)); c.wish[c.wi]={sh:alt[0],n:Math.max(1,w.n),slot:-1,sw:1}; } else if(w.sw||c.n>0||(c.gaveUp=(c.gaveUp||0)+1)>1){ c.wi++; } } } }
     } else if(c.state==='queue'){ const i=queue.indexOf(c);
       const two=!!S.un.caja2, qx=two?232+Math.floor(i/2)%9*46:232+(i%9)*46, qy=two?(i%2?796:850):850+Math.floor(i/9)*46;
       const arr=moveTo(c,qx,qy,spd,dt); if(arr) c.ang=-Math.PI/2; c.qt=(c.qt||0)+dt;
