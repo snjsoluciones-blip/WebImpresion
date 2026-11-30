@@ -2,3 +2,4 @@ Parches que hay que aplicar a cada versión nueva del juego (web/index.html del 
   python clientes.py index.html   -> clientes van a estantes con stock y tienen gustos
   python carretel.py index.html   -> cambia Tung Tung Sahur por el Carretel (personaje propio)
   python locales.py index.html   -> partidas viejas: aparece el botón para volver a los locales anteriores
+  python recuperar.py index.html -> link ?recuperar=... para devolver un local perdido

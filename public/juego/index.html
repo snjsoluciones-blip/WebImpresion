@@ -284,7 +284,8 @@ let rigCashier=null,rigDesigner=null,rigCashier2=null; const cashier2E={x:105,y:
 const cashierE={x:105,y:850,moving:false,ph:0,ang:Math.PI/2,mood:'focus',wave:0}, designerE={x:0,y:0,moving:false,ph:0,ang:Math.PI/2,mood:'focus',typing:true};
 const staffLook=i=>({model:i%2?'female-e':'male-f',size:1.0+((i*7)%5)*0.015});
 function fresh(local){ return {money:0,pile:0,un:{p_llavero:1,s_llavero:1},paid:{},local:local||1,mi:0,mb:0,st:{sold:{},clients:0,spools:0,repairs:0,orders:0},ts:Date.now()}; }
-function load(){ try{ const j=JSON.parse(localStorage.getItem(KEY)); if(j&&j.un&&typeof j.money==='number') return j; }catch(e){} return null; }
+function recuperarLocal(j){ try{ const q=new URLSearchParams(location.search).get('recuperar'); if(!q) return; history.replaceState(null,'',location.pathname); const d=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/'))))); const n=Number(d.local); if(!n||!Array.isArray(d.un)) return; if(n===j.local){ if(Object.keys(j.un||{}).length>=d.un.length) return; j.money=Math.max(Number(j.money)||0,Number(d.money)||0); j.paid={}; d.un.forEach(k=>{ j.un[String(k)]=1; }); localStorage.setItem(KEY,JSON.stringify(j)); return; } j.locs=j.locs||{}; const cur=j.locs[n]; if(cur&&Object.keys(cur.un||{}).length>=d.un.length) return; const f=fresh(n); f.money=Math.max(0,Number(d.money)||0); d.un.forEach(k=>{ f.un[String(k)]=1; }); j.locs[n]=f; localStorage.setItem(KEY,JSON.stringify(j)); }catch(e){} }
+function load(){ try{ const j=JSON.parse(localStorage.getItem(KEY)); if(j&&j.un&&typeof j.money==='number'){ recuperarLocal(j); return j; } }catch(e){} return null; }
 function save(){ S.ts=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 const roomW=()=>S.un.amp2?2200:S.un.amp1?1600:1000;
 const zone=()=>S.un.amp2?3:S.un.amp1?2:1;
