@@ -18,3 +18,6 @@ export const TABLA = "juego_eventos";
 
 // Tiempo mínimo creíble (segundos) para llegar a 5 estrellas en cada modo.
 export const MINIMO_T: Record<string, number> = { normal: 300, corto: 180 };
+
+// Partidos del Fulbito SNJ (public/juego/fulbito).
+export const FULBITO = "fulbito_partidos";

@@ -31,6 +31,10 @@ body{background:var(--wall);color:var(--ink);font-family:var(--body);overflow:hi
 #onMsg{font-size:.8rem;color:#ffd236;margin:0;text-align:center;max-width:30rem}
 #btnAd{position:absolute;right:max(16px, env(safe-area-inset-right, 0px));bottom:calc(16px + env(safe-area-inset-bottom, 0px));background:#ffd236;border-color:#ffd236;color:#15161a;cursor:pointer;z-index:5}
 #ad{position:absolute;inset:0;z-index:40;background:#0a0a0a;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#adVid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#adBar{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom, 0px));display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 16px}
+#adBar a{background:#ff7a1a;color:#1b1206;font-family:var(--display);font-weight:700;border-radius:999px;padding:8px 16px;text-decoration:none;font-size:.9rem}
+#adBar span{background:rgba(10,10,10,.75);border-radius:999px;padding:6px 12px;color:#fff;font-size:.85rem}
 #adIn{max-width:34rem;display:flex;flex-direction:column;gap:14px;align-items:center}
 #adLogo{font-family:var(--display);font-weight:700;font-size:clamp(2rem,8vw,3.6rem);color:#fff;line-height:1}#adLogo span{font-size:.6em}
 #adTag{font-family:var(--display);font-size:.8rem;letter-spacing:.16em;color:#ff7a1a}
@@ -38,6 +42,7 @@ body{background:var(--wall);color:var(--ink);font-family:var(--body);overflow:hi
 #adText{color:#c9d0d9;margin:0;font-size:1.05rem}
 #adCta{background:#ff7a1a;color:#1b1206;font-family:var(--display);font-weight:700;border-radius:999px;padding:12px 20px;text-decoration:none}
 #adCount{color:#9aa3ae;font-size:.9rem}
+#fulb{color:#ffd236;font-weight:700;font-size:.95rem}
 #priv{font-size:.72rem;color:#9aa3ae;margin:0;text-align:center}
 #race{position:absolute;inset:0;width:100%;height:100%;display:block;background:#3f7a4a;touch-action:none}
 #fx,#hud{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -116,7 +121,7 @@ button.pill.warn{background:var(--pla);color:#1b1206;border-color:var(--pla)}
 <div id="app">
   <canvas id="cv" aria-label="Taller de impresión 3D: movete para reponer estantes y cobrar"></canvas>
   <button class="pill" id="btnAd" type="button" hidden>▶ Titi 1 minuto · ver publicidad</button>
-  <div id="ad" hidden role="dialog" aria-label="Publicidad de SNJ Soluciones"><div id="adIn"><div id="adLogo">SNJ <span>SOLUCIONES</span></div><div id="adTag">IMPRESIÓN 3D A MEDIDA · GENERAL PACHECO</div><h2 id="adTitle"></h2><p id="adText"></p><a id="adCta" href="https://www.snjsoluciones.com.ar/" target="_blank" rel="noopener">Cotizá tu pieza en snjsoluciones.com.ar</a><div id="adCount"></div></div></div>
+  <div id="ad" hidden role="dialog" aria-label="Publicidad de SNJ Soluciones"><video id="adVid" playsinline preload="none" hidden></video><div id="adBar" hidden><a id="adCta2" href="https://www.snjsoluciones.com.ar/" target="_blank" rel="noopener">Cotizá en snjsoluciones.com.ar</a><span id="adCount2"></span></div><div id="adIn"><div id="adLogo">SNJ <span>SOLUCIONES</span></div><div id="adTag">IMPRESIÓN 3D A MEDIDA · GENERAL PACHECO</div><h2 id="adTitle"></h2><p id="adText"></p><a id="adCta" href="https://www.snjsoluciones.com.ar/" target="_blank" rel="noopener">Cotizá tu pieza en snjsoluciones.com.ar</a><div id="adCount"></div></div></div>
   <canvas id="race" hidden aria-label="Minijuego de carrera"></canvas>
   <div id="fx"><div id="joy" hidden></div><div id="knob" hidden></div></div>
   <div id="hud">
@@ -158,6 +163,7 @@ button.pill.warn{background:var(--pla);color:#1b1206;border-color:var(--pla)}
     <div class="row" id="online" hidden><button class="pill" id="onHost" type="button">Crear sala online</button><input id="onCode" type="text" maxlength="4" placeholder="Código" autocomplete="off" aria-label="Código de la sala"><button class="pill" id="onJoin" type="button">Unirme</button></div>
     <p id="onMsg" hidden></p>
     <button id="play" type="button">Jugar</button>
+    <a id="fulb" href="fulbito/" hidden>⚽ Otro juego: Fulbito SNJ, fútbol con amigos</a>
     <a id="cta" href="/">¿Querés tu propia pieza impresa en 3D? Cotizala en SNJ Soluciones</a>
   </div>
 </div>
@@ -1439,15 +1445,24 @@ function netUI(){ const box=$('online'); if(!box) return; box.hidden=!ONLINE_OK;
 /* publicidad de SNJ: se mira 8 segundos y Titi trabaja un minuto */
 const ADS=[['Trofeos y medallas a medida','Para torneos, clubes y empresas. Plateados o dorados, con el diseño que quieras.'],['Repuestos y piezas técnicas','¿No conseguís la pieza? La diseñamos y la imprimimos.'],['Maquetas y prototipos','De tu plano a tus manos, listas para presentar.'],['Llaveros y regalos con tu marca','Desde una unidad, con tu logo o tu nombre.']];
 let adT=0, adN=Math.floor(Math.random()*4), adCd=0;
-function showAd(){ if(adT>0||GUEST()||!started||racing) return; const a=ADS[adN++%ADS.length]; $('adTitle').textContent=a[0]; $('adText').textContent=a[1]; $('ad').hidden=false; adT=8; track('ad'); }
-function endAd(){ $('ad').hidden=true; adT=0; adCd=120; const cur=helpers.find(h=>h.super); if(cur){ if(cur.ad!==undefined) cur.ad=60; } else helpers.push({super:true,ad:60,hx:520,x:700,y:560,carry:[],state:'idle',think:0,ph:0,moving:false,ang:0,gait:3}); notify('Titi','Titi trabaja con vos durante 1 minuto.'); sfx('unlock'); celebrate(); }
+/* si la web tiene videos en ads/lista.json (["anuncio1.mp4",…]) se pasa un video horizontal tipo tele; si no, el aviso de texto */
+let ADV=[], adVideo=false, adV0=0;
+if(WEB||(location.hostname==='localhost'&&/[?&]ads=1/.test(location.search))) fetch('ads/lista.json').then(r=>r.ok?r.json():[]).then(a=>{ if(Array.isArray(a)) ADV=a.filter(x=>typeof x==='string'&&/^[\w.-]+\.(mp4|webm)$/i.test(x)); }).catch(()=>{});
+function textAd(){ adVideo=false; const v=$('adVid'); try{ v.pause(); }catch(e){} v.hidden=true; $('adBar').hidden=true; $('adIn').hidden=false; adT=8; }
+function showAd(){ if(adT>0||GUEST()||!started||racing) return; const a=ADS[adN++%ADS.length]; $('adTitle').textContent=a[0]; $('adText').textContent=a[1]; $('ad').hidden=false; track('ad');
+  if(!ADV.length){ textAd(); return; }
+  const v=$('adVid'); adVideo=true; adV0=performance.now(); adT=60; $('adIn').hidden=true; v.hidden=false; $('adBar').hidden=false; v.muted=!soundOn; v.src='ads/'+ADV[adN%ADV.length]; v.currentTime=0;
+  const p=v.play(); if(p&&p.catch) p.catch(()=>{ if(adVideo){ v.muted=true; const q=v.play(); if(q&&q.catch) q.catch(()=>{ if(adVideo) textAd(); }); } }); }
+$('adVid').addEventListener('ended',()=>{ if(adVideo&&adT>0) endAd(); }); $('adVid').addEventListener('error',()=>{ if(adVideo&&adT>0) textAd(); });
+function endAd(){ $('ad').hidden=true; adT=0; if(adVideo){ adVideo=false; try{ $('adVid').pause(); }catch(e){} } adCd=120; const cur=helpers.find(h=>h.super); if(cur){ if(cur.ad!==undefined) cur.ad=60; } else helpers.push({super:true,ad:60,hx:520,x:700,y:560,carry:[],state:'idle',think:0,ph:0,moving:false,ang:0,gait:3}); notify('Titi','Titi trabaja con vos durante 1 minuto.'); sfx('unlock'); celebrate(); }
 function updAdHelper(dt){ adCd=Math.max(0,adCd-dt); const ah=helpers.find(h=>h.ad!==undefined); if(!ah) return; if(S.un.titi){ delete ah.ad; return; } ah.ad-=dt;
   if(ah.ad<=0&&ah.state==='idle'){ if(ah.r) scene.remove(ah.r.g); if(ah.trail) ah.trail.forEach(q=>scene.remove(q)); helpers.splice(helpers.indexOf(ah),1); notify('Titi','Se terminó el minuto de Titi. Podés ver otra publicidad en un rato.'); } }
-$('btnAd').addEventListener('click',showAd); $('adCta').addEventListener('click',()=>track('cta'));
+$('btnAd').addEventListener('click',showAd); $('adCta').addEventListener('click',()=>track('cta')); $('adCta2').addEventListener('click',()=>track('cta'));
 let last=0;
 function frame(t){ const raw=Math.max(0,Math.min(0.5,(t-last)/1000||0)), dt=Math.min(0.05,raw); last=t;
   if(!vw||cv.clientWidth!==vw||cv.clientHeight!==vh) resize();
-  if(adT>0){ adT-=raw; $('adCount').textContent='Titi llega en '+Math.max(1,Math.ceil(adT))+' s'; if(adT<=0) endAd(); } else if(racing){ raceFrame(dt); } else if(started&&!paused&&GUEST()){ guestUpdate(raw); } else if(started&&!paused){ let rem=raw; while(rem>0.0005&&!racing){ const d=Math.min(0.05,rem); update(d); rem-=d; } } else if(!started) T+=dt*0.2;
+  if(adT>0&&adVideo){ const v=$('adVid'), el=(performance.now()-adV0)/1000, left=isFinite(v.duration)&&v.duration>0?Math.min(30,v.duration)-v.currentTime:0; $('adCount2').textContent=left>0?'Titi llega en '+Math.max(1,Math.ceil(left))+' s':'Cargando…'; if(el>5&&v.readyState<2) textAd(); else if(v.currentTime>=30||el>45) endAd(); }
+  else if(adT>0){ adT-=raw; $('adCount').textContent='Titi llega en '+Math.max(1,Math.ceil(adT))+' s'; if(adT<=0) endAd(); } else if(racing){ raceFrame(dt); } else if(started&&!paused&&GUEST()){ guestUpdate(raw); } else if(started&&!paused){ let rem=raw; while(rem>0.0005&&!racing){ const d=Math.min(0.05,rem); update(d); rem-=d; } } else if(!started) T+=dt*0.2;
   sync(dt); hud(); requestAnimationFrame(frame); }
 function setPick(v){ if(v!==undefined){ S.sahur=v?1:0; if(player.r){ scene.remove(player.r.g); player.r=null; } } $('pickA').classList.toggle('warn',!S.sahur); $('pickB').classList.toggle('warn',!!S.sahur); }
 $('pickA').addEventListener('click',()=>setPick(false)); $('pickB').addEventListener('click',()=>setPick(true));
@@ -1459,7 +1474,7 @@ let modeArm='';
 document.querySelectorAll('#modes button').forEach(b=>b.addEventListener('click',()=>{ if(started) return; const m=b.dataset.m; if(m===MD()) return;
   if((S.pt>5||Object.keys(S.un).length>2)&&modeArm!==m){ modeArm=m; b.textContent='Empieza de cero. Tocá de nuevo'; setTimeout(()=>{ if(modeArm===m&&!started) refreshStart(); },3500); return; }
   const kf=S.found, ks=S.sahur, kn=S.name, fr=fresh(); if(m==='c') fr.mode='c'; start(fr); S.found=kf; S.sahur=ks; S.name=kn; save(); refreshStart(); }));
-function boot(data){ start(data); resize(); refreshStart(); netUI();
+function boot(data){ start(data); resize(); refreshStart(); netUI(); $('fulb').hidden=!WEB;
   let nm=S.name||''; if(!nm){ try{ nm=localStorage.getItem('snj-name')||''; }catch(e){} } $('pname').value=nm; renderBoard();
 
   if(offlineGain>0){ $('offline').hidden=false; $('offline').textContent+=' Mientras no estabas, el taller ganó $'+offlineGain.toLocaleString('es-AR')+'.'; }
