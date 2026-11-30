@@ -101,7 +101,28 @@ button.pill.warn{background:var(--pla);color:#1b1206;border-color:var(--pla)}
 #help summary:focus-visible,#cta:focus-visible{outline:3px solid var(--pla);outline-offset:2px}
 #help ul{margin:6px 0 0;padding-left:1.2rem;display:flex;flex-direction:column;gap:3px;line-height:1.35}
 #cta{color:var(--pla);font-weight:700;font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
-#start{overflow-y:auto}
+#start{overflow-y:auto;justify-content:flex-start;padding-top:24px;padding-bottom:28px;transition:opacity .35s ease}
+#start.bye{opacity:0;pointer-events:none}
+#startIn{width:min(100%,34rem);display:flex;flex-direction:column;gap:14px;align-items:center;margin:auto}
+#start .lead{max-width:30rem}
+.scard{width:100%;box-sizing:border-box;background:rgba(21,23,27,.88);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left;animation:sup .5s cubic-bezier(.2,.9,.3,1) both}
+.scard:nth-of-type(2){animation-delay:.07s}.scard:nth-of-type(3){animation-delay:.14s}
+@keyframes sup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.scard h2,.scard summary{font-family:var(--display);font-size:1.1rem;color:#fff;margin:0;display:flex;align-items:center;gap:10px;font-weight:700}
+.scard summary{cursor:pointer;list-style:none;text-align:left;padding:0}.scard summary::-webkit-details-marker{display:none}.scard summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}details[open].scard summary::after{transform:rotate(180deg)}
+.scard h2 i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--pla);color:#1b1206;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;flex:none}
+#start .scard .hint{max-width:none;font-size:.9rem;font-weight:500}.scard .hint b{color:#fff}
+.scard .row{justify-content:flex-start}.scard #pname{width:100%;box-sizing:border-box;text-align:left}
+#start #help{width:100%;font-size:inherit;color:inherit}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:10px}
+.how>div{background:#0d0f13;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.how b{font-family:var(--display);color:#fff}.how small{color:var(--muted);font-size:.84rem;line-height:1.35}
+#start #board{width:100%;box-sizing:border-box;background:transparent;border:0;padding:0}
+#start .logo{animation:sup .5s both}
+button.pill,#play{transition:transform .12s,filter .12s}button.pill:hover,#play:hover{transform:translateY(-2px);filter:brightness(1.12)}button.pill:active,#play:active{transform:translateY(1px) scale(.97)}
+#money.bump{animation:mbump .35s cubic-bezier(.2,1.8,.4,1)}@keyframes mbump{0%{transform:scale(1)}45%{transform:scale(1.14)}100%{transform:scale(1)}}
+.chg{animation:chg .6s ease}@keyframes chg{0%{box-shadow:0 0 0 0 rgba(255,122,26,.9)}100%{box-shadow:0 0 0 14px rgba(255,122,26,0)}}
+@media (prefers-reduced-motion:reduce){.scard,#start .logo,#money.bump,.chg{animation:none}button.pill,#play,#start{transition:none}}
 #pname{font:inherit;font-family:var(--display);font-weight:700;font-size:1.05rem;text-align:center;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;width:min(100%,16rem);-webkit-user-select:text;user-select:text}
 #pname:focus-visible{outline:3px solid var(--pla);outline-offset:2px}
 #board{width:min(100%,22rem);background:rgba(22,25,30,.9);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem;text-align:left;display:flex;flex-direction:column;gap:3px;font-variant-numeric:tabular-nums}
@@ -149,23 +170,49 @@ button.pill.warn{background:var(--pla);color:#1b1206;border-color:var(--pla)}
       <div class="card" id="carry"></div>
     </div>
   </div>
-  <div id="start">
+  <div id="start"><div id="startIn">
     <div class="logo">SNJ SOLUCIONES<span>TALLER 3D</span></div>
-    <p>Imprimí, reponé los estantes, cobrá en la caja y ampliá el taller. Te movés con WASD o las flechas; en el celular, arrastrando el dedo.</p>
+    <p class="lead">Manejá tu propio taller de impresión 3D: imprimí, vendé y hacelo crecer hasta las 5 estrellas. Son tres pasos y a jugar.</p>
     <p class="off" id="offline" hidden></p>
-    <details id="help"><summary>Cómo se juega</summary><ul><li>Acercate a una impresora para agarrar lo que imprimió y llevalo a su estante.</li><li>Parate detrás del mostrador para cobrar y juntá la plata de la punta.</li><li>Quedate quieto sobre un círculo del piso para comprar impresoras, ayudantes y mejoras.</li><li>Si falta filamento, llevá una bobina; si una impresora se rompe, parate al lado.</li><li>Los pedidos especiales pagan doble y los de la camioneta, triple.</li><li>Llegá a 5 estrellas lo más rápido posible para entrar en la tabla.</li></ul></details>
-    <input id="pname" type="text" maxlength="16" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre">
-    <div id="board"></div>
-    <p id="priv" hidden>Guardamos el nombre que pongas y tu avance en el juego para la tabla y las estadísticas de SNJ.</p>
-    <div class="row" id="slots"><button class="pill" type="button" data-s="1">Partida 1</button><button class="pill" type="button" data-s="2">Partida 2</button><button class="pill" type="button" data-s="3">Partida 3</button></div>
-    <div class="row" id="modes"><button class="pill" type="button" data-m="n">Modo normal</button><button class="pill" type="button" data-m="c">Modo corto · 15 min</button></div>
-    <div class="row" id="pick" hidden><button class="pill" id="pickA" type="button">Juan</button><button class="pill" id="pickB" type="button">Carretel</button></div>
-    <div class="row" id="online" hidden><button class="pill" id="onHost" type="button">Crear sala online</button><input id="onCode" type="text" maxlength="4" placeholder="Código" autocomplete="off" aria-label="Código de la sala"><button class="pill" id="onJoin" type="button">Unirme</button></div>
-    <p id="onMsg" hidden></p>
+    <section class="scard">
+      <h2><i>1</i>Tu nombre</h2>
+      <p class="hint">Es el que aparece en la tabla si llegás a las 5 estrellas.</p>
+      <input id="pname" type="text" maxlength="16" placeholder="Tu nombre" autocomplete="off" aria-label="Tu nombre">
+      <p id="priv" hidden>Guardamos el nombre que pongas y tu avance en el juego para la tabla y las estadísticas de SNJ.</p>
+      <div class="row" id="pick" hidden><button class="pill" id="pickA" type="button">Juan</button><button class="pill" id="pickB" type="button">Carretel</button></div>
+    </section>
+    <section class="scard">
+      <h2><i>2</i>Tu partida</h2>
+      <p class="hint">Hay tres partidas guardadas en este dispositivo. Tocá una para seguirla o para empezar una nueva.</p>
+      <div class="row" id="slots"><button class="pill" type="button" data-s="1">Partida 1</button><button class="pill" type="button" data-s="2">Partida 2</button><button class="pill" type="button" data-s="3">Partida 3</button></div>
+      <p class="hint"><b>Modo normal:</b> la partida completa, unos 25 a 35 minutos. <b>Modo corto:</b> todo cuesta menos, unos 15 minutos. Cada modo tiene su propia tabla.</p>
+      <div class="row" id="modes"><button class="pill" type="button" data-m="n">Modo normal</button><button class="pill" type="button" data-m="c">Modo corto · 15 min</button></div>
+    </section>
+    <section class="scard" id="onCard" hidden>
+      <h2><i>3</i>¿Solo o con amigos?</h2>
+      <p class="hint">Para jugar solo, tocá <b>Jugar</b>. Para jugar varios en el mismo taller: uno toca <b>Crear sala</b>, le pasa el código de 4 letras a los demás y toca Jugar; los otros escriben el código y tocan <b>Unirme</b>.</p>
+      <div class="row" id="online" hidden><button class="pill" id="onHost" type="button">Crear sala online</button><input id="onCode" type="text" maxlength="4" placeholder="Código" autocomplete="off" aria-label="Código de la sala"><button class="pill" id="onJoin" type="button">Unirme</button></div>
+      <p id="onMsg" hidden></p>
+    </section>
     <button id="play" type="button">Jugar</button>
+    <details class="scard" id="help">
+      <summary>Cómo se juega</summary>
+      <div class="how">
+        <div><b>🖨️ Imprimir y reponer</b><small>Acercate a una impresora para agarrar lo que imprimió y llevalo a su estante.</small></div>
+        <div><b>💵 Cobrar</b><small>Parate detrás del mostrador para cobrar y juntá la plata de la punta.</small></div>
+        <div><b>⭕ Comprar</b><small>Quedate quieto sobre un círculo del piso para comprar impresoras, ayudantes y mejoras.</small></div>
+        <div><b>🧵 Mantener</b><small>Si falta filamento, llevá una bobina. Si una impresora se rompe, parate al lado.</small></div>
+        <div><b>📦 Pedidos</b><small>Los pedidos especiales pagan doble y los de la camioneta, triple.</small></div>
+        <div><b>⭐ Ganar</b><small>Llegá a 5 estrellas lo más rápido posible para entrar en la tabla.</small></div>
+      </div>
+    </details>
+    <section class="scard">
+      <h2>Tabla de tiempos</h2>
+      <div id="board"></div>
+    </section>
     <a id="fulb" href="fulbito/" hidden>⚽ Otro juego: Fulbito SNJ, fútbol con amigos</a>
     <a id="cta" href="/">¿Querés tu propia pieza impresa en 3D? Cotizala en SNJ Soluciones</a>
-  </div>
+  </div></div>
 </div>
 
 <script src="lib/three.min.js"></script>
@@ -391,7 +438,7 @@ btnReset.addEventListener('click',()=>{
   else{ resetArm=performance.now();btnReset.textContent='¿Borrar todo? Tocá de nuevo';btnReset.classList.add('warn');
     setTimeout(()=>{ if(resetArm){resetArm=0;btnReset.textContent='Reiniciar';btnReset.classList.remove('warn');} },3500); }
 });
-$('play').addEventListener('click',()=>{ if($('play').disabled) return; const nm=$('pname').value.trim().slice(0,16); S.name=nm; if(NET&&player.r){ scene.remove(player.r.g); player.r=null; } try{ localStorage.setItem('snj-name',nm); }catch(e){} $('pname').blur(); wake(); started=true; musicOn=false; elStart.hidden=true; sfx('unlock'); track('start'); });
+$('play').addEventListener('click',()=>{ if($('play').disabled) return; const nm=$('pname').value.trim().slice(0,16); S.name=nm; if(NET&&player.r){ scene.remove(player.r.g); player.r=null; } try{ localStorage.setItem('snj-name',nm); }catch(e){} $('pname').blur(); wake(); started=true; musicOn=false; elStart.classList.add('bye'); setTimeout(()=>{ elStart.hidden=true; elStart.classList.remove('bye'); },360); camIntro=1; sfx('unlock'); track('start'); });
 
 /* ---------- entrada ---------- */
 const keys={};let joy=null;
@@ -899,7 +946,7 @@ function updFly(dt){ for(const f of fly){ f.t+=dt; if(f.t<0) continue; f.m.visib
   fly=fly.filter(f=>!f.dead); }
 
 /* máquinas y muebles */
-function buildObj(o){ const g=grp(scene,o.x*U,0,o.y*U), w=o.w*U, d=o.h*U, col=o.item?ITEMS[o.item].color:'#39c8ff'; o.g=g; dyn.push(g);
+function buildObj(o){ const g=grp(scene,o.x*U,0,o.y*U), w=o.w*U, d=o.h*U, col=o.item?ITEMS[o.item].color:'#39c8ff'; o.g=g; dyn.push(g); o.pop=started?0:1; if(o.pop<1) g.scale.setScalar(0.01);
   if(o.kind==='printer'){ const MT={metalness:0.85,roughness:0.3}, GL={roughness:0.35};
     [-1,1].forEach(a=>[-1,1].forEach(b=>lathe(g,'#0a0a0a',[[0,0],[0.075,0],[0.085,0.02],[0.07,0.06],[0,0.06]],a*(w/2-0.12),0,b*(d/2-0.12))));
     rb(g,'#16191e',w,d,0.28,0.07,0,0.2,0,GL,true).rotation.x=Math.PI/2; rb(g,'#ff7a1a',w+0.012,d+0.012,0.03,0.07,0,0.345,0,GL).rotation.x=Math.PI/2;
@@ -959,7 +1006,7 @@ function drawAlert(o,kind){ if(o.alert.key===kind) return; o.alert.key=kind; con
   x.beginPath();x.moveTo(50,104);x.lineTo(64,124);x.lineTo(78,104);x.fillStyle=bg;x.fill();
   ic(x,kind==='rota'?'llave':'bobina',64,60,kind==='rota'?4.6:3.8); if(kind==='fil') txt(x,'!',102,34,44,'#e5484d'); o.alert.t.needsUpdate=true; }
 function setBar(b,W0,p){ b.visible=p>0.01; b.scale.x=Math.max(0.01,W0*p); b.position.x=-W0/2+W0*p/2; }
-function updObj(o,dt){
+function updObj(o,dt){ if(o.pop<1){ o.pop=Math.min(1,o.pop+dt*1.9); const e=1-Math.pow(1-o.pop,3); o.g.scale.setScalar(Math.max(0.01,e*(1+0.22*Math.sin(o.pop*Math.PI)))); }
   if(o.kind==='desk') return;
   if(o.kind==='shelf'&&S.un[o.x<1000?'cinta1':o.x<1600?'cinta2':'cinta3']){ if(!o.beltG){ o.beltG=grp(o.g,0,0,0); for(let i=0;i<4;i++) prop(o.beltG,'k_conveyor-stripe',0,0,-1.6-i*1.0,1.0,0); o.beltI=makeItem(o.item); o.beltI.scale.setScalar(0.9); o.beltG.add(o.beltI); } o.beltA=Math.max(0,(o.beltA||0)-dt*1.2); o.beltI.visible=o.beltA>0; o.beltI.position.set(0,0.42,-4.9+(1-o.beltA)*3.8); }
   setCount(o.slots,o.count); if(o.empty){ o.empty.s.visible=o.count===0; o.empty.s.position.y=2.75+Math.sin(T*4)*0.08; }
@@ -977,11 +1024,12 @@ function updObj(o,dt){
 }
 
 /* círculos de compra */
-function buildPad(p){ const g=grp(scene,p.x*U,0,p.y*U); p.g=g; dyn.push(g); p.tx=tex(256,256); p.key=null;
+function buildPad(p){ const g=grp(scene,p.x*U,0,p.y*U); p.g=g; dyn.push(g); p.pop=started?0:1; p.tx=tex(256,256); p.key=null;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(2.1,2.1),new THREE.MeshBasicMaterial({map:p.tx.t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=0.03;g.add(m);
   p.ring=new THREE.Mesh(new THREE.RingGeometry(1.02,1.1,48),new THREE.MeshBasicMaterial({color:'#ff7a1a',transparent:true,depthWrite:false}));p.ring.rotation.x=-Math.PI/2;p.ring.position.y=0.035;g.add(p.ring); }
 function updPad(p){ const paid=S.paid[p.id]||0,left=Math.ceil(p.cost-paid),can=S.money>=1,key=left+'|'+can;
-  p.ring.scale.setScalar(1+Math.sin(T*4)*0.03); p.ring.material.opacity=can?0.95:0.3;
+  if(p.pop<1){ p.pop=Math.min(1,p.pop+0.04); const e=1-Math.pow(1-p.pop,3); p.g.scale.setScalar(Math.max(0.01,e*(1+0.25*Math.sin(p.pop*Math.PI)))); }
+  { const aff=S.money>=p.cost-paid; p.ring.scale.setScalar(1+Math.sin(T*(aff?7:4))*(aff?0.06:0.03)); } p.ring.material.opacity=can?0.95:0.3;
   if(key===p.key) return; p.key=key; const x=p.tx.x; x.clearRect(0,0,256,256);
   x.beginPath();x.arc(128,128,118,0,7);x.fillStyle=can?'rgba(255,244,230,.95)':'rgba(240,243,246,.85)';x.fill();
   x.setLineDash([16,11]);x.strokeStyle=can?'#ff7a1a':'#8a96a3';x.lineWidth=7;x.stroke();x.setLineDash([]);
@@ -1204,7 +1252,7 @@ function bubble(c,spec){ const r=c.r, w=!spec&&c.state==='shop'?c.wish[c.wi]:nul
   r.bub.t.needsUpdate=true; }
 
 const fv=new THREE.Vector3();
-let vw=0,vh=0,camX=6,camZ=6,camInit=false;
+let vw=0,vh=0,camX=6,camZ=6,camInit=false,camIntro=0;
 function notify(title,text){ evp('no',title,text); const box=$('toasts'); if(!box) return; while(box.children.length>=2) box.removeChild(box.firstChild); const d=document.createElement('div'); d.className='card toast'; const a=document.createElement('span'); a.className='ct'; a.textContent=title; d.appendChild(a); d.appendChild(document.createTextNode(text)); box.appendChild(d); setTimeout(()=>{ if(d.parentNode) d.parentNode.removeChild(d); },5000); }
 function say(c,s){ if(T-(c.sayT||-9)<4) return; c.sayT=T; fl(c.x,c.y,3.0,s,'#15161a','say'); }
 function fl(x,y,h,s,col,cls){ evp('fl',Math.round(x),Math.round(y),h,s,col,cls); fv.set(x*U,h,y*U).project(cam); if(fv.z>1) return;
@@ -1248,7 +1296,7 @@ function sync(dt){
   cTmp.copy(cNight).lerp(cDay,k).lerp(cDusk,dusk*0.45); scene.background.copy(cTmp);
   lampA.intensity=lampB.intensity=(1-k)*0.9;
   // cámara
-  const asp=vw/vh||1, D=Math.max(15.5,8.6/(0.65*asp)), tilt=0.84, w=roomW()*U;
+  camIntro=Math.max(0,camIntro-dt*0.7); const asp=vw/vh||1, D=Math.max(15.5,8.6/(0.65*asp))*(1+0.6*camIntro*camIntro), tilt=0.84, w=roomW()*U;
   const tx=Math.max(Math.min(w/2,7),Math.min(Math.max(w/2,w-7),player.x*U)), tz=Math.max(3.5,Math.min(player.out?22:20,player.y*U+0.6));
   if(!camInit){camX=tx;camZ=tz;camInit=true;} camX+=(tx-camX)*Math.min(1,dt*6);camZ+=(tz-camZ)*Math.min(1,dt*6);
   cam.position.set(camX,D*Math.sin(tilt),camZ+D*Math.cos(tilt)); cam.lookAt(camX,0.5,camZ);
@@ -1315,12 +1363,14 @@ function tutorial(){ if(!tutM){ tutM=grp(scene); const c=add(tutM,G.cone,new THR
   while(S.tut<TUT.length&&TUT[S.tut][2]()) S.tut++;
   const on=started&&S.tut<TUT.length; tutM.visible=on; if(!on) return null; const p=TUT[S.tut][1](); tutM.position.set(p[0]*U,3.1+Math.sin(T*5)*0.25,p[1]*U); return TUT[S.tut][0]; }
 const last_={};
-function setHTML(el,k,h){ if(last_[k]!==h){ last_[k]=h; el.innerHTML=h; } }
+function setHTML(el,k,h){ if(last_[k]!==h){ const first=last_[k]===undefined; last_[k]=h; el.innerHTML=h; if(!first&&(k==='s'||k==='h')){ el.classList.remove('chg'); void el.offsetWidth; el.classList.add('chg'); } } }
+let moneyShown=0, moneyBumpT=0;
 $('btnLocal').addEventListener('click',()=>{ if(!started||paused||racing||GUEST()) return; const L=localList(); if(L.length<2) return; goLocal(L[(L.indexOf(S.local)+1)%L.length]); });
 function hud(){ $('btnAd').hidden=!(started&&!GUEST()&&!S.un.titi&&S.un.s_soporte&&adCd<=0&&adT<=0&&!helpers.some(h=>h.ad!==undefined));
   { const np=$('netPill'); np.hidden=!NET; if(NET){ const n=GUEST()?Object.keys(PEERS).length:PL2().length; setHTML(np,'np','Sala '+NET.code+' · '+(GUEST()?(performance.now()-NET.rx>5000?'esperando al anfitrión…':NET.hpz?'el anfitrión está en pausa':(n+1)+' jugadores · taller de '+(NET.peer||'tu amigo')):(n?(n+1)+' jugadores':'esperando jugadores'))); } }
-  { const L=localList(), b=$('btnLocal'); b.hidden=L.length<2; if(L.length>1) setHTML(b,'bl','Local '+S.local+' → ir al '+L[(L.indexOf(S.local)+1)%L.length]); }
+  { const L=localList(), b=$('btnLocal'); b.hidden=L.length<2||GUEST(); if(L.length>1) setHTML(b,'bl','Local '+S.local+' → ir al '+L[(L.indexOf(S.local)+1)%L.length]); }
   $('btnShare').hidden=!(S.star5>1);
+  { const mv=Math.floor(S.money), now=performance.now(); if(mv>moneyShown&&now-moneyBumpT>420&&started){ moneyBumpT=now; elMoney.classList.remove('bump'); void elMoney.offsetWidth; elMoney.classList.add('bump'); } moneyShown=mv; }
   setHTML(elMoney,'m','$ '+Math.floor(S.money).toLocaleString('es-AR'));
   setHTML(elCarry,'c','<span class="ct">Bandeja</span>'+player.carry.length+' de '+player.cap+'<span class="bar"><i style="width:'+Math.round(player.carry.length/player.cap*100)+'%"></i></span>');
   setHTML($('phoneClock'),'pc',fmtT(S.pt||0)); setHTML($('timer'),'tm','⏱ '+fmtT(S.pt||0)+(S.star5>1?' · 5★ '+fmtT(S.star5):''));
@@ -1436,7 +1486,7 @@ setInterval(()=>{ if(!NET||!NET.tr) return; const now=performance.now();
   else { if(!NET.ready){ if(now-(NET.tx||0)>=900){ NET.tx=now; NET.tr.send({t:'hi',v:PV,id:NET.id,name:NET.me}); } if(now-NET.t0>20000){ netEnd('No encontré esa sala. Revisá el código y que el anfitrión ya haya tocado Jugar.'); } }
     else { const sig=r0(player.x)+','+r0(player.y)+','+(player.moving?1:0); if(now-(NET.tx||0)>=(sig!==NET.sig?230:1500)){ NET.tx=now; NET.sig=sig; NET.tr.send({t:'p',v:PV,id:NET.id,x:r0(player.x),y:r0(player.y),a:r2(player.ang),m:player.moving?1:0,o:player.out?1:0,name:NET.me}); } if(now-NET.rx>30000) netEnd('Se perdió la conexión con la sala.'); } } },60);
 addEventListener('pagehide',()=>{ if(NET&&NET.tr){ try{ NET.tr.send({t:'bye',v:PV,id:NET.id,h:NET.role==='host'?1:0}); }catch(e){} } });
-function netUI(){ const box=$('online'); if(!box) return; box.hidden=!ONLINE_OK; const msg=$('onMsg');
+function netUI(){ const box=$('online'); if(!box) return; box.hidden=!ONLINE_OK; $('onCard').hidden=!ONLINE_OK; const msg=$('onMsg');
   $('onHost').addEventListener('click',()=>{ if(NET) return; const code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join(''); msg.hidden=false; msg.textContent='Creando sala…';
     netOpen(code,netMsg).then(tr=>{ NET={role:'host',id:'h',code,tr,rx:performance.now(),rs:0}; msg.textContent='Sala '+code+': pasales este código a tus amigos y tocá Jugar. Entran con "Unirme", todos los que quieran.'; $('onHost').textContent='Sala '+code; $('onJoin').disabled=true; $('onCode').disabled=true; }).catch(()=>{ msg.textContent='No se pudo crear la sala. Probá de nuevo en un rato.'; }); });
   $('onJoin').addEventListener('click',()=>{ if(NET) return; const code=$('onCode').value.trim().toUpperCase(); if(code.length!==4){ msg.hidden=false; msg.textContent='Escribí el código de 4 letras de la sala.'; return; } msg.hidden=false; msg.textContent='Conectando a la sala '+code+'…'; const me=$('pname').value.trim().slice(0,16);
