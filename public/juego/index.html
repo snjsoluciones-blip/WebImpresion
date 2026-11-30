@@ -109,6 +109,7 @@ button.pill.warn{background:var(--pla);color:#1b1206;border-color:var(--pla)}
     <div class="row">
       <div class="pill" id="money">$ 0</div>
       <div class="pill" id="timer" aria-label="Tiempo de juego">0:00</div>
+      <button class="pill" id="btnLocal" type="button" hidden>Ir a otro local</button>
       <div class="grow"></div>
       <button class="pill" id="btnSound" type="button">Sonido: sí</button>
       <button class="pill" id="btnShare" type="button" hidden>Copiar resultado</button>
@@ -257,6 +258,17 @@ PADS.forEach((p,i)=>{ if(i>1&&!p.fixed) p.cost=Math.round(p.cost*1.8/10)*10; });
 /* modo corto: todo cuesta menos, tabla aparte */
 const MODEF=0.55; PADS.forEach(p=>{ p.c0=p.cost; });
 function applyMode(){ const f=S.mode==='c'?MODEF:1; PADS.forEach(p=>{ if(!p.rep) p.cost=Math.max(10,Math.round(p.c0*f/5)*5); }); }
+/* mejoras infinitas: aparecen cuando se termina cada cadena de mejoras, y cada nivel cuesta 30% más */
+[['inf_speed','Impresoras +5%','A','rapida4',400],['inf_price','Precios +5%','B','bandeja5',500],['inf_staff','Empleados +5%','C','robot4',450],['inf_cli','Clientes +5%','D','caja2',450]].forEach(q=>PADS.push({id:q[0],base:q[4],cost:q[4],nm0:q[1],name:q[1],x:SLOT[q[2]][0],y:SLOT[q[2]][1],fixed:true,rep:true,inf:true,reqf:()=>!!S.un[q[3]]}));
+const infL=k=>(S.inf&&S.inf[k])||0;
+function refreshInf(){ PADS.forEach(p=>{ if(p.inf){ p.cost=Math.round(p.base*Math.pow(1.3,infL(p.id))*(S.local||1)/10)*10; p.name=p.nm0+' · nivel '+(infL(p.id)+1); } }); }
+/* varios locales: cada uno guarda su plata y sus compras; lo demás (nombre, tiempo, logros) es común */
+const LK=['money','pile','un','paid','local','mi','mb','st','ts','inf','splits','adT','ads'];
+function localList(){ return Object.keys(S.locs||{}).map(Number).concat([S.local]).sort((a,b)=>a-b); }
+function goLocal(n){ if(n===S.local) return; const cur={}; LK.forEach(k=>{ if(S[k]!==undefined) cur[k]=S[k]; }); cur.ts=Date.now();
+  const locs=S.locs||{}; locs[S.local]=cur; const nx=locs[n]||fresh(n); delete locs[n];
+  const ns=Object.assign({},S); LK.forEach(k=>{ delete ns[k]; }); LK.forEach(k=>{ if(nx[k]!==undefined) ns[k]=nx[k]; }); ns.locs=locs;
+  start(ns); save(); sfx('unlock'); notify('Local '+n,offlineGain>0?'Mientras no estabas, este local ganó $'+offlineGain.toLocaleString('es-AR')+'.':'Cada local tiene su propia plata.'); }
 PADS.forEach(p=>{ if(p.slot){p.x=SLOT[p.slot][0];p.y=SLOT[p.slot][1];} else if(p.x===undefined){p.x=OBJ[p.id].x;p.y=OBJ[p.id].y;} });
 const MISSIONS=[
   ['Vendé 8 llaveros',s=>s.sold.llavero||0,8,20],['Cobrale a 6 clientes',s=>s.clients,6,30],['Cambiá 1 bobina de filamento',s=>s.spools,1,30],
@@ -277,8 +289,8 @@ function save(){ S.ts=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(S
 const roomW=()=>S.un.amp2?2200:S.un.amp1?1600:1000;
 const zone=()=>S.un.amp2?3:S.un.amp1?2:1;
 const cnt=ids=>ids.filter(k=>S.un[k]).length;
-const speedMul=()=>1+0.22*cnt(['rapida1','rapida2','rapida3','rapida4']);
-const priceOf=it=>Math.round(ITEMS[it].price*S.local*(1+0.03*Math.min(6,S.fam||0)));
+const speedMul=()=>(1+0.22*cnt(['rapida1','rapida2','rapida3','rapida4']))*(1+0.05*infL('inf_speed'));
+const priceOf=it=>Math.round(ITEMS[it].price*S.local*(1+0.03*Math.min(6,S.fam||0))*(1+0.05*infL('inf_price')));
 const shelfIds=()=>OID.filter(id=>OBJ[id].kind==='shelf'&&S.un[id]);
 function start(data){
   S=(data&&data.un)?data:(load()||fresh());
@@ -303,7 +315,7 @@ function applyUnlocks(){
   const n=cnt(['robot1','robot2','robot2b','robot3','robot4']);
   while(helpers.filter(h=>!h.super&&!h.tmp).length<n) helpers.push({hx:300+helpers.length*220,x:700+helpers.length*60,y:320,carry:[],state:'idle',think:0,ph:0,moving:false,ang:0,robot:true});
   if(S.un.titi&&!helpers.some(h=>h.super)) helpers.push({super:true,hx:520,x:700,y:560,carry:[],state:'idle',think:0,ph:0,moving:false,ang:0,gait:3});
-  done=PADS.every(p=>p.id==='local2'||p.fixed||S.un[p.id]); PADS.find(p=>p.id==='publi').cost=adCost();
+  done=PADS.every(p=>p.id==='local2'||p.fixed||S.un[p.id]); PADS.find(p=>p.id==='publi').cost=adCost(); refreshInf();
   buildShell();
 }
 
@@ -423,7 +435,7 @@ function update(dt){
       const paid=S.paid[p.id]||0, a=Math.min(S.money,p.cost-paid,Math.max(60,p.cost/1.2)*dt);
       S.money-=a; S.paid[p.id]=paid+a;
       if(S.paid[p.id]>=p.cost-0.001){ delete S.paid[p.id];
-        if(p.id==='local2'){ const n=S.local+1, kf=S.found, ks=S.sahur, k5=S.star5||1, kn=S.name, km=S.mode; const fr=fresh(n); fr.mode=km; start(fr); S.found=kf; S.sahur=ks; S.star5=k5; S.name=kn; save(); celebrate(); sfx('unlock'); fl(player.x,player.y,2.6,'¡Local '+n+' abierto! Todo vale ×'+n,'#ffd236'); return; }
+        if(p.id==='local2'){ S.un.local2=1; const n=Math.max.apply(null,localList())+1; goLocal(n); celebrate(); fl(player.x,player.y,2.6,'¡Local '+n+' abierto! Todo vale ×'+n,'#ffd236'); return; }
         if(p.rep){ onRepeat(p); save(); break; }
         S.un[p.id]=1; applyUnlocks(); collide(player,16); fl(p.x,p.y,1.8,'¡'+p.name+'!','#ffd236'); sfx('unlock'); celebrate(); save(); track('buy',{pad:p.id}); }
       else if(Math.random()<dt*12) sfx('pay');
@@ -483,7 +495,7 @@ function updateHelper(h,dt){
     if(best){h.task=best;h.state='toSrc';}
     return;
   }
-  const t=h.task, spd=h.super?1150:185;
+  const t=h.task, spd=h.super?1150:185*(1+0.05*infL('inf_staff'));
   if(t.fix||t.cash){ const [x,y]=dstPoint(t.dst); if(moveTo(h,x,y,spd,dt)){ if(t.fix){ if(t.dst.broken){ t.dst.broken=false;t.dst.fix=0;S.st.repairs++;sfx('fix'); } } else if(S.pile>0){ S.money+=S.pile; S.pile=0; earnedEver=true; sfx('coin'); } h.state='idle'; h.think=0.05; } return; }
   if(h.state==='toSrc'){ const [x,y]=srcPoint(t.src);
     if(moveTo(h,x,y,spd,dt)){ h.ang=t.src===RACK?-Math.PI/2:Math.PI;
@@ -536,7 +548,7 @@ function spawnCustomer(){
 function updateCustomers(dt){
   const nSh=shelfIds().length, spd=140;
   spawnT-=dt;
-  if(spawnT<=0){ spawnT=(3.0/(1+0.4*(nSh-1)))*(0.7+Math.random()*0.6)*(promo>0?2:1)*(S.adT>0?0.5:1); if(customers.length<Math.min(18,4+2*nSh)+(S.adT>0?6:0)) spawnCustomer(); }
+  if(spawnT<=0){ spawnT=(3.0/(1+0.4*(nSh-1)))*(0.7+Math.random()*0.6)*(promo>0?2:1)*(S.adT>0?0.5:1)/(1+0.05*infL('inf_cli')); if(customers.length<Math.min(18,4+2*nSh)+(S.adT>0?6:0)) spawnCustomer(); }
   for(const c of customers){
     if(c.state==='car'){ c.hide=true; continue; }
     if(c.state==='walkin'){ c.hide=false; if(moveTo(c,655,H+6,spd,dt)) c.state='shop'; continue; }
@@ -1198,7 +1210,8 @@ function sync(dt){
 let fair=null, fairT=260, famT=210, fairG=null, racing=null;
 const FAIR={x:830,y:H+84}, FAMOSOS=['DJ Capa','La Tana Torres','El Rayo Méndez','Piloto Fantasma','Chef Filamento','Lola Maqueta'];
 function onRepeat(p){
-  if(p.id==='publi'){ S.adT=60; S.ads=(S.ads||0)+1; p.cost=adCost(); notify('Publicidad','Campaña activa: más clientes por 60 s.'); fl(p.x,p.y,1.8,'¡Publicidad en marcha!','#ffd236'); sfx('unlock'); }
+  if(p.inf){ S.inf=S.inf||{}; S.inf[p.id]=infL(p.id)+1; refreshInf(); player.still=-1.2; fl(p.x,p.y,1.8,'¡'+p.nm0+'!','#ffd236'); sfx('unlock'); celebrate(); }
+  else if(p.id==='publi'){ S.adT=60; S.ads=(S.ads||0)+1; p.cost=adCost(); notify('Publicidad','Campaña activa: más clientes por 60 s.'); fl(p.x,p.y,1.8,'¡Publicidad en marcha!','#ffd236'); sfx('unlock'); }
   else if(p.id==='carrera'){ S.raceCd=90; startRace(); }
 }
 const adCost=()=>Math.round(120*Math.pow(1.25,S.ads||0)/10)*10;
@@ -1249,7 +1262,8 @@ function tutorial(){ if(!tutM){ tutM=grp(scene); const c=add(tutM,G.cone,new THR
   const on=started&&S.tut<TUT.length; tutM.visible=on; if(!on) return null; const p=TUT[S.tut][1](); tutM.position.set(p[0]*U,3.1+Math.sin(T*5)*0.25,p[1]*U); return TUT[S.tut][0]; }
 const last_={};
 function setHTML(el,k,h){ if(last_[k]!==h){ last_[k]=h; el.innerHTML=h; } }
-function hud(){
+$('btnLocal').addEventListener('click',()=>{ if(!started||paused||racing) return; const L=localList(); if(L.length<2) return; goLocal(L[(L.indexOf(S.local)+1)%L.length]); });
+function hud(){ { const L=localList(), b=$('btnLocal'); b.hidden=L.length<2; if(L.length>1) setHTML(b,'bl','Local '+S.local+' → ir al '+L[(L.indexOf(S.local)+1)%L.length]); }
   $('btnShare').hidden=!(S.star5>1);
   setHTML(elMoney,'m','$ '+Math.floor(S.money).toLocaleString('es-AR'));
   setHTML(elCarry,'c','<span class="ct">Bandeja</span>'+player.carry.length+' de '+player.cap+'<span class="bar"><i style="width:'+Math.round(player.carry.length/player.cap*100)+'%"></i></span>');
@@ -1308,7 +1322,7 @@ const playBtn=$('play'); playBtn.disabled=true; playBtn.textContent='Cargando…
 Promise.all([loadModels((n,t)=>{ playBtn.textContent='Cargando '+n+'/'+t; }),loadProps()]).then(()=>{ exterior(); prop(CT.g,'k_cash-register',0.02,0.93,-1.0,0.62,-Math.PI/2); playBtn.disabled=false; playBtn.textContent='Jugar';
   if(hot&&hot.ready) hot.ready(boot); else boot((hot&&hot.data)||null); })
  .catch(()=>{ playBtn.textContent='No se pudo cargar'; elHint.textContent='No se pudieron cargar los personajes. Recargá la página.'; });
-window.__snj={get S(){return S;},get player(){return player;},get customers(){return customers;},get order(){return order;},get T(){return T;},set T(v){T=v;},OBJ,set orderT(v){orderT=v;},set famT(v){famT=v;},set fairT(v){fairT=v;},get fair(){return fair;},get racing(){return racing;},set mode(v){ S.mode=v; applyMode(); },get keys(){return keys;},set bot(v){BOT=v;},step(n,dt){ for(let i=0;i<n;i++) update(dt); },dbg:{visiblePads:()=>visiblePads(),queue:()=>queue,helpers:()=>helpers,CASHSPOT,PILE,RACK,PADS},set thiefT(v){thiefT=v;},set promoT(v){promoT=v;},get thief(){return thief;},apply:()=>applyUnlocks()};
+window.__snj={get S(){return S;},get player(){return player;},get customers(){return customers;},get order(){return order;},get T(){return T;},set T(v){T=v;},OBJ,set orderT(v){orderT=v;},set famT(v){famT=v;},set fairT(v){fairT=v;},get fair(){return fair;},get racing(){return racing;},set mode(v){ S.mode=v; applyMode(); },goLocal,localList,get keys(){return keys;},set bot(v){BOT=v;},step(n,dt){ for(let i=0;i<n;i++) update(dt); },dbg:{visiblePads:()=>visiblePads(),queue:()=>queue,helpers:()=>helpers,CASHSPOT,PILE,RACK,PADS},set thiefT(v){thiefT=v;},set promoT(v){promoT=v;},get thief(){return thief;},apply:()=>applyUnlocks()};
 })();
 </script>
 </body>
