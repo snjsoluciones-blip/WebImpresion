@@ -13,3 +13,6 @@ create table if not exists public.fulbito_partidos (
 create index if not exists fulbito_partidos_modo_idx on public.fulbito_partidos (modo, creado desc);
 -- Solo el servidor (service_role) lee y escribe: RLS activado y sin políticas públicas.
 alter table public.fulbito_partidos enable row level security;
+
+-- Asistencias (Fulbito v46)
+alter table public.fulbito_partidos add column if not exists asistencias int not null default 0;

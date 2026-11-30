@@ -42,12 +42,13 @@ export async function POST(req: NextRequest) {
   const modo = b.mode === "online" ? "online" : b.mode === "maquina" ? "maquina" : null;
   const dif = ["", "Fácil", "Normal", "Difícil"].includes(String(b.dif ?? "")) ? String(b.dif ?? "") : null;
   const jugadores = entero(b.players, 1, 30);
-  if (!pid || goles === null || gano === null || !modo || dif === null || jugadores === null) return vacio();
+  const asistencias = b.assists === undefined ? 0 : entero(b.assists, 0, 7);
+  if (!pid || goles === null || gano === null || !modo || dif === null || jugadores === null || asistencias === null) return vacio();
 
   const cliente = db();
   if (!cliente) return vacio();
   try {
-    await cliente.from(FULBITO).insert({ pid, nombre, goles, gano: gano === 1, modo, dif, jugadores });
+    await cliente.from(FULBITO).insert({ pid, nombre, goles, asistencias, gano: gano === 1, modo, dif, jugadores });
   } catch {}
   return vacio();
 }
