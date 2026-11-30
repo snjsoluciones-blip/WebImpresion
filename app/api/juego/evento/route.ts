@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { db, TABLA } from "../_db";
 
-const TIPOS = new Set(["visit", "start", "ping", "buy", "star5", "cta", "exit"]);
+const TIPOS = new Set(["visit", "start", "ping", "buy", "star5", "cta", "ad", "exit"]);
 
 // Límite simple por IP (por instancia del servidor): 40 eventos por minuto.
 const golpes = new Map<string, number[]>();
