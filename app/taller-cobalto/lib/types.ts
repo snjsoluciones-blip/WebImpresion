@@ -1,3 +1,5 @@
+import { REELS_INICIALES } from "./reels";
+
 export const SOCIOS = ["Titi", "Nico", "Juan"] as const;
 export type Socio = (typeof SOCIOS)[number];
 
@@ -60,10 +62,22 @@ export interface Cliente {
   otroContacto: string; // email, Instagram, otro teléfono, etc.
 }
 
+export interface Reel {
+  id: string;
+  fecha: string; // día que sale, "AAAA-MM-DD"
+  hora: string; // "HH:MM", hora de Argentina
+  titulo: string; // el gancho
+  texto: string;
+  video: string; // link público al .mp4
+  instagram: string; // link al reel publicado, "" si todavía no
+  eliminadoEn: string;
+}
+
 export interface DB {
   proyectos: Proyecto[];
   presupuestos: Presupuesto[];
   clientes: Cliente[];
+  reels: Reel[];
 }
 
 /** Clave para comparar nombres de cliente sin importar mayúsculas ni espacios de más. */
@@ -119,5 +133,16 @@ export function normalizeDB(raw: Partial<DB> | null | undefined): DB {
       otroContacto: "",
     }));
   }
-  return { proyectos, presupuestos, clientes };
+  // Calendario de reels: la primera vez arranca con los que ya están programados.
+  const reels: Reel[] = (raw?.reels ?? REELS_INICIALES).map((r) => ({
+    id: r.id,
+    fecha: r.fecha ?? "",
+    hora: r.hora ?? "",
+    titulo: r.titulo ?? "",
+    texto: r.texto ?? "",
+    video: r.video ?? "",
+    instagram: r.instagram ?? "",
+    eliminadoEn: r.eliminadoEn ?? "",
+  }));
+  return { proyectos, presupuestos, clientes, reels };
 }

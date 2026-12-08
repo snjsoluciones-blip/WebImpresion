@@ -32,6 +32,12 @@ const ICONOS: Record<string, ReactNode> = {
       <path d="M14.5 3.5v4h4M8.5 12h7M8.5 15.5h5" />
     </svg>
   ),
+  reels: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+      <path d="M10 9.2v5.6l4.8-2.8L10 9.2Z" />
+    </svg>
+  ),
   papelera: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-12" />
@@ -44,6 +50,7 @@ const TABS = [
   { href: BASE, label: "Tablero", icono: "tablero" },
   { href: `${BASE}/clientes`, label: "Clientes", icono: "clientes" },
   { href: `${BASE}/notas`, label: "Notas", icono: "notas" },
+  { href: `${BASE}/reels`, label: "Reels", icono: "reels" },
   { href: `${BASE}/papelera`, label: "Papelera", icono: "papelera" },
 ];
 
@@ -61,6 +68,8 @@ function tituloDe(pathname: string): string {
       return "Papelera";
     case "notas":
       return "Notas";
+    case "reels":
+      return "Reels";
     case "presupuestos":
       return "Presupuestos";
     case "tareas":
