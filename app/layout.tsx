@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import PostHog from "./components/PostHog";
 import "./globals.css";
 
 // Tipografías guardadas en el proyecto (app/fonts, subconjunto latin de Google Fonts):
@@ -145,6 +146,7 @@ export default function RootLayout({
       <body className={inter.className}>
         {children}
         <Analytics />
+        <PostHog />
       </body>
     </html>
   );
