@@ -1,8 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Hairline,
   LayerLines,
@@ -14,12 +12,12 @@ import {
 } from "./ui";
 
 /* --------------------------------------------------------------------------
-   Contenido real. Los tres titulares se conservan palabra por palabra.
+   Los tres pasos reales de un pedido (antes eran frases genéricas).
    -------------------------------------------------------------------------- */
 const CHAPTERS = [
-  { kicker: "01 / Capa a capa", text: "Precisión en cada capa" },
-  { kicker: "02 / Impresión FDM", text: "Tecnología de vanguardia" },
-  { kicker: "03 / De la idea a la pieza", text: "Tu visión, hecha realidad" },
+  { kicker: "01 / Nos escribís", text: "Mandanos foto, medidas o archivo" },
+  { kicker: "02 / La diseñamos", text: "La modelamos y elegimos el material con vos" },
+  { kicker: "03 / Te llega", text: "La imprimimos y te la enviamos" },
 ] as const;
 
 type TextRange = readonly [fadeInStart: number, peakStart: number, peakEnd: number, fadeOutEnd: number];
@@ -99,14 +97,17 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
     const video = videoRef.current;
     const section = sectionRef.current;
     if (!video || !section) return;
 
     let cancelled = false;
-    let trigger: ScrollTrigger | null = null;
+    // Progreso del scroll dentro de la sección (0 a 1), suavizado. Reemplaza a GSAP ScrollTrigger:
+    // mismo efecto ("scrub" que alcanza al dedo en ~SCRUB segundos) sin cargar la librería.
+    let target = 0;
+    let progress = 0;
+    let raf = 0;
+    let lastT = 0;
     let lastSeek = -1;
     let watchdog: number | null = null;
 
@@ -139,16 +140,33 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
 
     // El trigger arranca ya: el texto y el contador no dependen del video.
     // El video se suma apenas tiene datos (y se sincroniza al progreso actual).
-    trigger = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: "bottom bottom",
-      scrub: SCRUB,
-      onUpdate: (self) => {
-        seekTo(self.progress);
-        paint(self.progress);
-      },
-    });
+    const measure = () => {
+      const r = section.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      target = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+    };
+    const tick = (t: number) => {
+      const dt = lastT ? Math.min(t - lastT, 100) : 16;
+      lastT = t;
+      const alpha = 1 - Math.exp(-dt / ((SCRUB * 1000) / 4));
+      progress += (target - progress) * alpha;
+      if (Math.abs(target - progress) < 0.0005) progress = target;
+      seekTo(progress);
+      paint(progress);
+      raf = progress === target ? 0 : requestAnimationFrame(tick);
+    };
+    const onScroll = () => {
+      measure();
+      if (!raf) {
+        lastT = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    measure();
+    progress = target;
+    paint(progress);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     const clearWatchdog = () => {
       if (watchdog !== null) {
@@ -163,13 +181,13 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
     const fail = () => {
       if (cancelled) return;
       clearWatchdog();
-      if (!trigger || trigger.progress === 0) onFail();
+      if (progress === 0) onFail();
     };
 
     const onLoadedData = () => {
       if (cancelled) return;
       clearWatchdog();
-      if (trigger) seekTo(trigger.progress, true);
+      seekTo(progress, true);
     };
     const onLoadedMetadata = () => {
       if (!cancelled) clearWatchdog();
@@ -202,7 +220,7 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
     // la fuente, el pin recalcula sus marcas de inicio/fin.
     if ("fonts" in document) {
       void document.fonts.ready.then(() => {
-        if (!cancelled) ScrollTrigger.refresh();
+        if (!cancelled) onScroll();
       });
     }
 
@@ -213,8 +231,9 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
       video.removeEventListener("error", fail);
       video.removeEventListener("loadedmetadata", onLoadedMetadata);
       video.removeEventListener("loadeddata", onLoadedData);
-      trigger?.kill();
-      trigger = null;
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
     };
   }, [onFail]);
 
@@ -258,7 +277,7 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
                   style={{ opacity: 0, transform: "translateY(16px)" }}
                 >
                   <MonoLabel rule>{chapter.kicker}</MonoLabel>
-                  <p className="t-h2 mt-5 max-w-[13ch] text-white md:mt-6">{chapter.text}</p>
+                  <p className="t-h2 mt-5 max-w-[16ch] text-white md:mt-6">{chapter.text}</p>
                 </div>
               ))}
             </div>
@@ -360,7 +379,7 @@ function StaticChapters({ loop }: { loop: boolean }) {
               {i > 0 && <Hairline animate className="my-10 md:my-14" />}
               <Reveal delay={chapterDelay(i)}>
                 <MonoLabel rule>{chapter.kicker}</MonoLabel>
-                <p className="t-h2 mt-5 max-w-[13ch] text-white md:mt-6">{chapter.text}</p>
+                <p className="t-h2 mt-5 max-w-[16ch] text-white md:mt-6">{chapter.text}</p>
               </Reveal>
             </li>
           ))}

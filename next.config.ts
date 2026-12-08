@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/fulbito", destination: "/juego/fulbito", permanent: false }];
   },
+  // Los juegos no tienen que aparecer en Google (no son páginas del negocio).
+  async headers() {
+    return [{ source: "/juego/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }, { source: "/juego", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
   async rewrites() {
     return [
       { source: "/juego", destination: "/juego/index.html" },

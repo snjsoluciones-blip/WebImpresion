@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { EASE } from "./motion";
+
 import { useReducedMotionSafe } from "./useReducedMotionSafe";
 
 export type AccordionItem = { q: string; a: ReactNode };
@@ -93,36 +92,22 @@ export default function Accordion({ items, allowMultiple = false, defaultOpen = 
               </button>
             </h3>
 
-            {reduced ? (
-              <div id={panelId} role="region" aria-labelledby={btnId} hidden={!isOpen}>
-                {content}
-              </div>
-            ) : (
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    key="panel"
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={btnId}
-                    initial={{ height: 0 }}
-                    animate={{ height: "auto" }}
-                    exit={{ height: 0 }}
-                    transition={{ duration: 0.32, ease: EASE.quart }}
-                    style={{ overflow: "hidden", contain: "layout paint" }}
-                  >
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.18, delay: 0.1 }}
-                    >
-                      {content}
-                    </motion.div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            )}
+            {/* La respuesta siempre está en la página (Google y las IA la leen aunque esté cerrada).
+                Se abre con una transición de alto hecha en CSS (grid 0fr → 1fr). */}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={btnId}
+              inert={!isOpen}
+              style={{
+                display: "grid",
+                gridTemplateRows: isOpen ? "1fr" : "0fr",
+                opacity: isOpen ? 1 : 0,
+                transition: reduced ? "none" : "grid-template-rows 320ms cubic-bezier(0.25,1,0.5,1), opacity 220ms ease 60ms",
+              }}
+            >
+              <div style={{ overflow: "hidden", minHeight: 0 }}>{content}</div>
+            </div>
           </div>
         );
       })}

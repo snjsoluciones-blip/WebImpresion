@@ -2,6 +2,7 @@
 
 import { useCallback, useSyncExternalStore, type MouseEvent } from "react";
 import { Button, WhatsAppIcon, useActiveSection, useMediaQuery, useReducedMotionSafe } from "./ui";
+import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
 
 /**
  * MobileActionBar — spec §105-106.
@@ -19,9 +20,7 @@ import { Button, WhatsAppIcon, useActiveSection, useMediaQuery, useReducedMotion
  */
 
 // Mismo número y mismo mensaje que el botón flotante de WhatsApp.
-const WHATSAPP_URL = `https://wa.me/541161256413?text=${encodeURIComponent(
-  "¡Hola! Vengo de la web de SNJ Soluciones y quiero hacer una consulta."
-)}`;
+const WHATSAPP_URL = WHATSAPP_COTIZAR;
 
 const CONTACT_ID = "contacto";
 const CONTACT_IDS = [CONTACT_ID];

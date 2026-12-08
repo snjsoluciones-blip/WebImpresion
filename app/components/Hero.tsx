@@ -10,7 +10,9 @@ import {
   MagneticButton,
   Reveal,
   useReducedMotionSafe,
+  WhatsAppIcon,
 } from "./ui";
+import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
 
 // Hero "ficha técnica" (spec §33-41): grilla editorial de 12 columnas alineada a la izquierda,
 // h1 que se imprime capa por capa (LayerText) con la segunda línea en cromo con barrido
@@ -256,8 +258,8 @@ export default function Hero() {
             {/* Sin fade: el texto principal tiene que pintarse de entrada (mide como LCP). Solo sube. */}
             <div className="snj-rise">
               <p className="t-lead mx-auto" style={{ maxWidth: "40ch" }}>
-                Modelado e impresión 3D de repuestos, matricería y series cortas.
-                Alta precisión, desde Pacheco.
+                ¿Se te rompió una pieza? La volvemos a hacer. Mandanos una foto con medidas
+                o tu archivo: la modelamos, la imprimimos y te la enviamos a todo el país.
               </p>
             </div>
 
@@ -266,29 +268,41 @@ export default function Hero() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center sm:gap-4">
                 <MagneticButton strength={0.15} radius={40} className="flex w-full sm:inline-flex sm:w-auto">
                   <Button
-                    variant="primary"
+                    variant="whatsapp"
                     size="lg"
-                    href="#contacto"
-                    icon={<ArrowIcon />}
+                    href={WHATSAPP_COTIZAR}
+                    external
+                    icon={<WhatsAppIcon className="h-5 w-5" />}
+                    iconPosition="left"
                     className="w-full max-sm:h-[52px]! sm:w-auto"
                   >
-                    Cotizar mi pieza
+                    Cotizar por WhatsApp
                   </Button>
                 </MagneticButton>
                 <MagneticButton strength={0.15} radius={40} className="flex w-full sm:inline-flex sm:w-auto">
                   <Button
                     variant="ghost"
                     size="lg"
-                    href="#galeria"
+                    href="#contacto"
                     icon={<ArrowIcon />}
                     className="w-full max-sm:h-[52px]! sm:w-auto"
                   >
-                    Ver trabajos
+                    Armar mi pedido
                   </Button>
                 </MagneticButton>
               </div>
             </Reveal>
 
+            {/* Prueba real, con trabajos hechos (nada inventado) */}
+            <Reveal delay={0.6}>
+              <p className="mt-6 text-[13px]" style={{ color: "var(--tx-3)", maxWidth: "46ch" }}>
+                Ya hicimos 500 llaveros para MC Racing en menos de una semana y 18 trofeos para
+                un campeonato.{" "}
+                <a href="#galeria" className="underline underline-offset-4" style={{ color: "var(--tx-2)" }}>
+                  Ver trabajos
+                </a>
+              </p>
+            </Reveal>
           </div>
         </div>
       </motion.div>

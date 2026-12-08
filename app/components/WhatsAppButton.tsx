@@ -12,11 +12,10 @@ import {
   usePointerFine,
   useReducedMotionSafe,
 } from "./ui";
+import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
 
 // href y mensaje intactos (spec §102). Mismo número y mismo texto que MobileActionBar.
-const WHATSAPP_URL = `https://wa.me/541161256413?text=${encodeURIComponent(
-  "¡Hola! Vengo de la web de SNJ Soluciones y quiero hacer una consulta."
-)}`;
+const WHATSAPP_URL = WHATSAPP_COTIZAR;
 
 const CONTACT_ID = "contacto";
 const CONTACT_IDS = [CONTACT_ID];

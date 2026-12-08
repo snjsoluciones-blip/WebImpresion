@@ -10,7 +10,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 export type QuotePreset = { material?: string; servicio?: string };
 export type QuoteCtx = { preset: QuotePreset; setPreset: (p: QuotePreset) => void };
 
-export const SERVICE_VALUES = ["Solo impresión", "Modelado + impresión"] as const;
+export const SERVICE_VALUES = ["Solo impresión", "Modelado + impresión", "Escaneo 3D"] as const;
 
 export const MATERIAL_VALUES = ["PLA", "PETG", "ABS", "TPU", "No sé, asesorarme"] as const;
 

@@ -29,7 +29,8 @@ import {
 // Mantener en sync con BASE de app/taller-cobalto/lib/rutas.ts
 const GESTION_PATH = "/taller-cobalto";
 
-const WHATSAPP_URL = "https://wa.me/541161256413";
+import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
+const WHATSAPP_URL = WHATSAPP_COTIZAR;
 const EMAIL = "snjsoluciones@gmail.com";
 
 type NavLink = {

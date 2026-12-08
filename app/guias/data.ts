@@ -17,6 +17,8 @@ export interface Guia {
   lead: string;
   /** Fecha de publicación (ISO). */
   fecha: string;
+  /** Última vez que se cambió el contenido (ISO). Si no está, vale la de publicación. */
+  actualizado?: string;
   imagen: { src: string; alt: string };
   secciones: GuiaSeccion[];
   /** Páginas de servicio relacionadas (slugs de /servicios). */
@@ -27,7 +29,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "pla-petg-abs-tpu-que-material-elegir",
     nombre: "PLA, PETG, ABS o TPU: qué material elegir",
-    title: "PLA, PETG, ABS o TPU: qué material elegir para imprimir en 3D",
+    title: "PLA, PETG, ABS o TPU: qué material elegir en 3D",
     description:
       "Diferencias entre PLA, PETG, ABS y TPU para impresión 3D: resistencia, temperatura, flexibilidad y para qué sirve cada uno. Guía simple para elegir bien.",
     h1: "PLA, PETG, ABS o TPU: qué material elegir para imprimir en 3D",
@@ -87,7 +89,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "stl-o-3mf-que-formato-conviene",
     nombre: "STL o 3MF: qué formato conviene",
-    title: "Archivo STL o 3MF para imprimir en 3D: diferencias y cuál usar",
+    title: "STL o 3MF para imprimir en 3D: cuál conviene usar",
     description:
       "Qué diferencia hay entre un archivo STL y uno 3MF para impresión 3D, qué guarda cada uno y cuál conviene mandar para que te impriman la pieza.",
     h1: "Archivo STL o 3MF: cuál conviene para imprimir en 3D",
@@ -191,7 +193,7 @@ export const GUIAS: Guia[] = [
   {
     slug: "cuanto-cuesta-imprimir-en-3d",
     nombre: "Cuánto cuesta imprimir en 3D",
-    title: "¿Cuánto cuesta imprimir una pieza en 3D? De qué depende el precio",
+    title: "¿Cuánto cuesta imprimir en 3D? De qué depende el precio",
     description:
       "De qué depende el precio de una impresión 3D: material, tamaño, tiempo de máquina, cantidad, terminación y modelado. Cómo conseguir un presupuesto claro.",
     h1: "¿Cuánto cuesta imprimir una pieza en 3D?",
@@ -246,6 +248,7 @@ export const GUIAS: Guia[] = [
     h1: "Se rompió una pieza: cómo replicarla e imprimirla en 3D",
     lead: "Cuando una pieza se rompe o ya no se consigue, se puede modelar de nuevo e imprimir. Así se hace.",
     fecha: "2026-10-30",
+    actualizado: "2026-12-07",
     imagen: {
       src: "/images/estuche-aim-solo2.jpg",
       alt: "Estuche modelado a medida e impreso en 3D para un equipo de telemetría",
@@ -263,6 +266,7 @@ export const GUIAS: Guia[] = [
         h2: "Cómo se hace",
         p: [
           "Con las medidas y fotos se modela la pieza en 3D y después se imprime en el material que corresponda. Si hay piezas que encajan con otras, se tienen en cuenta las holguras para que ensamble bien.",
+          "Si la forma es muy compleja para medirla a mano, se escanea en 3D y se modela a partir del escaneo.",
         ],
       },
       {
@@ -286,7 +290,7 @@ export const GUIAS: Guia[] = [
         ],
       },
     ],
-    servicios: ["modelado-3d-a-medida", "repuestos-3d-autos-de-carrera", "impresion-3d-pacheco"],
+    servicios: ["repuestos-3d", "escaneo-3d", "modelado-3d-a-medida"],
   },
 ];
 

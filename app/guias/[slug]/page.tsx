@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SITE, getServicio } from "../../servicios/data";
 import { GUIAS, getGuia } from "../data";
 import { PageShell, glass } from "../shell";
+import { WHATSAPP_COTIZAR } from "../../lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -54,7 +55,7 @@ export default async function GuiaPage({ params }: Props) {
         url,
         mainEntityOfPage: url,
         datePublished: g.fecha,
-        dateModified: g.fecha,
+        dateModified: g.actualizado ?? g.fecha,
         inLanguage: "es-AR",
         image: `${SITE}${g.imagen.src}`,
         author: { "@id": `${SITE}/#negocio` },
@@ -125,7 +126,7 @@ export default async function GuiaPage({ params }: Props) {
           <aside className="mt-14 rounded-[var(--r-lg)] p-6 md:p-8" style={glass}>
             <h2 className="t-h3 m-0 text-white">¿Querés que lo hagamos nosotros?</h2>
             <p className="t-body mt-3">
-              Imprimimos y modelamos piezas a medida desde General Pacheco, con envíos a todo el país. Mandanos tu
+              Imprimimos, modelamos y escaneamos piezas a medida desde General Pacheco, con envíos a todo el país. Mandanos tu
               archivo o tu idea y te pasamos el presupuesto.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -133,12 +134,12 @@ export default async function GuiaPage({ params }: Props) {
                 Pedir presupuesto
               </Link>
               <a
-                href="https://wa.me/541161256413"
+                href={WHATSAPP_COTIZAR}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="snj-btn snj-btn--outline snj-btn--md"
+                className="snj-btn snj-btn--whatsapp snj-btn--md"
               >
-                Escribir por WhatsApp
+                Cotizar por WhatsApp
               </a>
             </div>
           </aside>

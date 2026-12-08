@@ -1,4 +1,5 @@
 import { Accordion, Button, Hairline, MonoLabel, Reveal, Section, SectionHeading, WhatsAppIcon } from "./ui";
+import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
 
 /**
  * #faq · 07 — Preguntas frecuentes (spec §80-82).
@@ -10,10 +11,7 @@ import { Accordion, Button, Hairline, MonoLabel, Reveal, Section, SectionHeading
  * genéricos ni garantías (§81).
  */
 
-const WHATSAPP_NUMBER = "541161256413";
-const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hola SNJ, tengo una consulta sobre una pieza."
-)}`;
+const WHATSAPP_HREF = WHATSAPP_COTIZAR;
 
 type Inline = string | { text: string; href: string };
 type Block = { p: Inline[] } | { list: { label: string; text: string }[] };
@@ -112,8 +110,33 @@ const FAQ: FaqEntry[] = [
   {
     q: "¿A qué zona llegan?",
     a: [
-      { p: ["Estamos en General Pacheco, Buenos Aires, y atendemos Tigre, Zona Norte del GBA y CABA."] },
+      { p: ["Estamos en General Pacheco, Buenos Aires, y atendemos Tigre, Zona Norte del GBA y CABA. Además hacemos envíos a todo el país."] },
       { p: ["La consulta y el presupuesto se resuelven por WhatsApp, y una vez impresa la pieza te la enviamos."] },
+    ],
+  },
+  {
+    q: "¿Hacen escaneo 3D?",
+    a: [
+      {
+        p: [
+          "Sí. Escaneamos la pieza original para tenerla en 3D y así copiarla, repararla o modificarla antes de imprimirla. Sirve mucho cuando no hay planos ni archivo.",
+        ],
+      },
+      {
+        p: ["Más detalles en la página de ", { text: "escaneo 3D", href: "/servicios/escaneo-3d" }, "."],
+      },
+    ],
+  },
+  {
+    q: "¿Cuánto sale?",
+    a: [
+      {
+        p: [
+          "Depende del tamaño, el material, la cantidad y de si hay que modelarla. Mandanos una foto con medidas por WhatsApp y te pasamos el precio. Te lo explicamos mejor en la guía ",
+          { text: "¿Cuánto cuesta imprimir en 3D?", href: "/guias/cuanto-cuesta-imprimir-en-3d" },
+          ".",
+        ],
+      },
     ],
   },
   {

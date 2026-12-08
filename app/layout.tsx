@@ -31,11 +31,11 @@ const localBusinessJsonLd = {
   "@id": "https://www.snjsoluciones.com.ar/#negocio",
   name: "SNJ Soluciones",
   description:
-    "Impresión y modelado 3D bajo demanda: subís tu archivo STL o 3MF (o lo modelamos desde tu idea) y lo imprimimos en PLA, PETG, ABS o TPU, con envíos a todo el país.",
+    "Impresión, modelado y escaneo 3D bajo demanda en General Pacheco: subís tu archivo STL o 3MF, o mandás una foto con medidas, y lo imprimimos en PLA, PETG, ABS o TPU, con envíos a todo el país.",
   url: "https://www.snjsoluciones.com.ar",
   telephone: "+5491161256413",
   email: "snjsoluciones@gmail.com",
-  image: "https://www.snjsoluciones.com.ar/icon.png",
+  image: "https://www.snjsoluciones.com.ar/images/trofeo-nankang.jpeg",
   logo: "https://www.snjsoluciones.com.ar/icon.png",
   address: {
     "@type": "PostalAddress",
@@ -62,6 +62,8 @@ const localBusinessJsonLd = {
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Impresión 3D de archivos STL y 3MF" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Modelado 3D a medida" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Escaneo 3D de piezas" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Repuestos plásticos a medida" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Soportes y estuches para automovilismo" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Trofeos personalizados" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Llaveros personalizados con logo" } },
@@ -70,6 +72,8 @@ const localBusinessJsonLd = {
   knowsAbout: [
     "Impresión de modelos 3D",
     "Modelado 3D",
+    "Escaneo 3D",
+    "Repuestos plásticos",
     "Impresión 3D bajo demanda",
     "Impresión 3D",
     "Prototipado rápido",
@@ -82,14 +86,14 @@ const localBusinessJsonLd = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.snjsoluciones.com.ar"),
-  title: "Impresión de Modelos 3D en Argentina | SNJ Soluciones",
-  description: "Subí tu archivo STL o 3MF, o pedinos que lo modelemos, y lo imprimimos en PLA, PETG, ABS o TPU. Impresión y modelado 3D bajo demanda con envíos a todo el país, desde General Pacheco, Buenos Aires. Presupuesto rápido por WhatsApp.",
-  keywords: "impresión de modelos 3D, modelado 3D, diseño 3D a medida, imprimir modelo 3D, impresión 3D bajo demanda, subir archivo STL para imprimir, impresión 3D Argentina, impresión 3D Buenos Aires, impresión 3D Pacheco, impresión 3D Tigre, impresión 3D zona norte, servicio de impresión 3D, repuestos 3D, PLA, PETG, ABS, TPU",
+  title: "Impresión 3D a medida en Pacheco y Zona Norte | SNJ",
+  description: "Impresión, modelado y escaneo 3D en General Pacheco. Repuestos, trofeos y llaveros desde tu archivo o una foto. Envíos a todo el país.",
+  keywords: "impresión de modelos 3D, modelado 3D, escaneo 3D, repuestos plásticos a medida, diseño 3D a medida, imprimir modelo 3D, impresión 3D bajo demanda, subir archivo STL para imprimir, impresión 3D Argentina, impresión 3D Buenos Aires, impresión 3D Pacheco, impresión 3D Tigre, impresión 3D zona norte, servicio de impresión 3D, repuestos 3D, PLA, PETG, ABS, TPU",
   authors: [{ name: "SNJ Soluciones" }],
   creator: "SNJ Soluciones",
   openGraph: {
-    title: "Impresión de Modelos 3D en Argentina | SNJ Soluciones",
-    description: "Imprimimos tu archivo STL o 3MF, o lo modelamos desde tu idea, en PLA, PETG, ABS o TPU. Envíos a todo el país. Presupuesto rápido por WhatsApp.",
+    title: "Impresión 3D a medida en Pacheco y Zona Norte | SNJ",
+    description: "Impresión, modelado y escaneo 3D en General Pacheco. Repuestos, trofeos y llaveros desde tu archivo o una foto. Envíos a todo el país.",
     url: "https://www.snjsoluciones.com.ar",
     siteName: "SNJ Soluciones",
     locale: "es_AR",
@@ -99,14 +103,14 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "SNJ Soluciones — Impresión de Modelos 3D en Argentina",
+        alt: "SNJ Soluciones: impresión 3D a medida en General Pacheco",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Impresión de Modelos 3D en Argentina | SNJ Soluciones",
-    description: "Imprimimos tu archivo STL o 3MF, o lo modelamos desde tu idea, en PLA, PETG, ABS o TPU. Envíos a todo el país. Presupuesto rápido por WhatsApp.",
+    title: "Impresión 3D a medida en Pacheco y Zona Norte | SNJ",
+    description: "Impresión, modelado y escaneo 3D en General Pacheco. Repuestos, trofeos y llaveros desde tu archivo o una foto. Envíos a todo el país.",
     images: ["/og.png"],
   },
   robots: {

@@ -7,7 +7,7 @@ import Surface from "./ui/Surface";
 import Button from "./ui/Button";
 import Reveal from "./ui/Reveal";
 import Stagger from "./ui/Stagger";
-import { useQuote } from "./ui/quote-context";
+import { SERVICE_VALUES, useQuote } from "./ui/quote-context";
 import { useReducedMotionSafe } from "./ui/useReducedMotionSafe";
 
 /* ------------------------------------------------------------------------ */
@@ -73,6 +73,26 @@ function SpinCube() {
   );
 }
 
+/** Pieza con la línea del escáner pasando por encima. */
+function ScanIcon() {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      className={ICON_SVG}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1}
+      shapeRendering="geometricPrecision"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path vectorEffect="non-scaling-stroke" d="M7 14V8h6M35 8h6v6M41 34v6h-6M13 40H7v-6" />
+      <path vectorEffect="non-scaling-stroke" d="M15 33l5-14h8l5 14z" />
+      <path vectorEffect="non-scaling-stroke" strokeOpacity={0.5} d="M10 25h28" />
+    </svg>
+  );
+}
+
 function ArrowIcon() {
   return (
     <svg
@@ -112,7 +132,7 @@ function IconTile({ children }: { children: ReactNode }) {
 
 type Service = {
   slug: string;
-  value: "Solo impresión" | "Modelado + impresión";
+  value: (typeof SERVICE_VALUES)[number];
   title: string;
   description: string;
   formats?: readonly string[];
@@ -137,6 +157,14 @@ const services: readonly Service[] = [
     description: "¿Tenés una idea, un boceto o una pieza rota? La modelamos y la imprimimos.",
     cta: "Quiero que la modelen",
     icon: <CubeIcon />,
+  },
+  {
+    slug: "escaneo-impresion",
+    value: "Escaneo 3D",
+    title: "Escaneo 3D",
+    description: "¿Tenés la pieza pero no hay planos? La escaneamos para copiarla, repararla o mejorarla.",
+    cta: "Quiero escanear",
+    icon: <ScanIcon />,
   },
 ];
 
@@ -213,10 +241,10 @@ export default function Services() {
         eyebrow="Servicios"
         titleId="servicios-title"
         title="¿Qué necesitás?"
-        lead="Imprimimos tu archivo o lo modelamos desde cero."
+        lead="Imprimimos tu archivo, lo modelamos desde cero o escaneamos tu pieza."
       />
 
-      <Stagger className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <Stagger className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
           <Reveal key={service.slug} className="flex">
             <ServiceCard service={service} />

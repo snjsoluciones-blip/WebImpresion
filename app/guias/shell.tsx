@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SERVICIOS } from "../servicios/data";
+import { GUIAS } from "./data";
 
 export const glass = {
   background: "linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04))",
@@ -18,16 +20,50 @@ export function PageShell({ children }: { children: ReactNode }) {
         <Link href="/" className="flex items-center" aria-label="SNJ Soluciones, ir al inicio">
           <Image src="/images/snj-logo.png" alt="SNJ Soluciones" width={147} height={69} className="h-9 w-auto" priority />
         </Link>
-        <Link href="/#contacto" className="snj-btn snj-btn--primary snj-btn--sm">
-          Cotizar
-        </Link>
+        <nav aria-label="Principal" className="flex items-center gap-5 text-sm">
+          <Link href="/#servicios" className="hidden hover:text-white sm:inline" style={{ color: "var(--tx-3)" }}>
+            Servicios
+          </Link>
+          <Link href="/guias" className="hidden hover:text-white sm:inline" style={{ color: "var(--tx-3)" }}>
+            Guías
+          </Link>
+          <Link href="/#contacto" className="snj-btn snj-btn--primary snj-btn--sm">
+            Cotizar
+          </Link>
+        </nav>
       </header>
 
       {children}
 
       <footer className="shell py-12 text-sm" style={{ color: "var(--tx-4)" }}>
+        <div className="mb-10 grid gap-8 sm:grid-cols-2">
+          <nav aria-label="Servicios">
+            <p className="m-0 mb-3 text-white">Servicios</p>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {SERVICIOS.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/servicios/${s.slug}`} className="hover:text-white">
+                    {s.nombre}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Guías">
+            <p className="m-0 mb-3 text-white">Guías</p>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {GUIAS.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guias/${g.slug}`} className="hover:text-white">
+                    {g.nombre}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
         <p className="m-0">
-          © {new Date().getFullYear()} SNJ Soluciones · Impresión y modelado 3D en General Pacheco, Buenos Aires ·{" "}
+          © {new Date().getFullYear()} SNJ Soluciones · Impresión, modelado y escaneo 3D en General Pacheco, Buenos Aires ·{" "}
           <Link href="/" className="underline underline-offset-4 hover:text-white">
             Volver al inicio
           </Link>

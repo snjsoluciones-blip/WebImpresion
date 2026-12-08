@@ -1,0 +1,45 @@
+# SNJ Soluciones
+
+> Taller de impresión, modelado y escaneo 3D en General Pacheco (Tigre, Buenos Aires, Argentina). Imprimimos piezas a medida desde un archivo STL o 3MF, o desde una foto con medidas, en PLA, PETG, ABS o TPU. Atendemos Tigre, Zona Norte del GBA y CABA, y hacemos envíos a todo el país. Los pedidos y presupuestos se hacen por WhatsApp.
+
+- WhatsApp: +54 9 11 6125-6413 (https://wa.me/541161256413)
+- Email: snjsoluciones@gmail.com
+- Instagram: https://www.instagram.com/snjsoluciones
+- No publicamos precios: dependen del tamaño, el material, la cantidad y de si hay que modelar la pieza.
+
+## Servicios
+
+- [Impresión 3D en General Pacheco](https://www.snjsoluciones.com.ar/servicios/impresion-3d-pacheco): taller y trabajos hechos.
+- [Repuestos plásticos a medida](https://www.snjsoluciones.com.ar/servicios/repuestos-3d): piezas rotas o discontinuadas, modeladas desde la original o desde fotos con medidas.
+- [Escaneo 3D de piezas](https://www.snjsoluciones.com.ar/servicios/escaneo-3d): para copiar, reparar o modificar piezas sin planos.
+- [Modelado 3D a medida](https://www.snjsoluciones.com.ar/servicios/modelado-3d-a-medida): de una idea, boceto o pieza rota al modelo listo para imprimir.
+- [Imprimir un archivo STL o 3MF](https://www.snjsoluciones.com.ar/servicios/imprimir-archivo-stl)
+- [Impresión 3D en Zona Norte](https://www.snjsoluciones.com.ar/servicios/impresion-3d-zona-norte): San Fernando, San Isidro, Vicente López, Escobar, Pilar y CABA.
+- [Soportes, estuches y piezas para autos de carrera](https://www.snjsoluciones.com.ar/servicios/repuestos-3d-autos-de-carrera): soportes y estuches para el display AiM Solo 2.
+- [Trofeos personalizados](https://www.snjsoluciones.com.ar/servicios/trofeos-personalizados-3d): series para campeonatos, con placa por categoría.
+- [Llaveros personalizados con logo](https://www.snjsoluciones.com.ar/servicios/llaveros-personalizados-3d): también con chip NFC.
+- [Maquetas de arquitectura](https://www.snjsoluciones.com.ar/servicios/maquetas-de-arquitectura-3d)
+- [Merchandising para empresas y locales](https://www.snjsoluciones.com.ar/servicios/merchandising-empresas-y-locales)
+- [Regalos empresariales de fin de año](https://www.snjsoluciones.com.ar/servicios/regalos-empresariales-fin-de-anio)
+
+## Trabajos reales
+
+- 500 llaveros con el logo de MC Racing, terminados en menos de una semana.
+- Una serie de 18 trofeos para un campeonato, con placa distinta por categoría.
+- 100 llaveros bicolor para un local de ropa.
+- Soportes y estuches a medida para el display AiM Solo 2 de autos de competición.
+
+## Materiales
+
+- PLA: mucho detalle, hasta ~55 °C, uso interior. Prototipos, maquetas, trofeos.
+- PETG: resistente, hasta ~75 °C, apto exterior. Repuestos y soportes.
+- ABS: muy resistente, hasta ~95 °C. Piezas de auto y moto, cerca de motores.
+- TPU: flexible. Juntas, fundas, protectores y bujes.
+
+## Guías
+
+- [PLA, PETG, ABS o TPU: qué material elegir](https://www.snjsoluciones.com.ar/guias/pla-petg-abs-tpu-que-material-elegir)
+- [STL o 3MF: cuál conviene usar](https://www.snjsoluciones.com.ar/guias/stl-o-3mf-que-formato-conviene)
+- [Cómo preparar un archivo para imprimir en 3D](https://www.snjsoluciones.com.ar/guias/como-preparar-un-archivo-para-imprimir-en-3d)
+- [¿Cuánto cuesta imprimir en 3D?](https://www.snjsoluciones.com.ar/guias/cuanto-cuesta-imprimir-en-3d)
+- [Se rompió una pieza: cómo copiarla en 3D](https://www.snjsoluciones.com.ar/guias/se-rompio-una-pieza-como-copiarla-en-3d)

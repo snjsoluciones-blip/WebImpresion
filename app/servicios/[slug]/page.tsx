@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICIOS, SITE, getServicio } from "../data";
+import { GUIAS } from "../../guias/data";
+import { PageShell, glass } from "../../guias/shell";
+import { mensajeCotizar, whatsappUrl } from "../../lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,20 +35,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const glass = {
-  background: "linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,255,255,0.04))",
-  border: "1px solid rgba(255,255,255,0.16)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.34), 0 24px 60px rgba(0,0,0,0.32)",
-  backdropFilter: "blur(28px) saturate(180%)",
-  WebkitBackdropFilter: "blur(28px) saturate(180%)",
-} as const;
-
 export default async function ServicioPage({ params }: Props) {
   const { slug } = await params;
   const s = getServicio(slug);
   if (!s) notFound();
 
   const url = `${SITE}/servicios/${s.slug}`;
+  // Guías que mencionan este servicio; si no hay, las dos primeras.
+  const guiasDe = GUIAS.filter((g) => g.servicios.includes(s.slug));
+  const guias = (guiasDe.length ? guiasDe : GUIAS).slice(0, 3);
   const relacionadas = s.relacionadas.map((r) => getServicio(r)).filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   const jsonLd = {
@@ -79,19 +77,7 @@ export default async function ServicioPage({ params }: Props) {
   };
 
   return (
-    <div className="site-root">
-      <header className="shell flex items-center justify-between gap-4 py-5">
-        <Link href="/" className="flex items-center" aria-label="SNJ Soluciones, ir al inicio">
-          <Image src="/images/snj-logo.png" alt="SNJ Soluciones" width={147} height={69} className="h-9 w-auto" priority />
-        </Link>
-        <Link
-          href="/#contacto"
-          className="snj-btn snj-btn--primary snj-btn--sm"
-        >
-          Cotizar
-        </Link>
-      </header>
-
+    <PageShell>
       <main className="shell" style={{ paddingBlock: "clamp(2rem, 1rem + 4vw, 5rem)" }}>
         <nav aria-label="Ruta" className="mb-6 text-sm" style={{ color: "var(--tx-4)" }}>
           <Link href="/" className="hover:text-white">
@@ -108,17 +94,17 @@ export default async function ServicioPage({ params }: Props) {
             </h1>
             <p className="t-lead mt-6">{s.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/#contacto" className="snj-btn snj-btn--primary snj-btn--lg">
-                Pedir presupuesto
-              </Link>
               <a
-                href="https://wa.me/541161256413"
+                href={whatsappUrl(mensajeCotizar(s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1)))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="snj-btn snj-btn--outline snj-btn--lg"
+                className="snj-btn snj-btn--whatsapp snj-btn--lg"
               >
-                Escribir por WhatsApp
+                Cotizar por WhatsApp
               </a>
+              <Link href="/#contacto" className="snj-btn snj-btn--outline snj-btn--lg">
+                Armar mi pedido
+              </Link>
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--r-lg)]" style={glass}>
@@ -161,6 +147,25 @@ export default async function ServicioPage({ params }: Props) {
           </div>
         </section>
 
+        <section className="mt-20" aria-labelledby="guias-title">
+          <h2 id="guias-title" className="t-h3 m-0 text-white">
+            Guías relacionadas
+          </h2>
+          <ul className="m-0 mt-5 grid list-none gap-3 p-0 sm:grid-cols-3">
+            {guias.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={`/guias/${g.slug}`}
+                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1"
+                  style={glass}
+                >
+                  {g.nombre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="mt-20" aria-labelledby="mas-title">
           <h2 id="mas-title" className="t-h3 m-0 text-white">
             También te puede interesar
@@ -181,16 +186,7 @@ export default async function ServicioPage({ params }: Props) {
         </section>
       </main>
 
-      <footer className="shell py-12 text-sm" style={{ color: "var(--tx-4)" }}>
-        <p className="m-0">
-          © {new Date().getFullYear()} SNJ Soluciones · Impresión y modelado 3D en General Pacheco, Buenos Aires ·{" "}
-          <Link href="/" className="underline underline-offset-4 hover:text-white">
-            Volver al inicio
-          </Link>
-        </p>
-      </footer>
-
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    </div>
+    </PageShell>
   );
 }

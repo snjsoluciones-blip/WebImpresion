@@ -29,6 +29,7 @@ import { useReducedMotionSafe } from "./ui/useReducedMotionSafe";
 import { useLocalDraft } from "./ui/useLocalDraft";
 import { MATERIAL_VALUES, SERVICE_VALUES, useQuote } from "./ui/quote-context";
 import dynamic from "next/dynamic";
+import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
 
 // three.js pesa bastante: solo se baja cuando alguien sube un archivo para verlo en 3D.
 const StlViewer = dynamic(() => import("./ui/StlViewer"), {
@@ -45,9 +46,7 @@ const StlViewer = dynamic(() => import("./ui/StlViewer"), {
    ========================================================================= */
 
 const WHATSAPP_NUMBER = "541161256413";
-const WHATSAPP_DIRECT_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "¡Hola! Vengo de la web de SNJ Soluciones y quiero hacer una consulta."
-)}`;
+const WHATSAPP_DIRECT_URL = WHATSAPP_COTIZAR;
 const DRAFT_KEY = "snj-cotizacion-v2";
 const DESC_MAX = 600;
 
@@ -79,7 +78,7 @@ const INITIAL: FormState = {
 const STEPS = ["Tu proyecto", "Tus datos", "Revisar y enviar"];
 
 /** Obligatorios por paso: la misma regla de `formValid` de siempre, repartida en dos pasos. */
-const STEP_REQUIRED: FieldName[][] = [["descripcion", "medidas"], ["nombre", "email", "telefono"], []];
+const STEP_REQUIRED: FieldName[][] = [["descripcion", "medidas"], ["nombre", "telefono"], []];
 
 const FIELD_STEP: Record<FieldName, number> = {
   servicio: 0,
@@ -117,8 +116,8 @@ function buildMessage(form: FormState, fileName?: string) {
 
 🛠 Servicio: ${form.servicio}
 👤 Nombre: ${form.nombre.trim()}
-📧 Email: ${form.email.trim()}
-📱 Teléfono: ${form.telefono.trim()}
+${form.email.trim() ? `📧 Email: ${form.email.trim()}
+` : ""}📱 Teléfono: ${form.telefono.trim()}
 
 📝 Descripción: ${form.descripcion.trim()}
 📐 Medidas: ${form.medidas.trim()}
@@ -135,7 +134,7 @@ function buildWhatsAppUrl(form: FormState, fileName?: string) {
 function isFormValid(f: FormState) {
   return (
     f.nombre.trim() !== "" &&
-    f.email.trim() !== "" &&
+
     f.telefono.trim() !== "" &&
     f.descripcion.trim() !== "" &&
     f.medidas.trim() !== ""
@@ -349,7 +348,7 @@ function StlUpload({ required, file, onFile, error, onError }: StlUploadProps) {
           style={{ color: dragging ? "var(--tx-1)" : "var(--tx-3)", borderColor: dragging ? "var(--line-3)" : undefined }}
         >
           <ClipIcon />
-          {dragging ? "Soltá el archivo acá" : (required ? "Subí o arrastrá tu archivo STL o 3MF" : "Si ya tenés un STL o 3MF, subilo o arrastralo acá")}
+          {dragging ? "Soltá el archivo acá" : (required ? "Subí o arrastrá tu archivo STL o 3MF" : "Si tenés un STL o 3MF, subilo para verlo en 3D (después lo adjuntás en WhatsApp)")}
         </button>
       ) : (
         <div className="flex flex-col gap-3">
@@ -568,7 +567,7 @@ export default function ContactForm() {
     { key: "medidas", label: "Medidas", value: form.medidas },
     { key: "descripcion", label: "Descripción", value: truncate(form.descripcion, 140) },
     { key: "nombre", label: "Nombre", value: form.nombre },
-    { key: "email", label: "Email", value: form.email },
+    { key: "email", label: "Email", value: form.email.trim() || "No hace falta" },
     { key: "telefono", label: "Teléfono", value: form.telefono },
   ];
 
@@ -589,7 +588,7 @@ export default function ContactForm() {
           </Reveal>
           <Reveal delay={0.15}>
             <p className="t-lead mt-5 max-w-2xl">
-              Completá el formulario y te contactamos por WhatsApp con toda la información.
+              Completá 3 pasos y se abre WhatsApp con tu pedido ya escrito. Con una foto y las medidas alcanza.
             </p>
           </Reveal>
         </div>
@@ -661,7 +660,7 @@ export default function ContactForm() {
                           >
                             <textarea
                               name="descripcion"
-                              placeholder="Describí la pieza: función, características especiales, tolerancias necesarias, cantidad..."
+                              placeholder="Describí la pieza: función, características especiales, ¿para qué es?, ¿dónde va?, ¿cuántas necesitás?..."
                               value={form.descripcion}
                               onChange={handleChange}
                               onBlur={handleBlur}
@@ -745,7 +744,7 @@ export default function ContactForm() {
 
                         <div className="grid gap-7 sm:grid-cols-2">
                           <div className="snj-field">
-                            <Field id="email" index="08" label="Email" required error={errors.email}>
+                            <Field id="email" index="08" label="Email (opcional)" error={errors.email}>
                               <input
                                 type="email"
                                 name="email"
@@ -756,8 +755,7 @@ export default function ContactForm() {
                                 className="snj-input"
                                 autoComplete="email"
                                 inputMode="email"
-                                required
-                              />
+                                />
                             </Field>
                           </div>
                           <div className="snj-field">
@@ -882,7 +880,7 @@ export default function ContactForm() {
                                   variant="whatsapp"
                                   size="lg"
                                   full
-                                  href={buildWhatsAppUrl(form)}
+                                  href={buildWhatsAppUrl(form, stlFile?.name)}
                                   external
                                   onClick={handleSent}
                                   icon={<WhatsAppIcon className="h-5 w-5" />}

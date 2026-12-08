@@ -281,7 +281,7 @@ export default function Gallery() {
         eyebrow="Portfolio"
         titleId="galeria-title"
         title="Trabajos que ya salieron de la impresora"
-        lead="Casos reales."
+        lead="Casos reales: 18 trofeos para un campeonato, 500 llaveros para MC Racing en menos de una semana y 100 para un local de ropa."
       />
 
       <ol role="list" className="m-0 flex list-none flex-col p-0" style={{ rowGap: "clamp(4rem, 2.5rem + 5vw, 7rem)" }}>

@@ -4,6 +4,9 @@
 
 export const SITE = "https://www.snjsoluciones.com.ar";
 
+/** Última vez que se cambió el contenido de la home y los servicios (para el sitemap). Actualizar a mano. */
+export const ACTUALIZADO = "2026-12-07";
+
 export interface ServicioPage {
   slug: string;
   /** Texto corto para el link del pie de página. */
@@ -25,11 +28,11 @@ export const SERVICIOS: ServicioPage[] = [
   {
     slug: "impresion-3d-pacheco",
     nombre: "Impresión 3D en Pacheco",
-    title: "Impresión 3D en Pacheco, Tigre y Zona Norte | SNJ Soluciones",
+    title: "Impresión 3D en General Pacheco y Tigre | SNJ Soluciones",
     description:
-      "Impresión 3D en General Pacheco para Tigre, Zona Norte, CABA y todo el país. Subí tu archivo STL o 3MF y lo imprimimos en PLA, PETG, ABS o TPU.",
+      "Taller de impresión 3D en General Pacheco, Tigre. Repuestos, trofeos, llaveros y series cortas en PLA, PETG, ABS o TPU, desde tu archivo o una foto.",
     h1: "Impresión 3D en General Pacheco",
-    lead: "Taller de impresión 3D en Pacheco, con atención a Tigre, Zona Norte GBA y CABA, y envíos a todo el país.",
+    lead: "Nuestro taller está en General Pacheco, partido de Tigre. Imprimimos, modelamos y escaneamos piezas, y enviamos a todo el país.",
     imagen: {
       src: "/images/trofeo-nankang.jpeg",
       alt: "Serie de trofeos impresos en 3D en nuestro taller de General Pacheco",
@@ -54,6 +57,18 @@ export const SERVICIOS: ServicioPage[] = [
           "Completá el formulario de la web o escribinos por WhatsApp. Con tu archivo o tu idea te pasamos el precio. Hacemos envíos a todo el país.",
         ],
       },
+      {
+        h2: "Trabajos que salieron de este taller",
+        parrafos: [
+          "Una serie de dieciocho trofeos para un campeonato, con placa distinta por categoría. Una tanda de 500 llaveros con el logo de MC Racing, terminada en menos de una semana. 100 llaveros bicolor para un local de ropa. Soportes y estuches a medida para el display AiM Solo 2 de autos de competición. Maquetas de arquitectura para facultad.",
+        ],
+      },
+      {
+        h2: "Si no tenés el archivo",
+        parrafos: [
+          "Lo modelamos a partir de una foto con medidas, un boceto o la pieza original. Si la pieza es difícil de medir, la escaneamos en 3D para copiarla tal cual.",
+        ],
+      },
     ],
     faq: [
       {
@@ -65,14 +80,14 @@ export const SERVICIOS: ServicioPage[] = [
         a: "STL y 3MF. Si no tenés el archivo, podemos modelar la pieza a partir de tu idea, un boceto o la pieza original.",
       },
     ],
-    relacionadas: ["imprimir-archivo-stl", "modelado-3d-a-medida", "repuestos-3d-autos-de-carrera"],
+    relacionadas: ["repuestos-3d", "imprimir-archivo-stl", "escaneo-3d"],
   },
   {
     slug: "impresion-3d-zona-norte",
     nombre: "Impresión 3D en Zona Norte",
-    title: "Impresión 3D en Zona Norte: Tigre, San Isidro, Pilar, Escobar y CABA",
+    title: "Impresión 3D en San Isidro, Pilar, Escobar y Zona Norte",
     description:
-      "Impresión y modelado 3D para Zona Norte del Gran Buenos Aires: Tigre, San Fernando, San Isidro, Vicente López, Escobar, Pilar y CABA. Taller en General Pacheco.",
+      "Impresión y modelado 3D para San Fernando, San Isidro, Vicente López, Escobar, Pilar y CABA. Pedís por WhatsApp y coordinamos la entrega en tu zona.",
     h1: "Impresión 3D en Zona Norte del Gran Buenos Aires",
     lead: "Desde nuestro taller en General Pacheco atendemos Tigre, San Fernando, San Isidro, Vicente López, Escobar, Pilar y CABA.",
     imagen: {
@@ -98,6 +113,12 @@ export const SERVICIOS: ServicioPage[] = [
           "Subí tu archivo en el formulario de la web o escribinos por WhatsApp contando qué necesitás y en qué localidad estás. Te pasamos el presupuesto y coordinamos la entrega.",
         ],
       },
+      {
+        h2: "Qué te conviene pedir",
+        parrafos: [
+          "Repuestos plásticos que ya no se consiguen, soportes y estuches a medida, trofeos para tu club o torneo, llaveros con el logo de tu local y maquetas para la facultad. Si es una pieza técnica, te recomendamos el material según dónde va a trabajar.",
+        ],
+      },
     ],
     faq: [
       {
@@ -108,8 +129,12 @@ export const SERVICIOS: ServicioPage[] = [
         q: "¿Cómo coordino la entrega?",
         a: "Escribinos por WhatsApp con tu localidad y lo coordinamos junto con el presupuesto.",
       },
+      {
+        q: "¿Tengo que ir al taller?",
+        a: "No hace falta. La consulta, el presupuesto y el envío del archivo o las fotos se hacen por WhatsApp.",
+      },
     ],
-    relacionadas: ["impresion-3d-pacheco", "imprimir-archivo-stl", "modelado-3d-a-medida"],
+    relacionadas: ["impresion-3d-pacheco", "repuestos-3d", "maquetas-de-arquitectura-3d"],
   },
   {
     slug: "imprimir-archivo-stl",
@@ -180,6 +205,20 @@ export const SERVICIOS: ServicioPage[] = [
           "Modelamos la pieza y la imprimimos en el material que mejor corresponda: PLA, PETG, ABS o TPU.",
         ],
       },
+      {
+        h2: "Cómo es el proceso",
+        parrafos: [
+          "1. Nos mandás por WhatsApp fotos, medidas o un boceto, y nos contás para qué es la pieza.",
+          "2. La modelamos en 3D y te consultamos lo que haga falta para que encaje bien.",
+          "3. La imprimimos en el material elegido y te la enviamos.",
+        ],
+      },
+      {
+        h2: "Si la pieza es difícil de medir",
+        parrafos: [
+          "Para formas curvas o piezas con muchos detalles, la escaneamos en 3D y modelamos a partir del escaneo. Así la copia sale fiel a la original.",
+        ],
+      },
     ],
     faq: [
       {
@@ -191,7 +230,7 @@ export const SERVICIOS: ServicioPage[] = [
         a: "Lo conversamos en la cotización. Escribinos por WhatsApp contando qué necesitás.",
       },
     ],
-    relacionadas: ["repuestos-3d-autos-de-carrera", "imprimir-archivo-stl", "trofeos-personalizados-3d"],
+    relacionadas: ["repuestos-3d", "escaneo-3d", "imprimir-archivo-stl"],
   },
   {
     slug: "repuestos-3d-autos-de-carrera",
@@ -222,6 +261,12 @@ export const SERVICIOS: ServicioPage[] = [
         h2: "Piezas funcionales",
         parrafos: [
           "Para piezas que trabajan cerca del motor o con mucha exigencia térmica usamos ABS; para piezas de uso diario y repuestos, PETG. Contanos para qué es la pieza y te recomendamos el material.",
+        ],
+      },
+      {
+        h2: "Cómo pedirlo",
+        parrafos: [
+          "Mandanos por WhatsApp fotos de dónde va montada la pieza, las medidas y el equipo que tiene que sostener o guardar. Si querés el nombre del piloto o el logo del equipo, lo grabamos en la pieza.",
         ],
       },
     ],
@@ -256,6 +301,18 @@ export const SERVICIOS: ServicioPage[] = [
         h2: "Acabados",
         parrafos: [
           "También hicimos un trofeo de piloto de pie con las manos en alto, en acabado metalizado dorado sobre base circular negra. Cada trofeo se diseña a medida del cliente.",
+        ],
+      },
+      {
+        h2: "Qué se puede personalizar",
+        parrafos: [
+          "La forma del trofeo, el logo del campeonato o del sponsor en relieve, una placa distinta por categoría o puesto, la base y el acabado.",
+        ],
+      },
+      {
+        h2: "Cómo pedirlo",
+        parrafos: [
+          "Mandanos por WhatsApp el logo, la cantidad, las categorías y la fecha del evento. Diseñamos el trofeo, te mostramos cómo queda y después hacemos la serie.",
         ],
       },
     ],
@@ -467,6 +524,117 @@ export const SERVICIOS: ServicioPage[] = [
       },
     ],
     relacionadas: ["merchandising-empresas-y-locales", "llaveros-personalizados-3d", "trofeos-personalizados-3d"],
+  },
+  {
+    slug: "repuestos-3d",
+    nombre: "Repuestos plásticos a medida",
+    title: "Repuestos plásticos a medida impresos en 3D | SNJ",
+    description:
+      "¿Se rompió una pieza plástica que ya no se consigue? La modelamos o la escaneamos y la imprimimos en PETG, ABS o TPU. General Pacheco, envíos a todo el país.",
+    h1: "Repuestos plásticos a medida",
+    lead: "Si una pieza plástica se rompió o ya no se fabrica, la volvemos a hacer: la modelamos desde la original o desde fotos con medidas, y la imprimimos en 3D.",
+    imagen: {
+      src: "/images/gear.jpg",
+      alt: "Engranaje impreso en 3D como repuesto",
+    },
+    secciones: [
+      {
+        h2: "Qué repuestos se pueden hacer",
+        parrafos: [
+          "Tapas, perillas, soportes, clips, engranajes, carcasas, trabas y accesorios: piezas plásticas de electrodomésticos, muebles, autos, motos, herramientas o máquinas que ya no se consiguen o que tardan mucho en llegar.",
+        ],
+      },
+      {
+        h2: "Qué necesitamos",
+        parrafos: [
+          "La pieza original, aunque esté rota, o fotos de todos sus lados con las medidas importantes: largo, ancho, alto y diámetro de los agujeros. Contanos también dónde va y qué tiene que aguantar.",
+          "Si la forma es complicada de medir, la escaneamos en 3D para copiarla tal cual.",
+        ],
+      },
+      {
+        h2: "Qué material usamos",
+        parrafos: [
+          "PETG para repuestos de uso diario y exteriores (aguanta hasta unos 75 °C). ABS si va cerca del calor, como un motor (hasta unos 95 °C). TPU si tiene que ser flexible, como juntas, fundas o protectores.",
+        ],
+      },
+      {
+        h2: "Cuándo conviene",
+        parrafos: [
+          "Es ideal para piezas plásticas, soportes y accesorios. Para piezas que soportan cargas muy grandes o temperaturas extremas, consultanos antes y te decimos si el plástico es la mejor opción.",
+        ],
+      },
+      {
+        h2: "Cómo pedirlo",
+        parrafos: [
+          "Mandanos fotos y medidas por WhatsApp o desde el formulario de la web. Te decimos si se puede hacer, en qué material y te pasamos el precio. Enviamos a todo el país.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "¿Pueden copiar una pieza rota?",
+        a: "Sí. Con la pieza original, aunque esté rota, o con fotos y medidas la modelamos de nuevo. Si es muy compleja, la escaneamos en 3D.",
+      },
+      {
+        q: "¿Qué material conviene para un repuesto?",
+        a: "PETG para uso diario y exteriores, ABS si va cerca de calor y TPU si tiene que ser flexible. Te asesoramos según la pieza.",
+      },
+      {
+        q: "¿Se puede mejorar la pieza original?",
+        a: "Sí. Al modelarla de nuevo podemos reforzar la zona que se rompió o hacer pequeños cambios para que dure más.",
+      },
+    ],
+    relacionadas: ["escaneo-3d", "modelado-3d-a-medida", "repuestos-3d-autos-de-carrera"],
+  },
+  {
+    slug: "escaneo-3d",
+    nombre: "Escaneo 3D",
+    title: "Escaneo 3D de piezas en General Pacheco | SNJ Soluciones",
+    description:
+      "Escaneamos tu pieza en 3D para copiarla, repararla o modificarla, y después la imprimimos. Ideal cuando no hay planos ni archivo. Taller en General Pacheco.",
+    h1: "Escaneo 3D de piezas",
+    lead: "Escaneamos la pieza para tenerla en 3D en la compu. Desde ahí la podemos copiar, reparar, modificar o imprimir las veces que haga falta.",
+    imagen: {
+      src: "/images/estuche-aim-solo2.jpg",
+      alt: "Estuche modelado a medida e impreso en 3D en nuestro taller",
+    },
+    secciones: [
+      {
+        h2: "Para qué sirve",
+        parrafos: [
+          "Para copiar una pieza que no tiene planos ni archivo, reparar una rota, hacer una versión mejorada o diseñar algo que encaje justo sobre otra pieza, como un soporte o una funda a medida.",
+        ],
+      },
+      {
+        h2: "Cómo es el proceso",
+        parrafos: [
+          "1. Nos escribís por WhatsApp con fotos y medidas de la pieza, y coordinamos cómo nos la hacés llegar.",
+          "2. La escaneamos y preparamos el modelo 3D: lo limpiamos y, si hace falta, lo reparamos o lo modificamos.",
+          "3. La imprimimos en el material que corresponda y coordinamos la entrega.",
+        ],
+      },
+      {
+        h2: "Escaneo, modelado e impresión en un solo lugar",
+        parrafos: [
+          "No tenés que buscar a uno que escanee, otro que modele y otro que imprima: lo hacemos todo en el taller de General Pacheco, y enviamos a todo el país.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "¿Qué piezas se pueden escanear?",
+        a: "Depende del tamaño y la forma. Mandanos una foto con medidas por WhatsApp y te decimos si se puede y cómo conviene hacerlo.",
+      },
+      {
+        q: "¿Me quedo con el archivo 3D?",
+        a: "Lo conversamos en la cotización. Contanos para qué lo necesitás.",
+      },
+      {
+        q: "¿Escanear sirve para copiar una pieza rota?",
+        a: "Sí. Se escanea lo que queda de la pieza y se reconstruye la parte rota en el modelo antes de imprimirla.",
+      },
+    ],
+    relacionadas: ["repuestos-3d", "modelado-3d-a-medida", "impresion-3d-pacheco"],
   },
 ];
 
