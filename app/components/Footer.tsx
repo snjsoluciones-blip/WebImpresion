@@ -245,7 +245,7 @@ export default function Footer() {
               className="block h-8 w-auto object-contain"
             />
             <p className="t-body mt-5 max-w-xs">
-              Impresión 3D de precisión para industria y proyectos personales.
+              Impresión, modelado y escaneo 3D a medida, para empresas y particulares.
             </p>
             <address className="mt-4 flex flex-col items-start text-sm not-italic text-[color:var(--tx-3)]">
               <span className="block py-3 leading-5 md:py-1.5">General Pacheco, Buenos Aires, Argentina</span>
