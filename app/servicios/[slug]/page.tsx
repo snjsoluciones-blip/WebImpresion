@@ -63,15 +63,26 @@ function temaWhatsapp(s: { slug: string; nombre: string }) {
   return TEMA_WHATSAPP[s.slug] ?? s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1);
 }
 
+// Guías para los servicios que ninguna guía menciona.
+const GUIAS_SUGERIDAS: Record<string, string[]> = {
+  "trofeos-personalizados-3d": ["cuanto-cuesta-imprimir-en-3d", "pla-petg-abs-tpu-que-material-elegir", "como-preparar-un-archivo-para-imprimir-en-3d"],
+  "maquetas-de-arquitectura-3d": ["como-preparar-un-archivo-para-imprimir-en-3d", "stl-o-3mf-que-formato-conviene", "cuanto-cuesta-imprimir-en-3d"],
+  "impresion-3d-zona-norte": ["cuanto-cuesta-imprimir-en-3d", "pla-petg-abs-tpu-que-material-elegir", "como-medir-una-pieza-para-imprimirla-en-3d"],
+};
+
 export default async function ServicioPage({ params }: Props) {
   const { slug } = await params;
   const s = getServicio(slug);
   if (!s) notFound();
 
   const url = `${SITE}/servicios/${s.slug}`;
-  // Guías que mencionan este servicio; si no hay, las dos primeras.
+  // Guías que mencionan este servicio; si no hay, las elegidas a mano para ese servicio
+  // (o las tres primeras). No se agregan a `servicios` de la guía porque eso alarga su lista.
   const guiasDe = GUIAS.filter((g) => g.servicios.includes(s.slug));
-  const guias = (guiasDe.length ? guiasDe : GUIAS).slice(0, 3);
+  const sugeridas = (GUIAS_SUGERIDAS[s.slug] ?? [])
+    .map((slug) => GUIAS.find((g) => g.slug === slug))
+    .filter((g): g is (typeof GUIAS)[number] => Boolean(g));
+  const guias = (guiasDe.length ? guiasDe : sugeridas.length ? sugeridas : GUIAS).slice(0, 3);
   // Trabajos reales para mostrar; se saca la foto que ya está arriba.
   const trabajos = (TRABAJOS[s.slug] ?? []).filter((t) => t.src !== s.imagen.src);
   const relacionadas = s.relacionadas.map((r) => getServicio(r)).filter((x): x is NonNullable<typeof x> => Boolean(x));
