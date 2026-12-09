@@ -100,7 +100,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og.png",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "SNJ Soluciones: impresión 3D a medida en General Pacheco",
@@ -111,7 +111,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Impresión 3D a medida en Pacheco y Zona Norte | SNJ",
     description: "Impresión, modelado y escaneo 3D en General Pacheco. Repuestos, trofeos y llaveros desde tu archivo o una foto. Envíos a todo el país.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
   robots: {
     index: true,

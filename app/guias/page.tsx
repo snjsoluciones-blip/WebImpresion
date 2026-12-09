@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${SITE}/guias` },
-  openGraph: { title, description, url: `${SITE}/guias`, siteName: "SNJ Soluciones", locale: "es_AR", type: "website", images: [{ url: "/og.png", alt: "SNJ Soluciones, impresión 3D en General Pacheco" }] },
+  openGraph: { title, description, url: `${SITE}/guias`, siteName: "SNJ Soluciones", locale: "es_AR", type: "website", images: [{ url: "/og.jpg", alt: "SNJ Soluciones, impresión 3D en General Pacheco" }] },
 };
 
 export default function GuiasPage() {
