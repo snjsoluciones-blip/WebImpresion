@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, type CSSProperties } from "react";
+import { useCallback, useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import {
   Button,
@@ -64,6 +64,14 @@ const materials: Material[] = [
     idealFor: "Juntas, fundas, ruedas, protectores, bujes.",
     props: ["Flexible", "Antigolpes", "Antiabrasión"],
   },
+];
+
+/** "Cómo decidir en 30 segundos" de la guía de materiales, como botones. */
+const USOS: { label: string; material: MaterialName }[] = [
+  { label: "Decorativa o prototipo", material: "PLA" },
+  { label: "Uso diario o al aire libre", material: "PETG" },
+  { label: "Cerca del calor", material: "ABS" },
+  { label: "Que se doble", material: "TPU" },
 ];
 
 /* =========================================================================
@@ -174,13 +182,29 @@ function TempMeter({ material }: { material: Material }) {
 function MaterialCard({
   material,
   onQuote,
+  elegido,
 }: {
   material: Material;
   onQuote: (name: MaterialName) => void;
+  /** true = es el que conviene; false = hay otro elegido; null = nadie eligió. */
+  elegido: boolean | null;
 }) {
   return (
+    <div
+      id={`material-${material.name}`}
+      className="flex w-full rounded-[var(--r-md)] transition-[opacity,box-shadow] duration-300"
+      style={{
+        opacity: elegido === false ? 0.45 : 1,
+        boxShadow: elegido ? "0 0 0 1.5px rgba(255,255,255,0.85)" : undefined,
+      }}
+    >
     <Surface spotlight padding="md" className="w-full">
       <div className="relative flex flex-1 flex-col gap-5">
+        {elegido && (
+          <span className="absolute right-0 top-0 rounded-full bg-white px-3 py-1 text-xs font-medium text-black">
+            Te conviene
+          </span>
+        )}
         <div>
           <h3 className="font-display text-[1.75rem] leading-none font-bold tracking-[-0.03em] text-white">
             {material.name}
@@ -218,6 +242,7 @@ function MaterialCard({
         </div>
       </div>
     </Surface>
+    </div>
   );
 }
 
@@ -241,6 +266,25 @@ export default function Materials() {
     [reduced, setPreset]
   );
 
+  const [pick, setPick] = useState<MaterialName | null>(null);
+  // Marca el material que conviene y, en el celu, desliza la fila hasta esa tarjeta.
+  const elegir = useCallback(
+    (name: MaterialName) => {
+      setPick((prev) => (prev === name ? null : name));
+      const card = document.getElementById(`material-${name}`)?.parentElement;
+      const lista = card?.closest<HTMLElement>(".desliza");
+      if (lista && card && lista.scrollWidth > lista.clientWidth) {
+        const c = card.getBoundingClientRect();
+        const l = lista.getBoundingClientRect();
+        lista.scrollTo({
+          left: lista.scrollLeft + (c.left - l.left) - (lista.clientWidth - c.width) / 2,
+          behavior: reduced ? "instant" : "smooth",
+        });
+      }
+    },
+    [reduced]
+  );
+
   return (
     <Section id="materiales" tone="base" labelledBy="materiales-title">
       <SectionHeading
@@ -251,10 +295,42 @@ export default function Materials() {
         lead="Si no sabés cuál va, lo definimos con vos."
       />
 
-      <Stagger className="desliza flex gap-3 max-sm:-mx-[var(--gutter)] max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:pb-2 sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <div className="mb-6 md:mb-8">
+        <p className="m-0 text-sm" style={{ color: "var(--tx-3)" }}>
+          ¿Para qué es tu pieza?
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Elegí para qué es tu pieza">
+          {USOS.map((u) => {
+            const on = pick === u.material;
+            return (
+              <button
+                key={u.label}
+                type="button"
+                aria-pressed={on}
+                onClick={() => elegir(u.material)}
+                className="min-h-11 rounded-full border px-4 text-sm transition-[background-color,color,transform] duration-200 active:scale-95"
+                style={{
+                  borderColor: on ? "#fff" : "var(--line-2)",
+                  background: on ? "#fff" : "transparent",
+                  color: on ? "#000" : "var(--tx-2)",
+                }}
+              >
+                {u.label}
+              </button>
+            );
+          })}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {pick ? `Te conviene ${pick}` : ""}
+        </p>
+      </div>
+
+      <Stagger
+        className="desliza flex gap-3 max-sm:-mx-[var(--gutter)] max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:pb-2 sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-4"
+      >
         {materials.map((material) => (
           <Reveal key={material.name} className="flex max-sm:w-[80%] max-sm:shrink-0 max-sm:snap-center">
-            <MaterialCard material={material} onQuote={quote} />
+            <MaterialCard material={material} onQuote={quote} elegido={pick === null ? null : pick === material.name} />
           </Reveal>
         ))}
       </Stagger>
