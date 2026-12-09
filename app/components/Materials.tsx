@@ -295,11 +295,11 @@ export default function Materials() {
         lead="Si no sabés cuál va, lo definimos con vos."
       />
 
-      <div className="mb-6 md:mb-8">
+      <div className="mb-6 text-center md:mb-8">
         <p className="m-0 text-sm" style={{ color: "var(--tx-3)" }}>
           ¿Para qué es tu pieza?
         </p>
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Elegí para qué es tu pieza">
+        <div className="mt-3 flex flex-wrap justify-center gap-2" role="group" aria-label="Elegí para qué es tu pieza">
           {USOS.map((u) => {
             const on = pick === u.material;
             return (
