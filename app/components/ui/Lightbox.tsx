@@ -127,7 +127,7 @@ export default function Lightbox({
           animate={{ opacity: 1 }}
           exit={reduced ? undefined : { opacity: 0 }}
           transition={{ duration: DUR.d2 }}
-          className="site-root fixed inset-0 z-[90] flex flex-col items-center justify-center p-4 sm:p-8"
+          className="site-root fixed! inset-0 z-[90] flex flex-col items-center justify-center p-4 sm:p-8"
           style={{ background: "rgba(10,10,10,0.94)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}
         >
           <button

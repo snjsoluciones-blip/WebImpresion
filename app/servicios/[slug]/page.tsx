@@ -7,6 +7,7 @@ import { GUIAS } from "../../guias/data";
 import { PageShell, glass } from "../../guias/shell";
 import { mensajeCotizar, whatsappUrl } from "../../lib/whatsapp";
 import { TRABAJOS } from "../trabajos";
+import TrabajosGaleria from "../TrabajosGaleria";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -128,18 +129,7 @@ export default async function ServicioPage({ params }: Props) {
             <h2 id="trabajos-title" className="t-h3 m-0 text-white">
               Trabajos que ya hicimos
             </h2>
-            <ul className={`desliza m-0 mt-5 flex list-none gap-3 p-0 max-sm:-mx-[var(--gutter)] max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:pb-2 sm:grid sm:grid-cols-2 ${trabajos.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
-              {trabajos.map((t) => (
-                <li key={t.src} className="max-sm:w-[72%] max-sm:shrink-0 max-sm:snap-center">
-                  <figure className="m-0">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--r-md)]" style={glass}>
-                      <Image src={t.src} alt={t.alt} fill sizes="(max-width: 640px) 72vw, (max-width: 1024px) 50vw, 25vw" quality={70} className="object-cover" />
-                    </div>
-                    <figcaption className="t-body mt-3 text-sm">{t.titulo}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <TrabajosGaleria trabajos={trabajos} />
             <p className="t-body mt-4 text-sm">
               <Link href="/#galeria" className="underline underline-offset-4 hover:text-white">
                 Ver todos los trabajos
