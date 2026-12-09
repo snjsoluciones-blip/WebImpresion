@@ -600,6 +600,7 @@ export default function ContactForm() {
   };
 
   const summaryRows: { key: FieldName; label: string; value: string }[] = [
+    { key: "servicio", label: "Servicio", value: form.servicio },
     { key: "material", label: "Material", value: form.material },
     { key: "cantidad", label: "Cantidad", value: form.cantidad },
     { key: "medidas", label: "Medidas", value: form.medidas },
