@@ -793,7 +793,7 @@ export default function ContactForm() {
                       <div className="flex flex-col gap-6">
                         <div>
                           <h3 data-first-focus="true" tabIndex={-1} className="t-h3 text-white outline-none">
-                            Solicitá tu Pieza
+                            Solicitá tu pieza
                           </h3>
                           <p className="mt-2 text-sm" style={{ color: "var(--tx-4)" }}>
                             Revisá que esté todo bien. Podés editar cualquier dato antes de enviar.
@@ -867,13 +867,6 @@ export default function ContactForm() {
                           </div>
                         </details>
 
-                        <p
-                          className="font-mono-tech m-0 text-[11px] uppercase tracking-[0.14em]"
-                          style={{ color: "var(--tx-5)" }}
-                        >
-                          Vas a abrir WhatsApp con este mensaje ya escrito. Podés revisarlo antes de enviarlo.
-                        </p>
-
                         {/* Un solo contenedor de alto fijo: sin salto de layout entre estados */}
                         <div className="relative h-14">
                           <AnimatePresence mode="wait" initial={false}>
@@ -923,7 +916,7 @@ export default function ContactForm() {
                           style={{ color: "var(--tx-4)" }}
                         >
                           <ClipIcon />
-                          Se abre WhatsApp con tu consulta escrita. Si tenés fotos o el archivo, adjuntalos ahí mismo.
+                          Se abre WhatsApp con tu mensaje ya escrito. Si tenés fotos o el archivo, adjuntalos ahí mismo.
                         </p>
                       </div>
                     )}
