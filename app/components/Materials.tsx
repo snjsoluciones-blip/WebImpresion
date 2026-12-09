@@ -192,10 +192,12 @@ function MaterialCard({
   return (
     <div
       id={`material-${material.name}`}
-      className="flex w-full rounded-[var(--r-md)] transition-[opacity,box-shadow] duration-300"
+      className="flex w-full rounded-[var(--r-md)] transition-[opacity,outline-color] duration-300"
       style={{
         opacity: elegido === false ? 0.45 : 1,
-        boxShadow: elegido ? "0 0 0 1.5px rgba(255,255,255,0.85)" : undefined,
+        // Borde hacia adentro: en el celu la fila se desliza de costado y recorta lo que sobresale.
+        outline: elegido ? "1.5px solid rgba(255,255,255,0.85)" : "1.5px solid transparent",
+        outlineOffset: "-1.5px",
       }}
     >
     <Surface spotlight padding="md" className="w-full">

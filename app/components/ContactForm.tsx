@@ -437,11 +437,19 @@ function StepPanel({
       // El paso 1 es mucho más largo que los otros: al avanzar, el principio del paso nuevo
       // queda arriba, fuera de la pantalla (sobre todo en el celu). Si no se ve, subimos hasta ahí,
       // dejando lugar para la barra de arriba y los números de paso.
+      const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Si vino a editar un dato puntual (desde la revisión), lo que tiene que verse es ese campo.
+      if (focusId && target) {
+        const r = target.getBoundingClientRect();
+        if (r.top < 96 || r.bottom > window.innerHeight - 96) {
+          window.scrollTo({ top: window.scrollY + r.top - window.innerHeight * 0.35, behavior: quieto ? "auto" : "smooth" });
+        }
+        return;
+      }
       const top = panel.getBoundingClientRect().top;
       if (top < 120 || top > window.innerHeight * 0.6) {
         const pasos = panel.closest("#contacto")?.querySelector<HTMLElement>("[data-stepper]");
         const destino = pasos ? pasos.getBoundingClientRect().top : top - 160;
-        const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: window.scrollY + destino - 96, behavior: quieto ? "auto" : "smooth" });
       }
     });
