@@ -616,6 +616,8 @@ html:has(.site-root)::-webkit-scrollbar-thumb {
   --line-3: rgba(255, 255, 255, 0.28);
   --tx-3: rgba(245, 245, 247, 0.66);
   --tx-4: rgba(245, 245, 247, 0.5);
+  /* gris de rótulos chicos: 0.3 no llegaba al contraste mínimo (4.5:1) */
+  --tx-5: rgba(245, 245, 247, 0.48);
   --r-sm: 16px;
   --r-md: 28px;
   --r-lg: 36px;
