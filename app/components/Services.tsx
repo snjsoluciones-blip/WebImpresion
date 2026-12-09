@@ -223,7 +223,7 @@ function ServiceCard({ service }: { service: Service }) {
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="flex flex-col items-start gap-4">
           <Button
             variant="primary"
             size="md"
