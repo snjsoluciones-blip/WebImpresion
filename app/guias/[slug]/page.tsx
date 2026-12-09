@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { SITE, getServicio } from "../../servicios/data";
 import { GUIAS, getGuia } from "../data";
 import { PageShell, glass } from "../shell";
-import { WHATSAPP_COTIZAR } from "../../lib/whatsapp";
+import { mensajeCotizar, whatsappUrl } from "../../lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -134,7 +134,7 @@ export default async function GuiaPage({ params }: Props) {
                 Pedir presupuesto
               </Link>
               <a
-                href={WHATSAPP_COTIZAR}
+                href={whatsappUrl(mensajeCotizar(`una pieza (leí la guía “${g.nombre}”)`))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="snj-btn snj-btn--whatsapp snj-btn--md"
