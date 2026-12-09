@@ -57,7 +57,7 @@ const items: GalleryItem[] = [
   {
     src: "/images/soporte-aim-solo2.jpg",
     video: "/videos/soporte-aim-solo2.mp4",
-    title: "Soportes de Telemetría a Medida",
+    title: "Soportes de telemetría a medida",
     desc: "Soporte para el display AiM Solo 2 y soporte para mejorar el ángulo de visión del Lisso, impresos en PETG por su resistencia. Diseñados a medida para autos de competición.",
     category: "Automovilismo",
     alt: "Soporte impreso en PETG para el display AiM Solo 2 montado en un auto de competición",
@@ -71,7 +71,7 @@ const items: GalleryItem[] = [
   {
     src: "/images/estuche-aim-solo2.jpg",
     video: "/videos/estuche-aim-solo2.mp4",
-    title: "Estuches AiM Solo 2 + Cámara, a Medida",
+    title: "Estuches a medida para AiM Solo 2 y cámara",
     desc: "Estuche rígido con espuma recortada a medida para guardar el AiM Solo 2 junto con una cámara de acción, con el nombre del piloto grabado en la tapa. Ya lo hicimos para varios pilotos.",
     category: "Automovilismo",
     alt: "Estuche rígido personalizado con el nombre del piloto grabado, con espuma recortada para el AiM Solo 2 y una cámara de acción",
@@ -84,7 +84,7 @@ const items: GalleryItem[] = [
   },
   {
     src: "/images/maqueta-arquitectura.jpg",
-    title: "Maqueta de Arquitectura a Escala",
+    title: "Maqueta de arquitectura a escala",
     desc: "Maqueta para una entrega de la carrera de Arquitectura: tres edificios con losas, divisiones de fachada y patios en los techos, impresa en 3D en blanco a partir del archivo de la estudiante.",
     category: "Arquitectura",
     alt: "Maqueta blanca impresa en 3D con un bloque largo de tres pisos y dos edificios de cinco pisos sobre bases planas",
@@ -102,7 +102,7 @@ const items: GalleryItem[] = [
   },
   {
     src: "/images/llavero-no-lo-presto.jpg",
-    title: "Llaveros para un Local de Ropa",
+    title: "Llaveros para un local de ropa",
     desc: "Tanda de 100 llaveros para el local NO LO PRESTO., bicolor, con la frase y el borde en relieve negro sobre base blanca, con argolla y cadena.",
     category: "Locales y marcas",
     alt: "Llavero rectangular blanco con la frase NO LO PRESTO. en relieve negro, con cadena y argolla plateadas",
@@ -120,7 +120,7 @@ const items: GalleryItem[] = [
   },
   {
     src: "/images/llavero-mc-racing.jpg",
-    title: "Llaveros Personalizados",
+    title: "Llaveros personalizados",
     desc: "Tanda de 500 llaveros con diseño 100% a medida del logo del cliente, terminados en menos de una semana.",
     category: "Personalizados",
     alt: "Tanda de llaveros personalizados con el logo de MC Racing",
@@ -133,7 +133,7 @@ const items: GalleryItem[] = [
   },
   {
     src: "/images/trofeo-piloto-dorado.jpg",
-    title: "Trofeo Piloto en Acabado Dorado",
+    title: "Trofeo piloto en acabado dorado",
     desc: "Trofeo a medida para un cliente de automovilismo: figura de piloto de pie con las manos en alto, en acabado metalizado dorado, sobre base circular negra.",
     category: "Automovilismo",
     alt: "Trofeo de un piloto de pie con las manos en alto, en acabado metalizado dorado",
@@ -158,12 +158,12 @@ const firstSentence = (t: string) => t.split(/(?<=\.)\s/)[0];
 /** Para cada trabajo: qué se pide por WhatsApp y a qué página de servicio lleva "Ver más". */
 const PEDIDO: Record<string, { tema: string; servicio: string; nombre: string }> = {
   "Trofeos Nankang": { tema: "trofeos como los Nankang", servicio: "trofeos-personalizados-3d", nombre: "trofeos" },
-  "Soportes de Telemetría a Medida": { tema: "un soporte a medida como el del AiM Solo 2", servicio: "repuestos-3d-autos-de-carrera", nombre: "piezas para autos de carrera" },
-  "Estuches AiM Solo 2 + Cámara, a Medida": { tema: "un estuche a medida como el del AiM Solo 2", servicio: "repuestos-3d-autos-de-carrera", nombre: "piezas para autos de carrera" },
-  "Maqueta de Arquitectura a Escala": { tema: "una maqueta de arquitectura", servicio: "maquetas-de-arquitectura-3d", nombre: "maquetas" },
-  "Llaveros para un Local de Ropa": { tema: "llaveros para mi local", servicio: "llaveros-personalizados-3d", nombre: "llaveros" },
-  "Llaveros Personalizados": { tema: "llaveros personalizados con mi logo", servicio: "llaveros-personalizados-3d", nombre: "llaveros" },
-  "Trofeo Piloto en Acabado Dorado": { tema: "un trofeo a medida como el del piloto dorado", servicio: "trofeos-personalizados-3d", nombre: "trofeos" },
+  "Soportes de telemetría a medida": { tema: "un soporte a medida como el del AiM Solo 2", servicio: "repuestos-3d-autos-de-carrera", nombre: "piezas para autos de carrera" },
+  "Estuches a medida para AiM Solo 2 y cámara": { tema: "un estuche a medida como el del AiM Solo 2", servicio: "repuestos-3d-autos-de-carrera", nombre: "piezas para autos de carrera" },
+  "Maqueta de arquitectura a escala": { tema: "una maqueta de arquitectura", servicio: "maquetas-de-arquitectura-3d", nombre: "maquetas" },
+  "Llaveros para un local de ropa": { tema: "llaveros para mi local", servicio: "llaveros-personalizados-3d", nombre: "llaveros" },
+  "Llaveros personalizados": { tema: "llaveros personalizados con mi logo", servicio: "llaveros-personalizados-3d", nombre: "llaveros" },
+  "Trofeo piloto en acabado dorado": { tema: "un trofeo a medida como el del piloto dorado", servicio: "trofeos-personalizados-3d", nombre: "trofeos" },
 };
 
 /* Capa extra de scanlines que se suma a la de MediaFrame (.04) en hover → ~.06 total. */
