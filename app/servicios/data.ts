@@ -5,7 +5,7 @@
 export const SITE = "https://www.snjsoluciones.com.ar";
 
 /** Última vez que se cambió el contenido de la home y los servicios (para el sitemap). Actualizar a mano. */
-export const ACTUALIZADO = "2026-12-07";
+export const ACTUALIZADO = "2026-12-09";
 
 export interface ServicioPage {
   slug: string;
