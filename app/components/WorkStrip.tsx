@@ -1,5 +1,6 @@
 "use client";
 
+// Ojo: los nombres de archivo no coinciden con lo que muestra cada foto (float-llavero-castrol = estuches DJI).
 // Tira de fotos reales del taller que se desliza en horizontal mientras bajás, con
 // zoom suave al pasar el cursor y una etiqueta de vidrio en cada foto.
 import { useRef } from "react";
@@ -8,11 +9,11 @@ import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useReducedMotionSafe } from "./ui/useReducedMotionSafe";
 
 const PHOTOS = [
-  { src: "/images/float-llavero-castrol.jpg", alt: "Llavero personalizado de un bidón Castrol, impreso en 3D", label: "Llavero Castrol" },
-  { src: "/images/float-estuche-valen.jpg", alt: "Estuche a medida para AiM Solo 2 y cámara, con el nombre del piloto grabado", label: "Estuche AiM Solo 2" },
+  { src: "/images/float-llavero-castrol.jpg", alt: "Estuches impresos en 3D con huecos a la medida de una cámara DJI", label: "Estuche DJI" },
+  { src: "/images/float-estuche-valen.jpg", alt: "Estuche GoPro impreso en 3D junto a llaveros de Castrol", label: "Estuche GoPro y llaveros" },
   { src: "/images/trofeo-piloto-dorado.jpg", alt: "Trofeo de un piloto en acabado metalizado dorado", label: "Trofeo dorado" },
-  { src: "/images/float-llavero-castrol-car.jpg", alt: "Estuche GoPro junto a un llavero de un auto de carrera Castrol", label: "Estuche y llavero" },
-  { src: "/images/float-estuche-interior.jpg", alt: "Interior de un estuche a medida con la espuma recortada para cada pieza", label: "Interior a medida" },
+  { src: "/images/float-llavero-castrol-car.jpg", alt: "Estuche impreso en 3D con espuma y lugares a medida para cámaras", label: "Estuche para cámaras" },
+  { src: "/images/float-estuche-interior.jpg", alt: "Estuches impresos en 3D con el interior a la medida de cada equipo", label: "Interior a medida" },
   { src: "/images/trofeo-nankang-pole-minicas.jpg", alt: "Trofeo Nankang con la placa de la categoría Mini Cas", label: "Trofeo Nankang" },
 ] as const;
 

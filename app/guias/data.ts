@@ -348,6 +348,57 @@ export const GUIAS: Guia[] = [
     ],
     servicios: ["repuestos-3d", "modelado-3d-a-medida", "escaneo-3d"],
   },
+  {
+    slug: "llaveros-con-nfc-como-funcionan",
+    nombre: "Llaveros con NFC: cómo funcionan",
+    title: "Llaveros con NFC personalizados: cómo funcionan | SNJ",
+    description:
+      "Qué es un llavero con chip NFC, cómo se usa con el celular y para qué le sirve a un local o una marca: abrir tu Instagram, WhatsApp o web con un toque.",
+    h1: "Llaveros con NFC: cómo funcionan y para qué sirven",
+    lead: "Un llavero con tu logo que, al acercarlo al celular, abre tu Instagram, tu WhatsApp o tu web. Te contamos cómo funciona.",
+    fecha: "2026-12-09",
+    imagen: {
+      src: "/images/float-estuche-valen.jpg",
+      alt: "Llaveros personalizados de Castrol impresos en 3D, junto a un estuche GoPro",
+    },
+    secciones: [
+      {
+        h2: "Qué es",
+        p: [
+          "Es un llavero impreso en 3D con un chip NFC chiquito adentro. El chip guarda un link: cuando alguien acerca el llavero a su celular, se abre ese link.",
+          "No lleva batería ni hace falta instalar ninguna app.",
+        ],
+      },
+      {
+        h2: "Qué puede abrir",
+        ul: [
+          "El Instagram del local o de la marca.",
+          "Un chat de WhatsApp.",
+          "La web o un catálogo.",
+          "Cualquier otro link que elijas.",
+        ],
+      },
+      {
+        h2: "Cómo se usa",
+        p: [
+          "Se acerca el llavero a la parte de atrás del celular. La mayoría de los celulares actuales leen NFC; en algunos Android hay que tener el NFC activado en los ajustes.",
+        ],
+      },
+      {
+        h2: "Para qué le sirve a un local",
+        p: [
+          "Es un regalo que el cliente se lleva y usa todos los días, y que además deja tu marca a un toque del celular. Sirve para locales, eventos, equipos y regalos de empresa.",
+        ],
+      },
+      {
+        h2: "Cómo pedirlo",
+        p: [
+          "Mandanos tu logo o la idea, la cantidad y el link que querés que abra. Si hace falta, modelamos el llavero a partir de tu logo y te pasamos el presupuesto por WhatsApp.",
+        ],
+      },
+    ],
+    servicios: ["llaveros-personalizados-3d", "merchandising-empresas-y-locales", "regalos-empresariales-fin-de-anio"],
+  },
 ];
 
 export const getGuia = (slug: string) => GUIAS.find((g) => g.slug === slug);
