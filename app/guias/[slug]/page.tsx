@@ -158,6 +158,7 @@ export default async function GuiaPage({ params }: Props) {
                 className="snj-btn snj-btn--whatsapp snj-btn--md"
               >
                 Cotizar por WhatsApp
+                <span className="sr-only"> (abre en una pestaña nueva)</span>
               </a>
             </div>
           </aside>

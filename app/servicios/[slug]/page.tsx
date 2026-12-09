@@ -132,6 +132,7 @@ export default async function ServicioPage({ params }: Props) {
                 className="snj-btn snj-btn--whatsapp snj-btn--lg"
               >
                 Cotizar por WhatsApp
+                <span className="sr-only"> (abre en una pestaña nueva)</span>
               </a>
               <Link href={pedidoHref(s.slug)} className="snj-btn snj-btn--outline snj-btn--lg">
                 Armar mi pedido
@@ -212,6 +213,7 @@ export default async function ServicioPage({ params }: Props) {
             className="snj-btn snj-btn--whatsapp snj-btn--lg shrink-0"
           >
             Escribir por WhatsApp
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
           </a>
         </section>
 
