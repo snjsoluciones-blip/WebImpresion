@@ -78,6 +78,11 @@ const INITIAL: FormState = {
 const STEPS = ["Tu proyecto", "Tus datos", "Revisar y enviar"];
 
 /** Obligatorios por paso: la misma regla de `formValid` de siempre, repartida en dos pasos. */
+const SERVICIO_DESDE_LINK: Record<string, (typeof SERVICE_VALUES)[number]> = {
+  imprimir: "Solo impresión",
+  modelar: "Modelado + impresión",
+  escanear: "Escaneo 3D",
+};
 const MEDIDAS_NO_SE = "No las sé, las vemos juntos";
 const STEP_REQUIRED: FieldName[][] = [["descripcion", "medidas"], ["nombre", "telefono"], []];
 
@@ -488,6 +493,20 @@ export default function ContactForm() {
 
   // Borrador recuperado: hay algo escrito y el usuario todavía no tocó nada en esta visita.
   const recovered = !touched && !recoveredDismissed && JSON.stringify(form) !== JSON.stringify(INITIAL);
+
+  // Desde otra página (ej. /servicios/escaneo-3d) el servicio llega en el link: /?servicio=escanear#contacto.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const servicio = SERVICIO_DESDE_LINK[url.searchParams.get("servicio") ?? ""];
+    if (!servicio) return;
+    const id = window.setTimeout(() => {
+      url.searchParams.delete("servicio");
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+      setTouched(true);
+      setForm((p) => ({ ...p, servicio }));
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [setForm]);
 
   // Presets que llegan desde Materiales ("Cotizar en PETG") o Servicios ("Quiero modelado").
   // Diferido (no sincrónico en el efecto) para no encadenar renders.

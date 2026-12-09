@@ -9,6 +9,22 @@ import { mensajeCotizar, whatsappUrl } from "../../lib/whatsapp";
 import { TRABAJOS } from "../trabajos";
 import TrabajosGaleria from "../TrabajosGaleria";
 
+// "Armar mi pedido" abre el formulario con el servicio ya elegido según la página.
+const SERVICIO_DE_PAGINA: Record<string, string> = {
+  "imprimir-archivo-stl": "imprimir",
+  "maquetas-de-arquitectura-3d": "imprimir",
+  "modelado-3d-a-medida": "modelar",
+  "repuestos-3d": "modelar",
+  "repuestos-3d-autos-de-carrera": "modelar",
+  "trofeos-personalizados-3d": "modelar",
+  "llaveros-personalizados-3d": "modelar",
+  "merchandising-empresas-y-locales": "modelar",
+  "regalos-empresariales-fin-de-anio": "modelar",
+  "escaneo-3d": "escanear",
+};
+const pedidoHref = (slug: string) =>
+  SERVICIO_DE_PAGINA[slug] ? `/?servicio=${SERVICIO_DE_PAGINA[slug]}#contacto` : "/#contacto";
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -107,7 +123,7 @@ export default async function ServicioPage({ params }: Props) {
               >
                 Cotizar por WhatsApp
               </a>
-              <Link href="/#contacto" className="snj-btn snj-btn--outline snj-btn--lg">
+              <Link href={pedidoHref(s.slug)} className="snj-btn snj-btn--outline snj-btn--lg">
                 Armar mi pedido
               </Link>
             </div>
