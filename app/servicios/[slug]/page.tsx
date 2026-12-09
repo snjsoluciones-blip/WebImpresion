@@ -53,6 +53,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// Lo que dice el mensaje de WhatsApp ("quiero cotizar: …"), escrito desde el lado del cliente.
+const TEMA_WHATSAPP: Record<string, string> = {
+  "imprimir-archivo-stl": "imprimir mi archivo STL o 3MF",
+  "merchandising-empresas-y-locales": "piezas con la marca de mi empresa o local",
+  "regalos-empresariales-fin-de-anio": "regalos de fin de año para mi empresa",
+};
+function temaWhatsapp(s: { slug: string; nombre: string }) {
+  return TEMA_WHATSAPP[s.slug] ?? s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1);
+}
+
 export default async function ServicioPage({ params }: Props) {
   const { slug } = await params;
   const s = getServicio(slug);
@@ -116,7 +126,7 @@ export default async function ServicioPage({ params }: Props) {
             <p className="t-lead mt-6">{s.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={whatsappUrl(mensajeCotizar(s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1)))}
+                href={whatsappUrl(mensajeCotizar(temaWhatsapp(s)))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="snj-btn snj-btn--whatsapp snj-btn--lg"
@@ -196,7 +206,7 @@ export default async function ServicioPage({ params }: Props) {
             </p>
           </div>
           <a
-            href={whatsappUrl(mensajeCotizar(s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1)))}
+            href={whatsappUrl(mensajeCotizar(temaWhatsapp(s)))}
             target="_blank"
             rel="noopener noreferrer"
             className="snj-btn snj-btn--whatsapp snj-btn--lg shrink-0"
