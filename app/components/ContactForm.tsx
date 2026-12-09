@@ -1006,7 +1006,7 @@ export default function ContactForm() {
                   href={`https://wa.me/${WHATSAPP_NUMBER}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-fit transition-colors duration-[160ms] hover:text-white"
+                  className="-my-3 w-fit py-3 transition-colors duration-[160ms] hover:text-white"
                 >
                   11 6125 6413
                   <span className="sr-only"> (abre en una pestaña nueva)</span>
@@ -1016,7 +1016,7 @@ export default function ContactForm() {
                 <MonoLabel>Email</MonoLabel>
                 <a
                   href="mailto:snjsoluciones@gmail.com"
-                  className="w-fit break-all transition-colors duration-[160ms] hover:text-white"
+                  className="-my-3 w-fit py-3 break-all transition-colors duration-[160ms] hover:text-white"
                 >
                   snjsoluciones@gmail.com
                 </a>
