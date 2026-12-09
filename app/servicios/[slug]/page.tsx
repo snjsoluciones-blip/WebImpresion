@@ -157,7 +157,7 @@ export default async function ServicioPage({ params }: Props) {
             <h2 id="trabajos-title" className="t-h3 m-0 text-white">
               Trabajos que ya hicimos
             </h2>
-            <TrabajosGaleria trabajos={trabajos} />
+            <TrabajosGaleria trabajos={trabajos} whatsappHref={whatsappUrl(mensajeCotizar(temaWhatsapp(s)))} />
             <p className="t-body mt-4 text-sm">
               <Link href="/#galeria" className="underline underline-offset-4 hover:text-white">
                 Ver todos los trabajos

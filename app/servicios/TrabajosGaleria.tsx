@@ -11,7 +11,7 @@ const glass = {
 } as const;
 
 /** Fotos de trabajos reales en una página de servicio: en el celu se pasan con el dedo; al tocar, se ven en grande. */
-export default function TrabajosGaleria({ trabajos }: { trabajos: Trabajo[] }) {
+export default function TrabajosGaleria({ trabajos, whatsappHref }: { trabajos: Trabajo[]; whatsappHref?: string }) {
   const [abierta, setAbierta] = useState<number | null>(null);
   const total = trabajos.length;
   const cerrar = useCallback(() => setAbierta(null), []);
@@ -61,6 +61,14 @@ export default function TrabajosGaleria({ trabajos }: { trabajos: Trabajo[] }) {
         src={actual.src}
         alt={actual.alt}
         title={actual.titulo}
+        action={
+          whatsappHref && (
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="snj-btn snj-btn--whatsapp snj-btn--md">
+              Quiero algo así
+              <span className="sr-only"> (abre WhatsApp en una pestaña nueva)</span>
+            </a>
+          )
+        }
       />
     </>
   );
