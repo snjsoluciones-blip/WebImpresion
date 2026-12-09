@@ -120,7 +120,7 @@ export default async function ServicioPage({ params }: Props) {
 
   return (
     <PageShell>
-      <main className="shell" style={{ paddingBlock: "clamp(2rem, 1rem + 4vw, 5rem)" }}>
+      <main id="contenido" className="shell" style={{ paddingBlock: "clamp(2rem, 1rem + 4vw, 5rem)" }}>
         <nav aria-label="Ruta" className="mb-6 text-sm" style={{ color: "var(--tx-4)" }}>
           <Link href="/" className="-my-3 inline-block py-3 hover:text-white">
             Inicio

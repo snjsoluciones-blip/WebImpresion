@@ -16,6 +16,12 @@ export const glass = {
 export function PageShell({ children }: { children: ReactNode }) {
   return (
     <div className="site-root">
+      <a
+        href="#contenido"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-white focus:text-black focus:text-sm focus:font-medium"
+      >
+        Ir al contenido
+      </a>
       <header className="shell flex items-center justify-between gap-4 py-5">
         <Link href="/" className="flex items-center" aria-label="SNJ Soluciones, ir al inicio">
           <Image src="/images/snj-logo.png" alt="SNJ Soluciones" width={147} height={69} className="h-9 w-auto" priority />

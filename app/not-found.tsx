@@ -17,7 +17,7 @@ const ATAJOS = [
 export default function NotFound() {
   return (
     <PageShell>
-      <main className="shell pb-24 pt-16 md:pt-24">
+      <main id="contenido" className="shell pb-24 pt-16 md:pt-24">
         <p className="font-mono-tech m-0 text-xs uppercase tracking-[0.2em]" style={{ color: "var(--tx-4)" }}>
           Error 404
         </p>
