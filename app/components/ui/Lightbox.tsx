@@ -112,6 +112,8 @@ export default function Lightbox({
     const start = touchRef.current;
     touchRef.current = null;
     if (!start || video) return;
+    // Con la foto agrandada con dos dedos, arrastrar es para recorrerla, no para cambiar.
+    if ((window.visualViewport?.scale ?? 1) > 1.01) return;
     const t = e.changedTouches[0];
     const dx = t.clientX - start.x;
     const dy = t.clientY - start.y;
@@ -178,6 +180,7 @@ export default function Lightbox({
               style={{ borderColor: "var(--line-2)", background: "#000" }}
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
+              onTouchCancel={() => (touchRef.current = null)}
             >
               {video ? (
                 <video
