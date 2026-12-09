@@ -1,5 +1,6 @@
 "use client";
 
+import HeroReel from "./HeroReel";
 import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
@@ -114,34 +115,6 @@ function HeroVideo({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }
   );
 }
 
-/**
- * Indicador de scroll (spec §41): línea vertical de 1px × 56px en el gutter izquierdo con un
- * segmento blanco de 14px que la recorre (snj-scroll-cue, 2.4s) y el rótulo EXPLORAR en vertical.
- * Se desvanece con el scroll (40→120px) sin re-render: opacity es un MotionValue.
- * Oculto bajo lg (colisionaría con el texto), con max-height:700px y con reduced-motion.
- */
-function ScrollCue() {
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [40, 120], [1, 0]);
-
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={{ opacity, left: "var(--gutter)" }}
-      className="pointer-events-none absolute bottom-8 z-20 hidden flex-col items-center gap-3 lg:flex motion-reduce:hidden! [@media(max-height:700px)]:hidden!"
-    >
-      <span
-        className="font-mono-tech text-[10px] uppercase tracking-[0.3em]"
-        style={{ writingMode: "vertical-rl", color: "var(--tx-5)" }}
-      >
-        Explorar
-      </span>
-      <span className="relative block h-14 w-px overflow-hidden" style={{ background: "var(--line-2)" }}>
-        <span className="snj-scroll-cue absolute left-0 top-0 block h-3.5 w-px bg-white" />
-      </span>
-    </motion.div>
-  );
-}
 
 /* ---------- Hero ---------- */
 
@@ -219,8 +192,8 @@ export default function Hero() {
       {/* ---- Contenido: grilla editorial de 12 columnas (spec §33) ---- */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity, scale: contentScale }}
-        className="shell relative z-20 pb-24 pt-[calc(var(--header-h)+2.5rem)] lg:pb-[180px] lg:pt-[calc(var(--header-h)+3rem)]">
-        <div className="mx-auto flex max-w-4xl flex-col items-center gap-y-8 text-center">
+        className="shell relative z-20 pb-8 pt-[calc(var(--header-h)+2rem)] lg:pb-8 lg:pt-[calc(var(--header-h)+1rem)]">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-y-6 text-center lg:gap-y-5">
           {/* Eyebrow + titular · col 1-7 */}
           <div>
             <Reveal y={12} blur={false}>
@@ -240,7 +213,7 @@ export default function Hero() {
             </Reveal>
 
             {/* h1 único de la web: línea 1 blanco puro, línea 2 cromo con sweep (spec §34) */}
-            <h1 id="hero-title" className="t-display mt-6 text-white">
+            <h1 id="hero-title" className="t-display mt-5 text-white">
               <LayerText
                 delay={0.1}
                 lines={[
@@ -295,7 +268,7 @@ export default function Hero() {
 
             {/* Prueba real, con trabajos hechos (nada inventado) */}
             <Reveal delay={0.6}>
-              <p className="mt-6 text-[13px]" style={{ color: "var(--tx-3)", maxWidth: "46ch" }}>
+              <p className="mt-5 text-[13px]" style={{ color: "var(--tx-3)", maxWidth: "46ch" }}>
                 Ya hicimos 500 llaveros para MC Racing en menos de una semana y 18 trofeos para
                 un campeonato.{" "}
                 <a href="#galeria" className="underline underline-offset-4" style={{ color: "var(--tx-2)" }}>
@@ -307,8 +280,10 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      {/* Indicador de scroll (spec §41): no se monta con reduced-motion */}
-      {!reduced && <ScrollCue />}
+      {/* Trabajos reales pasando solos: lo primero que se ve ya muestra qué hacemos */}
+      <div className="relative z-20 pb-10 lg:pb-8">
+        <HeroReel />
+      </div>
     </section>
   );
 }

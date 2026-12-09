@@ -251,9 +251,9 @@ export default function Materials() {
         lead="Si no sabés cuál va, lo definimos con vos."
       />
 
-      <Stagger className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+      <Stagger className="desliza flex gap-3 max-sm:-mx-[var(--gutter)] max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:pb-2 sm:grid sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
         {materials.map((material) => (
-          <Reveal key={material.name} className="flex">
+          <Reveal key={material.name} className="flex max-sm:w-[80%] max-sm:shrink-0 max-sm:snap-center">
             <MaterialCard material={material} onQuote={quote} />
           </Reveal>
         ))}

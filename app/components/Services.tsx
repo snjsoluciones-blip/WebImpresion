@@ -187,14 +187,17 @@ function ServiceCard({ service }: { service: Service }) {
   };
 
   return (
-    <Surface as="article" spotlight padding="lg" className="group h-full w-full">
+    <Surface as="article" spotlight padding="lg" className="group h-full w-full max-md:p-5!">
       {service.value === "Modelado + impresión" && <SpinCube />}
-      <div className="flex h-full flex-col justify-between gap-10">
-        <div className="flex flex-col gap-4">
-          <IconTile>{service.icon}</IconTile>
-          <h3 id={titleId} className="t-h3 text-balance text-white">
-            {service.title}
-          </h3>
+      <div className="flex h-full flex-col justify-between gap-5 md:gap-10">
+        <div className="flex flex-col gap-3 md:gap-4">
+          {/* En el celu: ícono y título en una fila, para que las 3 tarjetas no ocupen 3 pantallas */}
+          <div className="flex items-center gap-4 md:flex-col md:items-start">
+            <IconTile>{service.icon}</IconTile>
+            <h3 id={titleId} className="t-h3 text-balance text-white">
+              {service.title}
+            </h3>
+          </div>
           <p className="t-body text-pretty" style={{ color: "var(--tx-2)" }}>
             {service.description}
           </p>
@@ -244,7 +247,7 @@ export default function Services() {
         lead="Imprimimos tu archivo, lo modelamos desde cero o escaneamos tu pieza."
       />
 
-      <Stagger className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <Stagger className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
         {services.map((service) => (
           <Reveal key={service.slug} className="flex">
             <ServiceCard service={service} />

@@ -1,7 +1,6 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
-import WorkStrip from "./components/WorkStrip";
 import VideoScrollSection from "./components/VideoScrollSection";
 import Gallery from "./components/Gallery";
 import Materials from "./components/Materials";
@@ -31,7 +30,6 @@ export default function Home() {
           <Services />
           <VideoScrollSection />
           <Gallery />
-          <WorkStrip />
           <Materials />
           <ContactForm />
           <Faq />
