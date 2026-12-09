@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "../servicios/data";
 import { GUIAS } from "./data";
@@ -50,7 +51,17 @@ export default function GuiasPage() {
                 className="block h-full rounded-[var(--r-lg)] p-6 transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98] md:p-8"
                 style={glass}
               >
-                <h2 className="t-h3 m-0 text-white">{g.nombre}</h2>
+                <div className="flex items-start justify-between gap-4">
+                  <h2 className="t-h3 m-0 text-white">{g.nombre}</h2>
+                  <Image
+                    src={g.imagen.src}
+                    alt=""
+                    width={72}
+                    height={72}
+                    sizes="72px"
+                    className="h-16 w-16 shrink-0 rounded-[var(--r-md)] object-cover md:h-[72px] md:w-[72px]"
+                  />
+                </div>
                 <p className="t-body mt-3">{g.description}</p>
                 <span className="mt-4 inline-block text-sm text-white underline underline-offset-4">Leer la guía</span>
               </Link>
