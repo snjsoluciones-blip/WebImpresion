@@ -154,7 +154,7 @@ export default async function GuiaPage({ params }: Props) {
               <li key={s.slug}>
                 <Link
                   href={`/servicios/${s.slug}`}
-                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1"
+                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98]"
                   style={glass}
                 >
                   {s.nombre}
@@ -173,7 +173,7 @@ export default async function GuiaPage({ params }: Props) {
               <li key={o.slug}>
                 <Link
                   href={`/guias/${o.slug}`}
-                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1"
+                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98]"
                   style={glass}
                 >
                   {o.nombre}

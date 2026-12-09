@@ -207,7 +207,7 @@ export default async function ServicioPage({ params }: Props) {
               <li key={g.slug}>
                 <Link
                   href={`/guias/${g.slug}`}
-                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1"
+                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98]"
                   style={glass}
                 >
                   {g.nombre}
@@ -226,7 +226,7 @@ export default async function ServicioPage({ params }: Props) {
               <li key={r.slug}>
                 <Link
                   href={`/servicios/${r.slug}`}
-                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1"
+                  className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98]"
                   style={glass}
                 >
                   {r.nombre}

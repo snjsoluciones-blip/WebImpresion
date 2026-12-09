@@ -47,7 +47,7 @@ export default function GuiasPage() {
             <li key={g.slug}>
               <Link
                 href={`/guias/${g.slug}`}
-                className="block h-full rounded-[var(--r-lg)] p-6 transition-transform duration-300 hover:-translate-y-1 md:p-8"
+                className="block h-full rounded-[var(--r-lg)] p-6 transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98] md:p-8"
                 style={glass}
               >
                 <h2 className="t-h3 m-0 text-white">{g.nombre}</h2>

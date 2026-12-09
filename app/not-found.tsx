@@ -41,7 +41,7 @@ export default function NotFound() {
             <li key={a.href}>
               <Link
                 href={a.href}
-                className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1"
+                className="block rounded-[var(--r-md)] p-5 text-white transition-transform duration-300 hover:-translate-y-1 active:scale-[0.98]"
                 style={glass}
               >
                 {a.texto} <span aria-hidden="true">→</span>
