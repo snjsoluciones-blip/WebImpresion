@@ -69,6 +69,11 @@ const T = {
     alt: "El mismo llavero colgando de un gancho desde su argolla",
     titulo: "Texto en relieve, en dos colores",
   },
+  gopro: {
+    src: "/images/float-estuche-valen.jpg",
+    alt: "Estuche GoPro impreso en 3D junto a llaveros con la marca Castrol, uno con forma de auto de carrera",
+    titulo: "Estuche GoPro y llaveros Castrol",
+  },
 } satisfies Record<string, Trabajo>;
 
 /** Qué trabajos mostrar en cada página de servicio (por slug). Escaneo 3D queda sin fotos hasta tener una real. */
@@ -79,7 +84,7 @@ export const TRABAJOS: Record<string, Trabajo[]> = {
   "modelado-3d-a-medida": [T.soporteAim, T.estucheAim, T.pilotoDorado, T.nankangMinicas],
   "repuestos-3d-autos-de-carrera": [T.soporteAim, T.estucheAim, T.nankang, T.nankangMinicas],
   "trofeos-personalizados-3d": [T.nankang, T.nankangMinicas, T.pilotoDorado, T.pilotoImpresion],
-  "llaveros-personalizados-3d": [T.mcRacing, T.noLoPresto, T.noLoPrestoColgando],
+  "llaveros-personalizados-3d": [T.mcRacing, T.noLoPresto, T.gopro, T.noLoPrestoColgando],
   "maquetas-de-arquitectura-3d": [T.maqueta, T.maquetaPlanta, T.maquetaFachadas],
   "merchandising-empresas-y-locales": [T.mcRacing, T.noLoPresto, T.nankang, T.estucheAim],
   "regalos-empresariales-fin-de-anio": [T.mcRacing, T.noLoPresto, T.pilotoDorado, T.estucheAim],
