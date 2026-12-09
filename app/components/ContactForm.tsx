@@ -29,7 +29,7 @@ import { useReducedMotionSafe } from "./ui/useReducedMotionSafe";
 import { useLocalDraft } from "./ui/useLocalDraft";
 import { MATERIAL_VALUES, SERVICE_VALUES, useQuote } from "./ui/quote-context";
 import dynamic from "next/dynamic";
-import { WHATSAPP_COTIZAR, whatsappUrl } from "../lib/whatsapp";
+import { WHATSAPP_COTIZAR, WHATSAPP_NUMBER, whatsappUrl } from "../lib/whatsapp";
 
 // three.js pesa bastante: solo se baja cuando alguien sube un archivo para verlo en 3D.
 const StlViewer = dynamic(() => import("./ui/StlViewer"), {
@@ -45,7 +45,6 @@ const StlViewer = dynamic(() => import("./ui/StlViewer"), {
    Datos de contacto reales — intactos.
    ========================================================================= */
 
-const WHATSAPP_NUMBER = "541161256413";
 const WHATSAPP_DIRECT_URL = WHATSAPP_COTIZAR;
 const DRAFT_KEY = "snj-cotizacion-v2";
 const DESC_MAX = 600;

@@ -222,7 +222,7 @@ export default function Lightbox({
           </motion.div>
 
           {(onPrev || onNext || action) && (
-            <div className={`mt-5 flex items-center gap-3 ${action ? "w-[min(96vw,1200px)] max-w-full" : ""}`}>
+            <div className={`mt-5 flex items-center gap-3 ${action ? "w-[min(96vw,1200px)] max-w-full" : ""}`} onClick={onBackdrop}>
               {onPrev && (
                 <button type="button" onClick={onPrev} aria-label="Anterior" className={navBtn} style={{ borderColor: "var(--line-2)" }}>
                   <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.25} aria-hidden="true">
