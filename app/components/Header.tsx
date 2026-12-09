@@ -55,7 +55,7 @@ const mobileLinks: NavLink[] = [
   { label: "Servicios", href: "#servicios", id: "servicios" },
   { label: "Galería", href: "#galeria", id: "galeria" },
   { label: "Materiales", href: "#materiales", id: "materiales" },
-  { label: "FAQ", href: "#faq", id: "faq" },
+  { label: "Preguntas", href: "#faq", id: "faq" },
   { label: "Contacto", href: "#contacto", id: "contacto" },
   // Página aparte (no es una sección): las guías solo se encontraban desde el pie.
   { label: "Guías", href: "/guias", id: "guias" },
