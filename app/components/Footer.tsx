@@ -312,6 +312,7 @@ export default function Footer() {
             title="Lo que hacemos"
             links={SERVICE_PAGES}
             className="col-span-2 md:col-span-4 md:pl-5 lg:pl-8"
+            listClassName="grid grid-cols-2 gap-x-6 md:flex md:flex-col"
           />
 
         </div>
