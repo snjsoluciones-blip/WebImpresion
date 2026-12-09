@@ -434,6 +434,16 @@ function StepPanel({
         );
       }
       target?.focus({ preventScroll: true });
+      // El paso 1 es mucho más largo que los otros: al avanzar, el principio del paso nuevo
+      // queda arriba, fuera de la pantalla (sobre todo en el celu). Si no se ve, subimos hasta ahí,
+      // dejando lugar para la barra de arriba y los números de paso.
+      const top = panel.getBoundingClientRect().top;
+      if (top < 120 || top > window.innerHeight * 0.6) {
+        const pasos = panel.closest("#contacto")?.querySelector<HTMLElement>("[data-stepper]");
+        const destino = pasos ? pasos.getBoundingClientRect().top : top - 160;
+        const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: window.scrollY + destino - 96, behavior: quieto ? "auto" : "smooth" });
+      }
     });
     return () => cancelAnimationFrame(raf);
     // Solo al montar el paso: focusId/focusOnMount ya están decididos en ese momento.

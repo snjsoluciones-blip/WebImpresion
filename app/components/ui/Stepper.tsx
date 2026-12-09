@@ -24,7 +24,7 @@ export default function Stepper({ steps, current, onStepClick, className = "" }:
   const progress = total > 0 ? (current + 1) / total : 0;
 
   return (
-    <div className={className}>
+    <div className={className} data-stepper="">
       <div className="mb-3 flex items-center justify-between gap-4">
         <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em]" style={{ color: "var(--tx-4)" }}>
           Paso {current + 1} de {total}
