@@ -65,8 +65,10 @@ export default function LayerText({
                   {reduced ? (
                     <motion.span
                       className="inline-block"
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
+                      // El HTML del servidor sale con el recorte de la versión animada; acá se limpia
+                      // explícitamente, si no el texto queda oculto con movimiento reducido.
+                      initial={{ opacity: 0, clipPath: "none", y: 0 }}
+                      whileInView={{ opacity: 1, clipPath: "none", y: 0 }}
                       viewport={VIEWPORT}
                       transition={{ duration: 0.2 }}
                     >

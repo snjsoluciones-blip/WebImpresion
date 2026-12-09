@@ -180,7 +180,13 @@ export default function MediaFrame({
 
   // Reveal: clip-path desde abajo + contra-escala (fade con reduced-motion)
   const revealed = reduced ? (
-    <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEWPORT} transition={{ duration: 0.2 }}>
+    <motion.div
+      // Se limpia el recorte que trae el HTML del servidor (versión animada); si no, la foto queda oculta.
+      initial={{ opacity: 0, clipPath: "none" }}
+      whileInView={{ opacity: 1, clipPath: "none" }}
+      viewport={VIEWPORT}
+      transition={{ duration: 0.2 }}
+    >
       {frame}
     </motion.div>
   ) : (
