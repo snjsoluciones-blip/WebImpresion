@@ -147,12 +147,12 @@ export default function MediaFrame({
         style={{ background: "linear-gradient(180deg, transparent 55%, rgba(10,10,10,0.45) 100%)" }}
       />
       {category && (
-        <div className="absolute left-4 top-4">
+        <div className="absolute left-4 top-4 rounded-[var(--r-full)] bg-black/55 backdrop-blur-md">
           <Tag tone="solid">{category}</Tag>
         </div>
       )}
       {badge && (
-        <div className="absolute right-4 top-4">
+        <div className="absolute right-4 top-4 rounded-[var(--r-full)] bg-black/55 backdrop-blur-md">
           <Tag tone="line">{badge}</Tag>
         </div>
       )}
