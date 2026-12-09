@@ -29,7 +29,7 @@ import { useReducedMotionSafe } from "./ui/useReducedMotionSafe";
 import { useLocalDraft } from "./ui/useLocalDraft";
 import { MATERIAL_VALUES, SERVICE_VALUES, useQuote } from "./ui/quote-context";
 import dynamic from "next/dynamic";
-import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
+import { WHATSAPP_COTIZAR, whatsappUrl } from "../lib/whatsapp";
 
 // three.js pesa bastante: solo se baja cuando alguien sube un archivo para verlo en 3D.
 const StlViewer = dynamic(() => import("./ui/StlViewer"), {
@@ -1027,7 +1027,7 @@ export default function ContactForm() {
               <li className="flex flex-col gap-1">
                 <MonoLabel>WhatsApp</MonoLabel>
                 <a
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  href={whatsappUrl("Hola SNJ, vengo de la web: ")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="-my-3 w-fit py-3 transition-colors duration-[160ms] hover:text-white"

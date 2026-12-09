@@ -3,7 +3,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { SERVICIOS } from "../servicios/data";
-import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
+import { WHATSAPP_COTIZAR, whatsappUrl } from "../lib/whatsapp";
 import {
   Button,
   ChromeText,
@@ -36,7 +36,6 @@ import {
 /* Datos                                                                                      */
 /* ---------------------------------------------------------------------------------------- */
 
-const WHATSAPP_NUMBER = "541161256413";
 // Mismo mensaje que el botón flotante y la MobileActionBar.
 const WHATSAPP_URL = WHATSAPP_COTIZAR;
 const EMAIL = "snjsoluciones@gmail.com";
@@ -249,7 +248,7 @@ export default function Footer() {
             </p>
             <address className="mt-4 flex flex-col items-start text-sm not-italic text-[color:var(--tx-3)]">
               <span className="block py-3 leading-5 md:py-1.5">General Pacheco, Buenos Aires, Argentina</span>
-              <FooterLink href={`https://wa.me/${WHATSAPP_NUMBER}`} external>
+              <FooterLink href={whatsappUrl("Hola SNJ, vengo de la web: ")} external>
                 WhatsApp: 11 6125 6413
               </FooterLink>
               <FooterLink href={`mailto:${EMAIL}`}>{EMAIL}</FooterLink>
