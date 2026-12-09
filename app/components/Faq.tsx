@@ -29,7 +29,9 @@ const FAQ: FaqEntry[] = [
       },
       {
         p: [
-          "Si ya contás con el modelo 3D, alcanza con que nos envíes el archivo STL o 3MF y nos encargamos de la impresión.",
+          "Si ya contás con el modelo 3D, alcanza con que nos envíes el archivo STL o 3MF y nos encargamos de la impresión. Antes de mandarlo, mirá ",
+          { text: "cómo preparar un archivo para imprimir", href: "/guias/como-preparar-un-archivo-para-imprimir-en-3d" },
+          ".",
         ],
       },
     ],
@@ -90,7 +92,9 @@ const FAQ: FaqEntry[] = [
         p: [
           "Si no estás seguro, ",
           { text: "contanos qué necesitás", href: "#contacto" },
-          " y te asesoramos sin compromiso.",
+          " y te asesoramos sin compromiso. Lo explicamos más en la guía ",
+          { text: "PLA, PETG, ABS o TPU", href: "/guias/pla-petg-abs-tpu-que-material-elegir" },
+          ".",
         ],
       },
     ],
