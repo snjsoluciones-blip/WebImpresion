@@ -731,6 +731,10 @@ export default function ContactForm() {
                                 setTouched(true);
                                 setForm((p) => ({ ...p, medidas: MEDIDAS_NO_SE }));
                                 setErrors((p) => (p.medidas ? { ...p, medidas: null } : p));
+                                // El botón desaparece al completarse: el foco pasa al campo para no perderse.
+                                requestAnimationFrame(() =>
+                                  document.querySelector<HTMLInputElement>('#contacto input[name="medidas"]')?.focus(),
+                                );
                               }}
                               className="mt-2 min-h-11 cursor-pointer text-left text-sm underline underline-offset-4 transition-colors hover:text-white"
                               style={{ color: "var(--tx-3)" }}

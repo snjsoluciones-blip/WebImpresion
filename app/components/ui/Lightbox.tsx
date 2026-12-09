@@ -174,7 +174,7 @@ export default function Lightbox({
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="relative h-[min(68vh,760px)] w-full touch-pan-y overflow-hidden rounded-[var(--r-lg)] border"
+              className="relative h-[min(68vh,760px)] w-full [touch-action:pan-y_pinch-zoom] overflow-hidden rounded-[var(--r-lg)] border"
               style={{ borderColor: "var(--line-2)", background: "#000" }}
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}

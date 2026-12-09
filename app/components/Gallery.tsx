@@ -363,7 +363,7 @@ export default function Gallery() {
                       </a>
                       <Link
                         href={`/servicios/${PEDIDO[item.title].servicio}`}
-                        className="-my-3 py-3 underline underline-offset-4 transition-colors duration-200 hover:text-white"
+                        className="-my-2 py-2 underline underline-offset-4 transition-colors duration-200 hover:text-white"
                         style={{ color: "var(--tx-3)" }}
                       >
                         Más sobre {PEDIDO[item.title].nombre}
