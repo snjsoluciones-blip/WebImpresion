@@ -147,6 +147,29 @@ export default async function ServicioPage({ params }: Props) {
           </div>
         </section>
 
+        <section
+          className="mt-16 flex flex-col items-start gap-5 rounded-[var(--r-lg)] p-6 md:flex-row md:items-center md:justify-between md:p-8"
+          style={glass}
+          aria-labelledby="cierre-title"
+        >
+          <div>
+            <h2 id="cierre-title" className="t-h3 m-0 text-white">
+              ¿Lo hacemos?
+            </h2>
+            <p className="t-body m-0 mt-2 max-w-[46ch]">
+              Mandanos una foto con medidas o tu archivo por WhatsApp y te respondemos con el precio.
+            </p>
+          </div>
+          <a
+            href={whatsappUrl(mensajeCotizar(s.nombre.charAt(0).toLowerCase() + s.nombre.slice(1)))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="snj-btn snj-btn--whatsapp snj-btn--lg shrink-0"
+          >
+            Escribir por WhatsApp
+          </a>
+        </section>
+
         <section className="mt-20" aria-labelledby="guias-title">
           <h2 id="guias-title" className="t-h3 m-0 text-white">
             Guías relacionadas
