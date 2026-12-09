@@ -358,8 +358,8 @@ export const GUIAS: Guia[] = [
     lead: "Un llavero con tu logo que, al acercarlo al celular, abre tu Instagram, tu WhatsApp o tu web. Te contamos cómo funciona.",
     fecha: "2026-12-09",
     imagen: {
-      src: "/images/float-estuche-valen.jpg",
-      alt: "Llaveros personalizados de Castrol impresos en 3D, junto a un estuche GoPro",
+      src: "/images/llavero-no-lo-presto-detalle.jpg",
+      alt: "Llavero personalizado impreso en 3D con texto en relieve, con argolla y cadena",
     },
     secciones: [
       {
