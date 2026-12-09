@@ -78,6 +78,7 @@ const INITIAL: FormState = {
 const STEPS = ["Tu proyecto", "Tus datos", "Revisar y enviar"];
 
 /** Obligatorios por paso: la misma regla de `formValid` de siempre, repartida en dos pasos. */
+const MEDIDAS_NO_SE = "No las sé, las vemos juntos";
 const STEP_REQUIRED: FieldName[][] = [["descripcion", "medidas"], ["nombre", "telefono"], []];
 
 const FIELD_STEP: Record<FieldName, number> = {
@@ -703,6 +704,21 @@ export default function ContactForm() {
                               required
                             />
                           </Field>
+                          {/* Quien solo tiene la idea no sabe las medidas: que no quede trabado acá. */}
+                          {form.medidas.trim() === "" && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setTouched(true);
+                                setForm((p) => ({ ...p, medidas: MEDIDAS_NO_SE }));
+                                setErrors((p) => (p.medidas ? { ...p, medidas: null } : p));
+                              }}
+                              className="mt-2 min-h-11 cursor-pointer text-left text-sm underline underline-offset-4 transition-colors hover:text-white"
+                              style={{ color: "var(--tx-3)" }}
+                            >
+                              No las sé todavía
+                            </button>
+                          )}
                         </div>
 
                         <ChipGroup
