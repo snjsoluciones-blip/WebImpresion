@@ -36,6 +36,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// "Pedir presupuesto" abre el formulario con el servicio que corresponde a la guía ya elegido.
+const SERVICIO_DE_GUIA: Record<string, "imprimir" | "modelar" | "escanear"> = {
+  "pla-petg-abs-tpu-que-material-elegir": "imprimir",
+  "stl-o-3mf-que-formato-conviene": "imprimir",
+  "como-preparar-un-archivo-para-imprimir-en-3d": "imprimir",
+  "se-rompio-una-pieza-como-copiarla-en-3d": "modelar",
+  "como-medir-una-pieza-para-imprimirla-en-3d": "modelar",
+  "llaveros-con-nfc-como-funcionan": "modelar",
+};
+const pedidoHref = (slug: string) =>
+  SERVICIO_DE_GUIA[slug] ? `/?servicio=${SERVICIO_DE_GUIA[slug]}#contacto` : "/#contacto";
+
 export default async function GuiaPage({ params }: Props) {
   const { slug } = await params;
   const g = getGuia(slug);
@@ -136,7 +148,7 @@ export default async function GuiaPage({ params }: Props) {
               archivo o tu idea y te pasamos el presupuesto.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <Link href="/#contacto" className="snj-btn snj-btn--primary snj-btn--md">
+              <Link href={pedidoHref(g.slug)} className="snj-btn snj-btn--primary snj-btn--md">
                 Pedir presupuesto
               </Link>
               <a
