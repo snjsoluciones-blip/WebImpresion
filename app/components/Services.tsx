@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import type { ReactNode } from "react";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
@@ -137,6 +139,8 @@ type Service = {
   description: string;
   formats?: readonly string[];
   cta: string;
+  /** Página de servicio con la explicación completa. */
+  pagina: string;
   icon: ReactNode;
 };
 
@@ -148,6 +152,7 @@ const services: readonly Service[] = [
     description: "¿Ya tenés el archivo 3D? Lo imprimimos.",
     formats: ["STL", "3MF"],
     cta: "Quiero imprimir",
+    pagina: "/servicios/imprimir-archivo-stl",
     icon: <LayersIcon />,
   },
   {
@@ -156,6 +161,7 @@ const services: readonly Service[] = [
     title: "Modelado + impresión",
     description: "¿Tenés una idea, un boceto o una pieza rota? La modelamos y la imprimimos.",
     cta: "Quiero que la modelen",
+    pagina: "/servicios/modelado-3d-a-medida",
     icon: <CubeIcon />,
   },
   {
@@ -164,6 +170,7 @@ const services: readonly Service[] = [
     title: "Escaneo 3D",
     description: "¿Tenés la pieza pero no hay planos? La escaneamos para copiarla, repararla o mejorarla.",
     cta: "Quiero escanear",
+    pagina: "/servicios/escaneo-3d",
     icon: <ScanIcon />,
   },
 ];
@@ -216,17 +223,26 @@ function ServiceCard({ service }: { service: Service }) {
           )}
         </div>
 
-        <Button
-          variant="primary"
-          size="md"
-          href="#contacto"
-          onClick={handleSelect}
-          icon={<ArrowIcon />}
-          aria-describedby={titleId}
-          className="self-start"
-        >
-          {service.cta}
-        </Button>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Button
+            variant="primary"
+            size="md"
+            href="#contacto"
+            onClick={handleSelect}
+            icon={<ArrowIcon />}
+            aria-describedby={titleId}
+            className="self-start"
+          >
+            {service.cta}
+          </Button>
+          <Link
+            href={service.pagina}
+            className="text-sm underline underline-offset-4 transition-colors duration-200 hover:text-white max-md:hidden"
+            style={{ color: "var(--tx-3)" }}
+          >
+            Cómo funciona<span className="sr-only">: {service.title}</span>
+          </Link>
+        </div>
       </div>
     </Surface>
   );
