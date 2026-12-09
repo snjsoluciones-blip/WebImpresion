@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "../servicios/data";
 import { GUIAS } from "./data";
+import { whatsappUrl } from "../lib/whatsapp";
 import { PageShell, glass } from "./shell";
 
 const title = "Guías de impresión y modelado 3D | SNJ Soluciones";
 const description =
-  "Guías simples sobre impresión 3D: qué material elegir, STL o 3MF, cómo preparar tu archivo, de qué depende el precio y cómo replicar una pieza rota.";
+  "Guías simples de impresión 3D: qué material elegir, STL o 3MF, cómo preparar el archivo, cómo medir o copiar una pieza, precios y llaveros NFC.";
 
 export const metadata: Metadata = {
   title,
@@ -68,6 +69,20 @@ export default function GuiasPage() {
             </li>
           ))}
         </ul>
+
+        <aside className="mt-12 rounded-[var(--r-lg)] p-6 md:p-8" style={glass}>
+          <h2 className="t-h3 m-0 text-white">¿Tu duda no está acá?</h2>
+          <p className="t-body mt-3">Escribinos por WhatsApp y te contesta uno de nosotros.</p>
+          <a
+            href={whatsappUrl("Hola SNJ, vengo de las guías de la web y tengo una consulta: ")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="snj-btn snj-btn--whatsapp snj-btn--md mt-5"
+          >
+            Preguntar por WhatsApp
+            <span className="sr-only"> (abre en una pestaña nueva)</span>
+          </a>
+        </aside>
       </main>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
