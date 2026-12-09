@@ -61,6 +61,7 @@ export default async function ServicioPage({ params }: Props) {
         serviceType: s.nombre,
         provider: { "@id": `${SITE}/#negocio` },
         areaServed: ["Pacheco", "Tigre", "Zona Norte GBA", "CABA", "Argentina"],
+        image: [s.imagen.src, ...trabajos.map((t) => t.src)].map((src) => `${SITE}${src}`),
       },
       {
         "@type": "BreadcrumbList",
