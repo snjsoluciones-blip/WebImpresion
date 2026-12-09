@@ -178,17 +178,11 @@ export default function MediaFrame({
     </div>
   );
 
-  // Reveal: clip-path desde abajo + contra-escala (fade con reduced-motion)
+  // Reveal: clip-path desde abajo + contra-escala (sin animación con reduced-motion)
   const revealed = reduced ? (
-    <motion.div
-      // Se limpia el recorte que trae el HTML del servidor (versión animada); si no, la foto queda oculta.
-      initial={{ opacity: 0, clipPath: "none" }}
-      whileInView={{ opacity: 1, clipPath: "none" }}
-      viewport={VIEWPORT}
-      transition={{ duration: 0.2 }}
-    >
-      {frame}
-    </motion.div>
+    // Div común (no motion.div): así React arma un nodo nuevo y no hereda el recorte que trae
+    // el HTML del servidor de la versión animada. Con motion.div la foto podía quedar oculta.
+    <div>{frame}</div>
   ) : (
     <motion.div
       initial={{ clipPath: "inset(100% 0% 0% 0%)" }}

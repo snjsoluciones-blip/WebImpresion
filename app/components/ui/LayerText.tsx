@@ -25,7 +25,7 @@ const CLIP_TO = "inset(-25% 0% -25% 0%)";
  * con clip-path + translateY(.15em), DUR.d5, EASE.expo. Stagger 90 ms/línea o 45 ms/palabra
  * (tope de 6). El texto sigue siendo texto real. Con by="word" el contenedor lleva aria-label
  * con la frase completa y las partes van aria-hidden.
- * Reduced-motion: fade de 200 ms, sin clip ni transform.
+ * Reduced-motion: texto quieto, sin clip ni transform.
  */
 export default function LayerText({
   lines,
@@ -63,17 +63,9 @@ export default function LayerText({
               return (
                 <Fragment key={wi}>
                   {reduced ? (
-                    <motion.span
-                      className="inline-block"
-                      // El HTML del servidor sale con el recorte de la versión animada; acá se limpia
-                      // explícitamente, si no el texto queda oculto con movimiento reducido.
-                      initial={{ opacity: 0, clipPath: "none", y: 0 }}
-                      whileInView={{ opacity: 1, clipPath: "none", y: 0 }}
-                      viewport={VIEWPORT}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {u}
-                    </motion.span>
+                    // Span común (no motion.span): React arma un nodo nuevo y no hereda el recorte
+                    // que trae el HTML del servidor de la versión animada (el texto quedaba oculto).
+                    <span className="inline-block">{u}</span>
                   ) : (
                     <motion.span
                       className="inline-block will-change-transform"
