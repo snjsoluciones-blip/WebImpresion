@@ -29,7 +29,7 @@ export default function GuiasPage() {
     <PageShell>
       <main className="shell" style={{ paddingBlock: "clamp(2rem, 1rem + 4vw, 5rem)" }}>
         <nav aria-label="Ruta" className="mb-6 text-sm" style={{ color: "var(--tx-4)" }}>
-          <Link href="/" className="hover:text-white">
+          <Link href="/" className="-my-3 inline-block py-3 hover:text-white">
             Inicio
           </Link>
           <span aria-hidden="true"> / </span>

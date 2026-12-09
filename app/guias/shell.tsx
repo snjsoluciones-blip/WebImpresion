@@ -38,11 +38,11 @@ export function PageShell({ children }: { children: ReactNode }) {
       <footer className="shell py-12 text-sm" style={{ color: "var(--tx-4)" }}>
         <div className="mb-10 grid gap-8 sm:grid-cols-2">
           <nav aria-label="Servicios">
-            <p className="m-0 mb-3 text-white">Servicios</p>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            <p className="m-0 mb-1 text-white">Servicios</p>
+            <ul className="m-0 flex list-none flex-col p-0">
               {SERVICIOS.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/servicios/${s.slug}`} className="hover:text-white">
+                  <Link href={`/servicios/${s.slug}`} className="inline-block py-2 hover:text-white">
                     {s.nombre}
                   </Link>
                 </li>
@@ -50,11 +50,11 @@ export function PageShell({ children }: { children: ReactNode }) {
             </ul>
           </nav>
           <nav aria-label="Guías">
-            <p className="m-0 mb-3 text-white">Guías</p>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+            <p className="m-0 mb-1 text-white">Guías</p>
+            <ul className="m-0 flex list-none flex-col p-0">
               {GUIAS.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/guias/${g.slug}`} className="hover:text-white">
+                  <Link href={`/guias/${g.slug}`} className="inline-block py-2 hover:text-white">
                     {g.nombre}
                   </Link>
                 </li>

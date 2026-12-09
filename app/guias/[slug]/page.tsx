@@ -76,11 +76,11 @@ export default async function GuiaPage({ params }: Props) {
     <PageShell>
       <main className="shell" style={{ paddingBlock: "clamp(2rem, 1rem + 4vw, 5rem)" }}>
         <nav aria-label="Ruta" className="mx-auto mb-6 max-w-3xl text-sm" style={{ color: "var(--tx-4)" }}>
-          <Link href="/" className="hover:text-white">
+          <Link href="/" className="-my-3 inline-block py-3 hover:text-white">
             Inicio
           </Link>
           <span aria-hidden="true"> / </span>
-          <Link href="/guias" className="hover:text-white">
+          <Link href="/guias" className="-my-3 inline-block py-3 hover:text-white">
             Guías
           </Link>
           <span aria-hidden="true"> / </span>
