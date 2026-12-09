@@ -820,7 +820,7 @@ export default function ContactForm() {
                               <input
                                 type="tel"
                                 name="telefono"
-                                placeholder="Ej: 11 6125 6413"
+                                placeholder="Ej: 11 2345 6789"
                                 value={form.telefono}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
