@@ -43,3 +43,4 @@
 - [Cómo preparar un archivo para imprimir en 3D](https://www.snjsoluciones.com.ar/guias/como-preparar-un-archivo-para-imprimir-en-3d)
 - [¿Cuánto cuesta imprimir en 3D?](https://www.snjsoluciones.com.ar/guias/cuanto-cuesta-imprimir-en-3d)
 - [Se rompió una pieza: cómo copiarla en 3D](https://www.snjsoluciones.com.ar/guias/se-rompio-una-pieza-como-copiarla-en-3d)
+- [Cómo medir una pieza para pedirla](https://www.snjsoluciones.com.ar/guias/como-medir-una-pieza-para-imprimirla-en-3d)

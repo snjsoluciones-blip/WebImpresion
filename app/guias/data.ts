@@ -292,6 +292,62 @@ export const GUIAS: Guia[] = [
     ],
     servicios: ["repuestos-3d", "escaneo-3d", "modelado-3d-a-medida"],
   },
+  {
+    slug: "como-medir-una-pieza-para-imprimirla-en-3d",
+    nombre: "Cómo medir una pieza para pedirla",
+    title: "Cómo medir una pieza para imprimirla en 3D | SNJ Soluciones",
+    description:
+      "Qué medidas tomar y qué fotos sacar para pedir una pieza o un repuesto impreso en 3D: con qué medir, qué anotar y qué hacer si no la podés medir.",
+    h1: "Cómo medir una pieza para pedirla en impresión 3D",
+    lead: "Con unas pocas medidas bien tomadas y un par de fotos ya podemos modelar la pieza. Te contamos qué medir y cómo, paso a paso.",
+    fecha: "2026-12-09",
+    imagen: {
+      src: "/images/float-estuche-interior.jpg",
+      alt: "Estuches impresos en 3D con huecos hechos a la medida de cada equipo",
+    },
+    secciones: [
+      {
+        h2: "Con qué medir",
+        ul: [
+          "Una regla o una cinta métrica alcanza para las medidas grandes.",
+          "Si tenés un calibre (pie de rey), mejor: sirve para agujeros, espesores y diámetros chicos.",
+          "El celular, para sacar las fotos.",
+        ],
+      },
+      {
+        h2: "Qué medidas tomar",
+        ul: [
+          "Largo, ancho y alto totales de la pieza.",
+          "El diámetro de cada agujero y la distancia entre sus centros.",
+          "El espesor de paredes, patas o pestañas.",
+          "Las medidas de lo que tiene que encajar con la pieza: un eje, un tornillo, un hueco o la pieza de al lado.",
+        ],
+      },
+      {
+        h2: "Qué fotos sacar",
+        ul: [
+          "De frente, de costado, de arriba y de abajo.",
+          "Una con una regla o una moneda al lado, así se ve el tamaño real.",
+          "De cerca, los encastres, clips o roscas.",
+          "Si va montada en algún lado, una de cómo va puesta.",
+        ],
+      },
+      {
+        h2: "Consejos para que salga bien",
+        p: [
+          "Anotá todo en milímetros y medí dos veces lo importante. Si la pieza está rota, lo que más importa son las partes que encajan con otras: ahí cuidá que la medida sea exacta.",
+          "Contanos si tiene que entrar a presión o con juego, así le dejamos la holgura justa para que encaje.",
+        ],
+      },
+      {
+        h2: "¿Y si no la podés medir?",
+        p: [
+          "Mandanos fotos con una referencia de tamaño y te ayudamos a sacar las medidas que faltan. Si la forma es muy compleja, la escaneamos en 3D y la modelamos a partir del escaneo.",
+        ],
+      },
+    ],
+    servicios: ["repuestos-3d", "modelado-3d-a-medida", "escaneo-3d"],
+  },
 ];
 
 export const getGuia = (slug: string) => GUIAS.find((g) => g.slug === slug);

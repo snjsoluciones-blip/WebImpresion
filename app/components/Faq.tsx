@@ -24,7 +24,9 @@ const FAQ: FaqEntry[] = [
     a: [
       {
         p: [
-          "Una descripción de la pieza, las medidas aproximadas, el material que preferís y, si tenés, fotos de referencia. Con eso ya podemos entender qué necesitás.",
+          "Una descripción de la pieza, las medidas aproximadas, el material que preferís y, si tenés, fotos de referencia. Con eso ya podemos entender qué necesitás. Si no sabés qué medir, te lo explicamos en ",
+          { text: "cómo medir una pieza", href: "/guias/como-medir-una-pieza-para-imprimirla-en-3d" },
+          ".",
         ],
       },
       {
