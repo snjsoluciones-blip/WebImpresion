@@ -30,14 +30,13 @@ const TEXT_RANGES: readonly TextRange[] = [
 ];
 
 const TOTAL_LAYERS = 300;
-/** Umbral de seek (s): reasignar currentTime en cada pixel de scroll trababa el scroll. */
-const SEEK_THRESHOLD = 0.033;
+/** Cuadros del trofeo Nankang armándose (render de Blender, fondo transparente). */
+const FRAMES = 160;
+const frameSrc = (i: number) => `/trofeo/${String(i).padStart(3, "0")}.webp`;
 /** 0.35 se sentía nervioso. */
 const SCRUB = 0.6;
-/** Distancia a la que se sube el preload del video a "auto". */
+/** Distancia a la que se empiezan a bajar todos los cuadros del trofeo. */
 const NEAR_ROOT_MARGIN = "200% 0px";
-/** Si al acercarse la sección el video sigue sin metadata pasado este tiempo, se baja al fallback estático. */
-const METADATA_TIMEOUT_MS = 10000;
 
 const getTextOpacity = (progress: number, range: TextRange) => {
   const [fi, ps, pe, fo] = range;
@@ -68,14 +67,14 @@ const chapterDelay = (i: number) => Math.min(i, STAGGER.max) * STAGGER.line;
 /* --------------------------------------------------------------------------
    Estilos compartidos entre el modo scrub y el fallback.
    -------------------------------------------------------------------------- */
-const VIDEO_STYLE: CSSProperties = { filter: "grayscale(1) contrast(1.1)" };
+const VIDEO_STYLE: CSSProperties = {};
 
 // Texto alineado a la izquierda → el lado izquierdo es el más oscuro; la viñeta radial
 // garantiza contraste en cualquier frame del video.
 const OVERLAY_STYLE: CSSProperties = {
   background: [
-    "radial-gradient(120% 90% at 50% 50%, transparent 45%, rgba(8,8,8,0.72) 100%)",
-    "linear-gradient(90deg, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.42) 55%, rgba(8,8,8,0.7) 100%)",
+    "radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(8,8,8,0.6) 100%)",
+    "linear-gradient(90deg, rgba(8,8,8,0.7) 0%, rgba(8,8,8,0) 50%)",
   ].join(", "),
 };
 
@@ -89,7 +88,7 @@ const KICKER_CLASS = "font-mono-tech text-[11px] uppercase tracking-[0.18em] lea
    -------------------------------------------------------------------------- */
 function ScrubChapters({ onFail }: { onFail: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const text1Ref = useRef<HTMLDivElement>(null);
   const text2Ref = useRef<HTMLDivElement>(null);
   const text3Ref = useRef<HTMLDivElement>(null);
@@ -97,34 +96,63 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const video = videoRef.current;
+    const canvas = canvasRef.current;
     const section = sectionRef.current;
-    if (!video || !section) return;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !section || !ctx) return;
 
     let cancelled = false;
-    // Progreso del scroll dentro de la sección (0 a 1), suavizado. Reemplaza a GSAP ScrollTrigger:
-    // mismo efecto ("scrub" que alcanza al dedo en ~SCRUB segundos) sin cargar la librería.
+    // Progreso del scroll dentro de la sección (0 a 1), suavizado ("scrub" que alcanza al dedo en ~SCRUB s).
     let target = 0;
     let progress = 0;
     let raf = 0;
     let lastT = 0;
-    let lastSeek = -1;
-    let watchdog: number | null = null;
+    let drawn = -1;
 
     const textEls = [text1Ref.current, text2Ref.current, text3Ref.current];
     const counter = counterRef.current;
     const bar = barRef.current;
 
-    const hasDuration = () => Number.isFinite(video.duration) && video.duration > 0;
+    // Cuadros del trofeo: el primero enseguida, el resto cuando la sección se acerca.
+    const frames: HTMLImageElement[] = new Array(FRAMES);
+    const load = (i: number) => {
+      if (frames[i]) return frames[i];
+      const img = new Image();
+      img.decoding = "async";
+      img.src = frameSrc(i);
+      img.onload = () => {
+        if (!cancelled && drawn !== -1 && Math.abs(i - Math.round(progress * (FRAMES - 1))) < 3) {
+          drawn = -1;
+          draw(progress);
+        }
+      };
+      frames[i] = img;
+      return img;
+    };
 
-    // Seek solo con duración real (evita el salto por NaN) y solo si el salto es perceptible.
-    const seekTo = (p: number, force = false) => {
-      if (!hasDuration() || video.readyState < 2) return;
-      const target = p * video.duration;
-      if (force || Math.abs(target - lastSeek) > SEEK_THRESHOLD) {
-        video.currentTime = target;
-        lastSeek = target;
+    // Dibuja el cuadro pedido o, si todavía no llegó, el cargado más cercano.
+    const draw = (p: number) => {
+      const want = Math.round(p * (FRAMES - 1));
+      let idx = -1;
+      for (let d = 0; d < FRAMES; d++) {
+        for (const j of [want - d, want + d]) {
+          const f = j >= 0 && j < FRAMES ? frames[j] : undefined;
+          if (f && f.complete && f.naturalWidth) {
+            idx = j;
+            break;
+          }
+        }
+        if (idx !== -1) break;
       }
+      if (idx === -1 || idx === drawn) return;
+      const img = frames[idx];
+      if (canvas.width !== img.naturalWidth) {
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+      drawn = idx;
     };
 
     // Capítulos, contador y barra: escritura directa por ref, sin setState por frame.
@@ -136,10 +164,9 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
       });
       if (counter) counter.textContent = layerLabel(p);
       if (bar) bar.style.transform = `scaleX(${p})`;
+      draw(p);
     };
 
-    // El trigger arranca ya: el texto y el contador no dependen del video.
-    // El video se suma apenas tiene datos (y se sincroniza al progreso actual).
     const measure = () => {
       const r = section.getBoundingClientRect();
       const total = r.height - window.innerHeight;
@@ -151,7 +178,6 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
       const alpha = 1 - Math.exp(-dt / ((SCRUB * 1000) / 4));
       progress += (target - progress) * alpha;
       if (Math.abs(target - progress) < 0.0005) progress = target;
-      seekTo(progress);
       paint(progress);
       raf = progress === target ? 0 : requestAnimationFrame(tick);
     };
@@ -162,62 +188,31 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
         raf = requestAnimationFrame(tick);
       }
     };
+
+    const first = load(0);
+    first.onerror = () => {
+      if (!cancelled && progress === 0) onFail();
+    };
+    first.addEventListener("load", () => !cancelled && draw(progress));
+
     measure();
     progress = target;
     paint(progress);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
-    const clearWatchdog = () => {
-      if (watchdog !== null) {
-        window.clearTimeout(watchdog);
-        watchdog = null;
-      }
-    };
-
-    // Si el video nunca resuelve, bajamos al fallback estático — pero solo si el usuario todavía
-    // no llegó a la sección: colapsar 240vh bajo sus pies (o por encima, si ya la pasó) pegaría
-    // un salto de página. Si ya la alcanzó, el scrub de texto sigue sobre el poster.
-    const fail = () => {
-      if (cancelled) return;
-      clearWatchdog();
-      if (progress === 0) onFail();
-    };
-
-    const onLoadedData = () => {
-      if (cancelled) return;
-      clearWatchdog();
-      seekTo(progress, true);
-    };
-    const onLoadedMetadata = () => {
-      if (!cancelled) clearWatchdog();
-    };
-
-    video.addEventListener("error", fail);
-    video.addEventListener("loadedmetadata", onLoadedMetadata);
-    video.addEventListener("loadeddata", onLoadedData);
-    if (video.readyState >= 2) onLoadedData();
-
-    // Upgrade diferido de preload: metadata → auto solo cuando la sección se acerca.
     const near = new IntersectionObserver(
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         near.disconnect();
         if (cancelled) return;
-        video.preload = "auto";
-        if (video.readyState < 1 && watchdog === null) {
-          watchdog = window.setTimeout(() => {
-            watchdog = null;
-            if (video.readyState < 1) fail();
-          }, METADATA_TIMEOUT_MS);
-        }
+        // De a saltos primero (se ve algo en todo el recorrido) y después se completan los huecos.
+        for (const step of [16, 4, 1]) for (let i = 0; i < FRAMES; i += step) load(i);
       },
       { rootMargin: NEAR_ROOT_MARGIN }
     );
     near.observe(section);
 
-    // Space Grotesk entra con display:swap: si las secciones de arriba cambian de alto al llegar
-    // la fuente, el pin recalcula sus marcas de inicio/fin.
     if ("fonts" in document) {
       void document.fonts.ready.then(() => {
         if (!cancelled) onScroll();
@@ -226,11 +221,7 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
 
     return () => {
       cancelled = true;
-      clearWatchdog();
       near.disconnect();
-      video.removeEventListener("error", fail);
-      video.removeEventListener("loadedmetadata", onLoadedMetadata);
-      video.removeEventListener("loadeddata", onLoadedData);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
@@ -243,24 +234,21 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
     <section
       ref={sectionRef}
       id="precision"
-      aria-label="Precisión en cada capa"
-      className="relative h-[240vh]"
+      aria-label="Así se arma un trofeo, capa por capa"
+      className="relative h-[300vh]"
       style={{ background: "var(--srf-1)" }}
     >
       {/* Viewport fijado */}
       <div className="sticky top-0 h-svh overflow-hidden" style={{ background: "var(--srf-1)" }}>
-        <video
-          ref={videoRef}
-          src="/videos/gear.mp4"
-          poster="/images/gear.jpg"
-          className="absolute inset-0 h-full w-full object-cover"
-          style={VIDEO_STYLE}
-          muted
-          playsInline
-          preload="metadata"
-          disablePictureInPicture
-          aria-hidden="true"
-        />
+        {/* Trofeo Nankang armándose: del lado derecho, el texto queda a la izquierda */}
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 flex w-full items-center justify-end md:w-[62%]">
+          <canvas
+            ref={canvasRef}
+            width={600}
+            height={800}
+            className="h-[92%] w-auto max-w-full object-contain"
+          />
+        </div>
 
         <div aria-hidden="true" className="absolute inset-0" style={OVERLAY_STYLE} />
         <LayerLines opacity={0.035} />
@@ -291,7 +279,7 @@ function ScrubChapters({ onFail }: { onFail: () => void }) {
               {layerLabel(0)}
             </span>
             <span className={`${KICKER_CLASS} hidden sm:inline`} style={{ color: "var(--tx-5)" }}>
-              FDM · Precisión industrial
+              Trofeo Nankang · Impreso en SNJ
             </span>
           </div>
           <div className="h-px w-full" style={{ background: "var(--line-2)" }}>
@@ -354,25 +342,25 @@ function StaticChapters({ loop }: { loop: boolean }) {
       style={{ paddingBlock: "var(--pad-y)", background: "var(--srf-1)" }}
     >
       <div aria-hidden="true" className="absolute inset-0">
+        <LayerLines opacity={0.035} />
+        <div className="absolute inset-x-0 top-0 h-[120px]" style={FADE_TOP_STYLE} />
+        <div className="absolute inset-x-0 bottom-0 h-[120px]" style={FADE_BOTTOM_STYLE} />
+      </div>
+
+      <div className="shell relative grid items-center gap-10 md:grid-cols-[1fr_minmax(0,420px)]">
         <video
           ref={videoRef}
-          src="/videos/gear.mp4"
-          poster="/images/gear.jpg"
-          className="absolute inset-0 h-full w-full object-cover"
+          src="/videos/trofeo-armado.mp4"
+          poster="/images/trofeo-armado.jpg"
+          className="mx-auto aspect-[3/4] w-full max-w-[360px] object-contain md:order-2 md:max-w-none"
           style={VIDEO_STYLE}
           muted
           playsInline
           loop={loop}
           preload={loop ? "metadata" : "none"}
           disablePictureInPicture
+          aria-label="Trofeo Nankang armándose capa por capa"
         />
-        <div className="absolute inset-0" style={OVERLAY_STYLE} />
-        <LayerLines opacity={0.035} />
-        <div className="absolute inset-x-0 top-0 h-[120px]" style={FADE_TOP_STYLE} />
-        <div className="absolute inset-x-0 bottom-0 h-[120px]" style={FADE_BOTTOM_STYLE} />
-      </div>
-
-      <div className="shell relative">
         <ol className="flex flex-col">
           {CHAPTERS.map((chapter, i) => (
             <li key={chapter.text}>
