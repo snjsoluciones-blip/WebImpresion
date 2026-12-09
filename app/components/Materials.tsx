@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, type CSSProperties } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Button,
@@ -338,6 +339,16 @@ export default function Materials() {
         ))}
       </Stagger>
 
+      <p className="mt-6 text-center text-sm md:mt-8" style={{ color: "var(--tx-3)" }}>
+        ¿Querés comparar con calma?{" "}
+        <Link
+          href="/guias/pla-petg-abs-tpu-que-material-elegir"
+          className="-my-3 inline-block py-3 underline underline-offset-4 hover:text-white"
+          style={{ color: "var(--tx-2)" }}
+        >
+          Leé la guía de materiales
+        </Link>
+      </p>
     </Section>
   );
 }
