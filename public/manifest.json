@@ -1,7 +1,7 @@
 {
-  "name": "SNJ Soluciones - Impresión de Modelos 3D",
+  "name": "SNJ Soluciones · Impresión 3D a medida",
   "short_name": "SNJ Soluciones",
-  "description": "Impresión y modelado 3D bajo demanda en Argentina: subís tu archivo o lo modelamos y lo imprimimos",
+  "description": "Impresión 3D a medida en General Pacheco: imprimimos tu archivo, lo modelamos o escaneamos la pieza. Envíos a todo el país.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",
@@ -9,8 +9,20 @@
   "icons": [
     {
       "src": "/favicon.ico",
-      "sizes": "any",
+      "sizes": "48x48",
       "type": "image/x-icon"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
     }
-  ]
+  ],
+  "lang": "es-AR"
 }
