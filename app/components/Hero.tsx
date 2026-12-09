@@ -132,7 +132,7 @@ function ScrollCue() {
     >
       <span
         className="font-mono-tech text-[10px] uppercase tracking-[0.3em]"
-        style={{ writingMode: "vertical-rl", color: "rgba(255,255,255,0.3)" }}
+        style={{ writingMode: "vertical-rl", color: "var(--tx-5)" }}
       >
         Explorar
       </span>
