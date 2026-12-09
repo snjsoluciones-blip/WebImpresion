@@ -91,8 +91,8 @@ export const SERVICIOS: ServicioPage[] = [
     h1: "Impresión 3D en Zona Norte del Gran Buenos Aires",
     lead: "Desde nuestro taller en General Pacheco atendemos Tigre, San Fernando, San Isidro, Vicente López, Escobar, Pilar y CABA.",
     imagen: {
-      src: "/images/float-estuche-valen.jpg",
-      alt: "Estuche a medida impreso en 3D, hecho en nuestro taller de General Pacheco",
+      src: "/images/float-llavero-castrol-car.jpg",
+      alt: "Estuche impreso en 3D con espuma y lugares a medida para cámaras, hecho en nuestro taller de General Pacheco",
     },
     secciones: [
       {
@@ -484,8 +484,8 @@ export const SERVICIOS: ServicioPage[] = [
     h1: "Regalos de fin de año con tu marca",
     lead: "Un regalo para clientes y equipo que se usa todos los días y lleva tu marca: llaveros con logo, con chip NFC y piezas a medida.",
     imagen: {
-      src: "/images/llavero-no-lo-presto-detalle.jpg",
-      alt: "Llavero bicolor impreso en 3D con letras en relieve, ejemplo de regalo empresarial con marca",
+      src: "/images/float-estuche-valen.jpg",
+      alt: "Llaveros con la marca Castrol y un estuche GoPro impresos en 3D, ejemplo de piezas con marca para regalar",
     },
     secciones: [
       {
