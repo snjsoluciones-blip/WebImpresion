@@ -1,5 +1,5 @@
 import { Accordion, Button, Hairline, MonoLabel, Reveal, Section, SectionHeading, WhatsAppIcon } from "./ui";
-import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
+import { whatsappUrl } from "../lib/whatsapp";
 
 /**
  * #faq · 07 — Preguntas frecuentes (spec §80-82).
@@ -11,7 +11,8 @@ import { WHATSAPP_COTIZAR } from "../lib/whatsapp";
  * genéricos ni garantías (§81).
  */
 
-const WHATSAPP_HREF = WHATSAPP_COTIZAR;
+// Desde las preguntas, el que escribe tiene una duda: el mensaje arranca así y no con la plantilla de cotizar.
+const WHATSAPP_HREF = whatsappUrl("Hola SNJ, vengo de la web y tengo una consulta: ");
 
 type Inline = string | { text: string; href: string };
 type Block = { p: Inline[] } | { list: { label: string; text: string }[] };
