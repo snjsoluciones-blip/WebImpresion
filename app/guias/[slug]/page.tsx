@@ -43,7 +43,13 @@ export default async function GuiaPage({ params }: Props) {
 
   const url = `${SITE}/guias/${g.slug}`;
   const servicios = g.servicios.map((s) => getServicio(s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  const otras = GUIAS.filter((x) => x.slug !== g.slug).slice(0, 3);
+  // Primero las guías que comparten servicios con esta (las más parecidas); el orden estable desempata.
+  const enComun = (x: (typeof GUIAS)[number]) => x.servicios.filter((s) => g.servicios.includes(s)).length;
+  const otras = GUIAS.filter((x) => x.slug !== g.slug)
+    .map((x, i) => ({ x, i, n: enComun(x) }))
+    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .slice(0, 3)
+    .map(({ x }) => x);
 
   const jsonLd = {
     "@context": "https://schema.org",
