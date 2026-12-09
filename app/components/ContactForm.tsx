@@ -344,11 +344,11 @@ function StlUpload({ required, file, onFile, error, onError }: StlUploadProps) {
           onDragOver={(e) => e.preventDefault()}
           onDragLeave={() => setDragging(false)}
           onDrop={handleDrop}
-          className="snj-input flex min-h-[3.25rem] items-center justify-center gap-2 border-dashed text-sm transition-colors duration-150"
+          className="snj-input flex min-h-[3.25rem] items-center justify-center gap-3 border-dashed px-4 py-3 text-left text-sm leading-snug transition-colors duration-150"
           style={{ color: dragging ? "var(--tx-1)" : "var(--tx-3)", borderColor: dragging ? "var(--line-3)" : undefined }}
         >
-          <ClipIcon />
-          {dragging ? "Soltá el archivo acá" : (required ? "Subí o arrastrá tu archivo STL o 3MF" : "Si tenés un STL o 3MF, subilo para verlo en 3D (después lo adjuntás en WhatsApp)")}
+          <span className="shrink-0"><ClipIcon /></span>
+          <span>{dragging ? "Soltá el archivo acá" : (required ? "Subí o arrastrá tu archivo STL o 3MF" : "¿Tenés un STL o 3MF? Subilo y miralo en 3D")}</span>
         </button>
       ) : (
         <div className="flex flex-col gap-3">
@@ -981,7 +981,7 @@ export default function ContactForm() {
                   rel="noopener noreferrer"
                   className="w-fit transition-colors duration-[160ms] hover:text-white"
                 >
-                  +54 9 11 6125 6413
+                  11 6125 6413
                   <span className="sr-only"> (abre en una pestaña nueva)</span>
                 </a>
               </li>

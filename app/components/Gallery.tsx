@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { mensajeCotizar, whatsappUrl } from "../lib/whatsapp";
 import Section from "./ui/Section";
 import SectionHeading from "./ui/SectionHeading";
 import MediaFrame from "./ui/MediaFrame";
@@ -152,6 +154,17 @@ const items: GalleryItem[] = [
 
 /** Solo la primera oración: la ficha completa queda en el lightbox. */
 const firstSentence = (t: string) => t.split(/(?<=\.)\s/)[0];
+
+/** Para cada trabajo: qué se pide por WhatsApp y a qué página de servicio lleva "Ver más". */
+const PEDIDO: Record<string, { tema: string; servicio: string; nombre: string }> = {
+  "Trofeos Nankang": { tema: "trofeos como los Nankang", servicio: "trofeos-personalizados-3d", nombre: "trofeos" },
+  "Soportes de Telemetría a Medida": { tema: "un soporte a medida como el del AiM Solo 2", servicio: "repuestos-3d-autos-de-carrera", nombre: "piezas para autos de carrera" },
+  "Estuches AiM Solo 2 + Cámara, a Medida": { tema: "un estuche a medida como el del AiM Solo 2", servicio: "repuestos-3d-autos-de-carrera", nombre: "piezas para autos de carrera" },
+  "Maqueta de Arquitectura a Escala": { tema: "una maqueta de arquitectura", servicio: "maquetas-de-arquitectura-3d", nombre: "maquetas" },
+  "Llaveros para un Local de Ropa": { tema: "llaveros para mi local", servicio: "llaveros-personalizados-3d", nombre: "llaveros" },
+  "Llaveros Personalizados": { tema: "llaveros personalizados con mi logo", servicio: "llaveros-personalizados-3d", nombre: "llaveros" },
+  "Trofeo Piloto en Acabado Dorado": { tema: "un trofeo a medida como el del piloto dorado", servicio: "trofeos-personalizados-3d", nombre: "trofeos" },
+};
 
 /* Capa extra de scanlines que se suma a la de MediaFrame (.04) en hover → ~.06 total. */
 const HOVER_LINES: CSSProperties = {
@@ -336,6 +349,27 @@ export default function Gallery() {
                 <Stagger wrap start={0.1} step={0.08}>
                   <h3 className="t-h3 m-0 text-white">{item.title}</h3>
                   <p className="t-body m-0 mt-3 max-w-[40ch]">{firstSentence(item.desc)}</p>
+                  {PEDIDO[item.title] && (
+                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                      <a
+                        href={whatsappUrl(mensajeCotizar(PEDIDO[item.title].tema))}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 font-medium text-white transition-colors duration-200 hover:bg-white hover:text-black"
+                        style={{ borderColor: "var(--line-2)" }}
+                      >
+                        Quiero algo así <span aria-hidden="true">→</span>
+                        <span className="sr-only"> (abre WhatsApp en una pestaña nueva)</span>
+                      </a>
+                      <Link
+                        href={`/servicios/${PEDIDO[item.title].servicio}`}
+                        className="underline underline-offset-4 transition-colors duration-200 hover:text-white"
+                        style={{ color: "var(--tx-3)" }}
+                      >
+                        Más sobre {PEDIDO[item.title].nombre}
+                      </Link>
+                    </div>
+                  )}
                 </Stagger>
               </div>
             </li>

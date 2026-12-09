@@ -429,7 +429,7 @@ export default function Header() {
                       className="hover:text-white"
                       style={{ transition: "color var(--dur-1) var(--ease-mech)" }}
                     >
-                      WhatsApp: +54 9 11 6125 6413
+                      WhatsApp: 11 6125 6413
                       <span className="sr-only"> (abre en una pestaña nueva)</span>
                     </a>
                   </li>

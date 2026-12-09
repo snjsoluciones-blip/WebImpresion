@@ -29,7 +29,7 @@ import {
  * §101 Franja de materiales impresa en el borde inferior, con máscara lateral en mobile.
  *
  * Todo el contenido real del footer original se conserva: descripción, dirección, WhatsApp
- * (+54 9 11 6125 6413 → wa.me/541161256413), email, links de navegación y ambas líneas legales.
+ * (11 6125 6413 → wa.me/541161256413), email, links de navegación y ambas líneas legales.
  */
 
 /* ---------------------------------------------------------------------------------------- */
@@ -250,7 +250,7 @@ export default function Footer() {
             <address className="mt-4 flex flex-col items-start text-sm not-italic text-[color:var(--tx-3)]">
               <span className="block py-3 leading-5 md:py-1.5">General Pacheco, Buenos Aires, Argentina</span>
               <FooterLink href={`https://wa.me/${WHATSAPP_NUMBER}`} external>
-                WhatsApp: +54 9 11 6125 6413
+                WhatsApp: 11 6125 6413
               </FooterLink>
               <FooterLink href={`mailto:${EMAIL}`}>{EMAIL}</FooterLink>
               <FooterLink href="https://www.instagram.com/snjsoluciones" external>
