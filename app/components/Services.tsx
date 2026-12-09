@@ -201,7 +201,11 @@ function ServiceCard({ service }: { service: Service }) {
           {/* En el celu: ícono y título en una fila, para que las 3 tarjetas no ocupen 3 pantallas */}
           <div className="flex items-center gap-4 md:flex-col md:items-start">
             <IconTile>{service.icon}</IconTile>
-            <h3 id={titleId} className="t-h3 text-balance text-white">
+            <h3
+              id={titleId}
+              // El cubo que gira ocupa la esquina en compu: el título le deja lugar.
+              className={`t-h3 text-balance text-white ${service.value === "Modelado + impresión" ? "lg:pr-20" : ""}`}
+            >
               {service.title}
             </h3>
           </div>
