@@ -34,7 +34,7 @@ export default function GuiasPage() {
             Inicio
           </Link>
           <span aria-hidden="true"> / </span>
-          <span style={{ color: "var(--tx-2)" }}>Guías</span>
+          <span aria-current="page" style={{ color: "var(--tx-2)" }}>Guías</span>
         </nav>
 
         <h1 className="t-display" style={{ fontSize: "clamp(2.25rem, 1.2rem + 4.5vw, 4.5rem)" }}>

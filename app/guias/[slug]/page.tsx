@@ -102,7 +102,7 @@ export default async function GuiaPage({ params }: Props) {
             Guías
           </Link>
           <span aria-hidden="true"> / </span>
-          <span style={{ color: "var(--tx-2)" }}>{g.nombre}</span>
+          <span aria-current="page" style={{ color: "var(--tx-2)" }}>{g.nombre}</span>
         </nav>
 
         <article className="mx-auto max-w-3xl">

@@ -115,7 +115,7 @@ export default async function ServicioPage({ params }: Props) {
             Inicio
           </Link>
           <span aria-hidden="true"> / </span>
-          <span style={{ color: "var(--tx-2)" }}>{s.nombre}</span>
+          <span aria-current="page" style={{ color: "var(--tx-2)" }}>{s.nombre}</span>
         </nav>
 
         <div className="grid items-center gap-10 lg:grid-cols-2">
