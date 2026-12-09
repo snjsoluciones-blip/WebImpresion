@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent } from "react";
+import { useEffect, useRef, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type TouchEvent as ReactTouchEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
@@ -20,6 +20,8 @@ export type LightboxProps = {
   alt: string;
   title?: string;
   caption?: string;
+  /** Botón o link extra abajo a la derecha (p. ej. "Quiero algo así"). */
+  action?: ReactNode;
 };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
@@ -45,6 +47,7 @@ export default function Lightbox({
   alt,
   title,
   caption,
+  action,
 }: LightboxProps) {
   const reduced = useReducedMotionSafe();
   // true sólo en cliente tras hidratar (portal a document.body)
@@ -218,8 +221,8 @@ export default function Lightbox({
             )}
           </motion.div>
 
-          {(onPrev || onNext) && (
-            <div className="mt-5 flex items-center gap-3">
+          {(onPrev || onNext || action) && (
+            <div className={`mt-5 flex items-center gap-3 ${action ? "w-[min(96vw,1200px)] max-w-full" : ""}`}>
               {onPrev && (
                 <button type="button" onClick={onPrev} aria-label="Anterior" className={navBtn} style={{ borderColor: "var(--line-2)" }}>
                   <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.25} aria-hidden="true">
@@ -234,6 +237,7 @@ export default function Lightbox({
                   </svg>
                 </button>
               )}
+              {action && <div className="ml-auto">{action}</div>}
             </div>
           )}
         </motion.div>

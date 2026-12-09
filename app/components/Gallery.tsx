@@ -389,6 +389,19 @@ export default function Gallery() {
         alt={current.alt}
         title={currentItem.title}
         caption={`${currentItem.category} — ${currentItem.desc}`}
+        action={
+          PEDIDO[currentItem.title] && (
+            <a
+              href={whatsappUrl(mensajeCotizar(PEDIDO[currentItem.title].tema))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="snj-btn snj-btn--whatsapp snj-btn--md"
+            >
+              Quiero algo así
+              <span className="sr-only"> (abre WhatsApp en una pestaña nueva)</span>
+            </a>
+          )
+        }
       />
     </Section>
   );
