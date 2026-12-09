@@ -208,7 +208,7 @@ export default function MediaFrame({
         <button
           type="button"
           onClick={togglePlay}
-          aria-label={playLabel ?? `${playing ? "Pausar" : "Reproducir"} ${alt}`}
+          aria-label={playing ? (playLabel ? playLabel.replace(/^Reproducir/, "Pausar") : `Pausar ${alt}`) : (playLabel ?? `Reproducir ${alt}`)}
           aria-pressed={playing}
           className="absolute bottom-4 left-4 z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border text-white backdrop-blur-md transition-colors duration-[160ms] hover:bg-white/15"
           style={{ background: "rgba(10,10,10,0.55)", borderColor: "var(--line-3)" }}
