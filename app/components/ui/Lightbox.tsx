@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type TouchEvent as ReactTouchEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
@@ -52,6 +52,7 @@ export default function Lightbox({
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
+  const touchRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -100,6 +101,27 @@ export default function Lightbox({
   }, [open, onClose, onPrev, onNext]);
 
   if (!mounted) return null;
+
+  // Deslizar con el dedo sobre la foto: izquierda/derecha cambia, hacia abajo cierra.
+  // En videos no, para no pelear con la barra de controles.
+  const onTouchStart = (e: ReactTouchEvent) => {
+    const t = e.touches[0];
+    touchRef.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+  };
+  const onTouchEnd = (e: ReactTouchEvent) => {
+    const start = touchRef.current;
+    touchRef.current = null;
+    if (!start || video) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) onNext?.();
+      else onPrev?.();
+    } else if (dy > 90 && dy > Math.abs(dx) * 1.5) {
+      onClose();
+    }
+  };
 
   const onBackdrop = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) onClose();
@@ -152,8 +174,10 @@ export default function Lightbox({
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className="relative h-[min(68vh,760px)] w-full overflow-hidden rounded-[var(--r-lg)] border"
+              className="relative h-[min(68vh,760px)] w-full touch-pan-y overflow-hidden rounded-[var(--r-lg)] border"
               style={{ borderColor: "var(--line-2)", background: "#000" }}
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
             >
               {video ? (
                 <video
