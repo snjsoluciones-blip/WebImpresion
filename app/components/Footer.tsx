@@ -242,7 +242,7 @@ export default function Footer() {
               alt="SNJ Soluciones"
               width={147}
               height={69}
-              className="block h-8 w-auto object-contain"
+              className="block h-8 w-auto self-start object-contain"
             />
             <p className="t-body mt-5 max-w-xs">
               Impresión, modelado y escaneo 3D a medida, para empresas y particulares.
