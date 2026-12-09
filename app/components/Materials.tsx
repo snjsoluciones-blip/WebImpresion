@@ -225,7 +225,8 @@ function MaterialCard({
         </div>
 
         <div className="flex flex-wrap gap-2">
-          {material.props.map((prop) => (
+          {/* La temperatura ya está arriba, en la barrita: acá no se repite. */}
+          {material.props.filter((prop) => !/°C/.test(prop)).map((prop) => (
             <Tag key={prop}>{prop}</Tag>
           ))}
         </div>

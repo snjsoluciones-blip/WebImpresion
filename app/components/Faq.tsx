@@ -59,7 +59,7 @@ const FAQ: FaqEntry[] = [
           ".",
         ],
       },
-      { p: ["Todas las piezas salen de impresión FDM profesional, con control de calidad en cada pieza."] },
+      { p: ["Todas las piezas salen de impresoras FDM profesionales y las revisamos una por una antes de entregarlas."] },
     ],
   },
   {
