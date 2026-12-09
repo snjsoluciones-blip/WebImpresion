@@ -264,8 +264,12 @@ export default function Services() {
       />
 
       <Stagger className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-        {services.map((service) => (
-          <Reveal key={service.slug} className="flex">
+        {services.map((service, i) => (
+          <Reveal
+            key={service.slug}
+            // En tablet (2 columnas) la tercera tarjeta quedaba sola a la izquierda: va centrada.
+            className={`flex ${i === 2 ? "md:max-lg:col-span-2 md:max-lg:w-[calc(50%-0.625rem)] md:max-lg:justify-self-center" : ""}`}
+          >
             <ServiceCard service={service} />
           </Reveal>
         ))}
